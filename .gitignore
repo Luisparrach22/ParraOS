@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# Xcode
+xcuserdata/
+DerivedData/
+build/
+*.xcuserstate
+*.moved-aside
+*.hmap
+*.dSYM
+*.dSYM.zip
+
+# El proyecto lo genera XcodeGen a partir de project.yml (xcodegen generate)
+*.xcodeproj
+
+# Swift Package Manager
+.build/
+.swiftpm/

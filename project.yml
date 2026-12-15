@@ -1,0 +1,48 @@
+name: MediMac
+
+options:
+  bundleIdPrefix: com.parra
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    # Firma local ("Sign to Run Locally"), sin cuenta de desarrollador
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    DEVELOPMENT_TEAM: ""
+
+targets:
+  MediMac:
+    type: application
+    platform: macOS
+    sources:
+      - MediMac
+    info:
+      path: MediMac/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: MediMac
+        # Sin icono en el Dock: la app solo vive en la barra de menú
+        LSUIElement: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.parra.MediMac
+        # IOKit necesita acceso al sistema, por eso el sandbox va desactivado
+        ENABLE_APP_SANDBOX: NO
+    scheme:
+      testTargets:
+        - MediMacTests
+
+  MediMacTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - MediMacTests
+    dependencies:
+      - target: MediMac
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.parra.MediMacTests
+        GENERATE_INFOPLIST_FILE: YES
