@@ -3,13 +3,15 @@
 App nativa para macOS que monitoriza en tiempo real el uso de **CPU, RAM, GPU y disco**
 (espacio libre y velocidad de lectura/escritura). Vive en la barra de menú, sin icono en el Dock.
 
-> Estado: **Fase 1** (monitor y menú de la barra). El panel del notch y los controles rápidos
-> llegarán en las siguientes fases.
+> Estado: **Fase 2** (monitor, menú de la barra y panel del notch). Los controles rápidos
+> llegarán en la siguiente fase.
 
 ## Requisitos
 
 - macOS 14 o superior (probada en un MacBook Air M4).
 - Xcode con el SDK de macOS.
+- [DynamicNotchKit](https://github.com/MrKai77/DynamicNotchKit) 1.1.0: Xcode la descarga sola
+  por Swift Package Manager al abrir el proyecto.
 - [XcodeGen](https://github.com/yonaskolb/XcodeGen): `brew install xcodegen`
 
 ## Generar el proyecto
@@ -28,6 +30,8 @@ Hay que volver a ejecutarlo cada vez que se añadan o se borren archivos, o se c
 1. Abre `MediMac.xcodeproj` en Xcode.
 2. Elige el esquema **MediMac** y pulsa ▶︎ (`⌘R`).
 3. Aparecerá un icono de indicador en la barra de menú. Al pulsarlo se abre el panel con las métricas.
+4. El botón **Mostrar en notch** abre el panel en el notch de la cámara (o como ventana flotante si la
+   pantalla no tiene notch). Se queda abierto hasta pulsar **Ocultar notch**.
 
 Para pasar los tests: `⌘U` en Xcode, o desde la terminal:
 
@@ -44,7 +48,9 @@ MediMac/
 │   ├── App/             → punto de entrada (MediMacApp) con el MenuBarExtra
 │   ├── Models/          → SystemStats: los valores de una lectura
 │   ├── Monitor/         → SystemMonitor (temporizador de 1 s) y un lector por recurso
-│   ├── Views/           → vistas SwiftUI (MenuBarView)
+│   ├── Notch/           → NotchController: muestra y oculta el panel con DynamicNotchKit
+│   ├── Views/           → vistas SwiftUI (MenuBarView, NotchView)
+│   │   └── Components/  → vistas reutilizables (MetricView: nombre, valor y barra)
 │   ├── Utilities/       → formateadores de texto (%, GB, MB/s)
 │   └── Resources/       → Info.plist (generado) y Assets.xcassets
 └── MediMacTests/        → tests de los cálculos de CPU y velocidad de disco

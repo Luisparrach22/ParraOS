@@ -6,6 +6,11 @@ options:
     macOS: "14.0"
   createIntermediateGroups: true
 
+packages:
+  DynamicNotchKit:
+    url: https://github.com/MrKai77/DynamicNotchKit
+    exactVersion: 1.1.0
+
 settings:
   base:
     SWIFT_VERSION: "5.0"
@@ -20,6 +25,8 @@ targets:
     platform: macOS
     sources:
       - MediMac
+    dependencies:
+      - package: DynamicNotchKit
     info:
       path: MediMac/Resources/Info.plist
       properties:

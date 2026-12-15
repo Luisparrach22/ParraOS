@@ -10,6 +10,13 @@ struct SystemStats {
     var memoryUsed: UInt64 = 0
     var memoryTotal: UInt64 = 0
 
+    /// Porcentaje de RAM usada (0-100), para la barra de progreso.
+    var memoryUsage: Double {
+        // Antes de la primera lectura el total es 0 y no se puede dividir.
+        guard memoryTotal > 0 else { return 0 }
+        return Double(memoryUsed) / Double(memoryTotal) * 100
+    }
+
     /// Uso de GPU de 0 a 100, o nil si no se ha podido leer (es una ruta no documentada).
     var gpuUsage: Double?
 

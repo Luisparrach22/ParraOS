@@ -13,6 +13,11 @@ enum Formatters {
         String(format: "%.1f GB", Double(bytes) / 1_073_741_824)
     }
 
+    /// Memoria usada y total juntas, por ejemplo "11.9 GB / 16.0 GB".
+    static func memory(used: UInt64, total: UInt64) -> String {
+        "\(memory(used)) / \(memory(total))"
+    }
+
     /// Espacio de disco en GB decimales (1 GB = 1000³ bytes), igual que el Finder.
     static func diskSpace(_ bytes: Int64) -> String {
         String(format: "%.1f GB", Double(bytes) / 1_000_000_000)
