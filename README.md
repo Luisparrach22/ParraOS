@@ -68,9 +68,15 @@ MediMac/
 | CPU | `host_processor_info`: diferencia de ticks ocupados / ticks totales entre dos lecturas |
 | RAM | `host_statistics64`: memoria de apps + cableada + comprimida |
 | GPU | IOKit, `IOAccelerator` → `PerformanceStatistics` → `Device Utilization %` |
-| Disco libre | `URLResourceValues` sobre `/` (incluye el espacio purgable, como el Finder) |
+| Disco libre | `URLResourceValues` sobre `/` (incluye el espacio purgable, como el Finder). Cada 30 s, porque es lento |
 | Velocidad de disco | IOKit, `IOBlockStorageDriver` → `Statistics` → `Bytes (Read)` / `Bytes (Write)` |
-| Música | AppleScript a la app Música: estado, título, artista y carátula |
+| Música | Aviso `com.apple.Music.playerInfo` al cambiar de canción o pausar; AppleScript solo al arrancar y para la carátula |
+
+## Consumo
+
+Medido en un MacBook Air M4 con Música sonando (compilación Debug): **~0,4 % de CPU** (de un núcleo),
+**27 MB** de memoria. Para conseguirlo, el espacio libre se lee cada 30 s, la música se actualiza por
+avisos en vez de preguntar cada segundo, y las barras del notch las anima Core Animation.
 
 ## Limitaciones conocidas
 

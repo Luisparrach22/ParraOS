@@ -7,12 +7,22 @@ final class DiskReader {
     private var previousWriteBytes: UInt64 = 0
     private var previousTime: Date?
 
+    private var freeSpace: Int64 = 0
+    private var freeSpaceTime: Date?
+
     /// Espacio libre en "/" en bytes, incluyendo el espacio purgable (el mismo valor que el Finder).
-    /// Si falla devuelve 0.
+    /// Calcularlo obliga a macOS a revisar el espacio purgable, que es lento, y casi no cambia:
+    /// por eso solo se vuelve a leer cada 30 segundos. Si falla devuelve 0.
     func readFreeSpace() -> Int64 {
+        if let freeSpaceTime, Date().timeIntervalSince(freeSpaceTime) < 30 {
+            return freeSpace
+        }
+
         let rootURL = URL(fileURLWithPath: "/")
         let values = try? rootURL.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey])
-        return values?.volumeAvailableCapacityForImportantUsage ?? 0
+        freeSpace = values?.volumeAvailableCapacityForImportantUsage ?? 0
+        freeSpaceTime = Date()
+        return freeSpace
     }
 
     /// Velocidad de lectura y escritura en bytes por segundo desde la lectura anterior.

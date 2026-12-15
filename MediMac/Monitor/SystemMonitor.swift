@@ -22,6 +22,8 @@ final class SystemMonitor {
         let timer = Timer(timeInterval: 1, repeats: true) { [weak self] _ in
             self?.update()
         }
+        // Margen para que macOS agrupe este aviso con los de otros procesos y gaste menos batería.
+        timer.tolerance = 0.2
         RunLoop.main.add(timer, forMode: .common)
     }
 
@@ -38,6 +40,11 @@ final class SystemMonitor {
         newStats.diskWriteSpeed = diskSpeed.write
 
         stats = newStats
-        nowPlaying = musicReader.read()
+
+        // Solo se asigna si ha cambiado, para que el notch recogido no se redibuje cada segundo.
+        let music = musicReader.read()
+        if music != nowPlaying {
+            nowPlaying = music
+        }
     }
 }
