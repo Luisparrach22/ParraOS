@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Contenido del notch desplegado: la música (si suena algo) y debajo CPU, GPU y RAM con barra,
-/// y la velocidad del disco con ↓ (lectura) y ↑ (escritura).
+/// la velocidad de internet con ↓ (bajada) y ↑ (subida) y las temperaturas.
 struct NotchView: View {
     let monitor: SystemMonitor
 
@@ -18,12 +18,22 @@ struct NotchView: View {
             MetricView(title: "GPU", value: Formatters.percent(stats.gpuUsage), percent: stats.gpuUsage)
             MetricView(title: "RAM", value: Formatters.memory(used: stats.memoryUsed, total: stats.memoryTotal), percent: stats.memoryUsage)
 
-            HStack {
-                Text("Disco")
-                    .foregroundStyle(.secondary)
-                Spacer()
-                Text("↓ \(Formatters.speed(stats.diskReadSpeed))")
-                Text("↑ \(Formatters.speed(stats.diskWriteSpeed))")
+            Group {
+                HStack {
+                    Text("Red")
+                        .foregroundStyle(.secondary)
+                    Spacer()
+                    Text("↓ \(Formatters.speed(stats.networkDownloadSpeed))")
+                    Text("↑ \(Formatters.speed(stats.networkUploadSpeed))")
+                }
+
+                HStack {
+                    Text("Temperatura")
+                        .foregroundStyle(.secondary)
+                    Spacer()
+                    Text("Chip \(Formatters.temperature(stats.chipTemperature))")
+                    Text("Batería \(Formatters.temperature(stats.batteryTemperature))")
+                }
             }
             .monospacedDigit()
         }

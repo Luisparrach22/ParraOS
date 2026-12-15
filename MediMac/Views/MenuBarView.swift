@@ -16,9 +16,10 @@ struct MenuBarView: View {
             LabeledContent("CPU", value: Formatters.percent(stats.cpuUsage))
             LabeledContent("RAM", value: Formatters.memory(used: stats.memoryUsed, total: stats.memoryTotal))
             LabeledContent("GPU", value: Formatters.percent(stats.gpuUsage))
-            LabeledContent("Disco libre", value: Formatters.diskSpace(stats.diskFree))
-            LabeledContent("Lectura", value: Formatters.speed(stats.diskReadSpeed))
-            LabeledContent("Escritura", value: Formatters.speed(stats.diskWriteSpeed))
+            LabeledContent("Bajada", value: Formatters.speed(stats.networkDownloadSpeed))
+            LabeledContent("Subida", value: Formatters.speed(stats.networkUploadSpeed))
+            LabeledContent("Temp. chip", value: Formatters.temperature(stats.chipTemperature))
+            LabeledContent("Temp. batería", value: Formatters.temperature(stats.batteryTemperature))
         }
         .monospacedDigit()
         .padding()

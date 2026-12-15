@@ -1,7 +1,8 @@
 # MediMac
 
-App nativa para macOS que monitoriza en tiempo real el uso de **CPU, RAM, GPU y disco**
-(espacio libre y velocidad de lectura/escritura). Vive en la barra de menú, sin icono en el Dock.
+App nativa para macOS que monitoriza en tiempo real el uso de **CPU, RAM y GPU**, la velocidad de
+**internet** (bajada y subida) y la **temperatura** del chip y de la batería. Vive en la barra de menú,
+sin icono en el Dock.
 
 > Estado: **Fase 2** (monitor, menú de la barra y notch al estilo Dynamic Island con la música
 > de Apple Music). Los controles rápidos llegarán en la siguiente fase.
@@ -58,7 +59,7 @@ MediMac/
 │   │   └── Components/  → vistas reutilizables (MetricView, MusicView, ArtworkView)
 │   ├── Utilities/       → formateadores de texto (%, GB, MB/s)
 │   └── Resources/       → Info.plist (generado) y Assets.xcassets
-└── MediMacTests/        → tests de los cálculos de CPU y velocidad de disco
+└── MediMacTests/        → tests de los cálculos de CPU, velocidad de red y temperatura media
 ```
 
 ## Cómo se lee cada métrica
@@ -68,21 +69,24 @@ MediMac/
 | CPU | `host_processor_info`: diferencia de ticks ocupados / ticks totales entre dos lecturas |
 | RAM | `host_statistics64`: memoria de apps + cableada + comprimida |
 | GPU | IOKit, `IOAccelerator` → `PerformanceStatistics` → `Device Utilization %` |
-| Disco libre | `URLResourceValues` sobre `/` (incluye el espacio purgable, como el Finder). Cada 30 s, porque es lento |
-| Velocidad de disco | IOKit, `IOBlockStorageDriver` → `Statistics` → `Bytes (Read)` / `Bytes (Write)` |
+| Internet | `getifaddrs`: bytes recibidos y enviados de las interfaces Wi-Fi/Ethernet (`en*`), diferencia por segundo |
+| Temperatura | IOKit (API privada `IOHIDEventSystemClient`): media de los sensores `tdie` del chip y de la batería. Cada 5 s, porque es lento |
 | Música | Aviso `com.apple.Music.playerInfo` al cambiar de canción o pausar; AppleScript solo al arrancar y para la carátula |
 
 ## Consumo
 
-Medido en un MacBook Air M4 con Música sonando (compilación Debug): **~0,4 % de CPU** (de un núcleo),
-**27 MB** de memoria. Para conseguirlo, el espacio libre se lee cada 30 s, la música se actualiza por
+Medido en un MacBook Air M4 con Música sonando (compilación Debug): **~0,3 % de CPU** (de un núcleo),
+**30 MB** de memoria. Para conseguirlo, la temperatura se lee cada 5 s, la música se actualiza por
 avisos en vez de preguntar cada segundo, y las barras del notch las anima Core Animation.
 
 ## Limitaciones conocidas
 
 - **GPU:** Apple no documenta la lectura de `IOAccelerator`, así que puede dejar de funcionar en
   futuras versiones de macOS. Si falla, la app muestra "N/D" y sigue funcionando.
-- La primera lectura de CPU y de disco es 0, porque se calculan comparando con la lectura anterior.
+- **Temperatura:** usa funciones privadas de IOKit (las mismas que apps como Stats). Si una versión
+  futura de macOS las cambia, se muestra "N/D". Apple no indica qué sensor es CPU y cuál GPU, por eso
+  se muestra la media de todo el chip.
+- La primera lectura de CPU y de internet es 0, porque se calculan comparando con la lectura anterior.
 - **RAM:** la suma de apps + cableada + comprimida sale entre 0,6 y 0,8 GB por debajo de la
   "Memoria usada" del Monitor de Actividad, que también cuenta la memoria reservada por el hardware.
 - **Música:** solo Apple Music. Desde macOS 15.4 Apple no deja leer la música de otras apps
