@@ -3,8 +3,8 @@
 App nativa para macOS que monitoriza en tiempo real el uso de **CPU, RAM, GPU y disco**
 (espacio libre y velocidad de lectura/escritura). Vive en la barra de menú, sin icono en el Dock.
 
-> Estado: **Fase 2** (monitor, menú de la barra y panel del notch). Los controles rápidos
-> llegarán en la siguiente fase.
+> Estado: **Fase 2** (monitor, menú de la barra y notch al estilo Dynamic Island con la música
+> de Apple Music). Los controles rápidos llegarán en la siguiente fase.
 
 ## Requisitos
 
@@ -30,8 +30,12 @@ Hay que volver a ejecutarlo cada vez que se añadan o se borren archivos, o se c
 1. Abre `MediMac.xcodeproj` en Xcode.
 2. Elige el esquema **MediMac** y pulsa ▶︎ (`⌘R`).
 3. Aparecerá un icono de indicador en la barra de menú. Al pulsarlo se abre el panel con las métricas.
-4. El botón **Mostrar en notch** abre el panel en el notch de la cámara (o como ventana flotante si la
-   pantalla no tiene notch). Se queda abierto hasta pulsar **Ocultar notch**.
+4. **Notch**, como la Dynamic Island del iPhone:
+   - Recogido: si suena música en la app Música, se ven la carátula a la izquierda y unas barras de
+     sonido a la derecha. Sin música, el notch se ve normal.
+   - Al pasar el cursor por el notch se despliega con la canción (⏮ ⏯ ⏭) y las métricas.
+     Al quitar el cursor se vuelve a recoger.
+   - La primera vez que suene música, macOS pedirá permiso para que MediMac controle Música.
 
 Para pasar los tests: `⌘U` en Xcode, o desde la terminal:
 
@@ -46,11 +50,12 @@ MediMac/
 ├── project.yml          → configuración del proyecto para XcodeGen
 ├── MediMac/
 │   ├── App/             → punto de entrada (MediMacApp) con el MenuBarExtra
-│   ├── Models/          → SystemStats: los valores de una lectura
-│   ├── Monitor/         → SystemMonitor (temporizador de 1 s) y un lector por recurso
-│   ├── Notch/           → NotchController: muestra y oculta el panel con DynamicNotchKit
-│   ├── Views/           → vistas SwiftUI (MenuBarView, NotchView)
-│   │   └── Components/  → vistas reutilizables (MetricView: nombre, valor y barra)
+│   ├── Models/          → SystemStats (métricas) y NowPlaying (canción que suena)
+│   ├── Monitor/         → SystemMonitor (temporizador de 1 s) y un lector por recurso, música incluida
+│   ├── Notch/           → NotchController: notch recogido/desplegado con DynamicNotchKit
+│   ├── Controls/        → MusicController: anterior, reproducir/pausar y siguiente
+│   ├── Views/           → MenuBarView, NotchView (desplegado) y NotchCompactViews (recogido)
+│   │   └── Components/  → vistas reutilizables (MetricView, MusicView, ArtworkView)
 │   ├── Utilities/       → formateadores de texto (%, GB, MB/s)
 │   └── Resources/       → Info.plist (generado) y Assets.xcassets
 └── MediMacTests/        → tests de los cálculos de CPU y velocidad de disco
@@ -61,15 +66,23 @@ MediMac/
 | Métrica | Fuente |
 |---|---|
 | CPU | `host_processor_info`: diferencia de ticks ocupados / ticks totales entre dos lecturas |
-| RAM | `host_statistics64`: memoria de apps + cableada + comprimida (como el Monitor de Actividad) |
+| RAM | `host_statistics64`: memoria de apps + cableada + comprimida |
 | GPU | IOKit, `IOAccelerator` → `PerformanceStatistics` → `Device Utilization %` |
 | Disco libre | `URLResourceValues` sobre `/` (incluye el espacio purgable, como el Finder) |
 | Velocidad de disco | IOKit, `IOBlockStorageDriver` → `Statistics` → `Bytes (Read)` / `Bytes (Write)` |
+| Música | AppleScript a la app Música: estado, título, artista y carátula |
 
 ## Limitaciones conocidas
 
 - **GPU:** Apple no documenta la lectura de `IOAccelerator`, así que puede dejar de funcionar en
   futuras versiones de macOS. Si falla, la app muestra "N/D" y sigue funcionando.
 - La primera lectura de CPU y de disco es 0, porque se calculan comparando con la lectura anterior.
+- **RAM:** la suma de apps + cableada + comprimida sale entre 0,6 y 0,8 GB por debajo de la
+  "Memoria usada" del Monitor de Actividad, que también cuenta la memoria reservada por el hardware.
+- **Música:** solo Apple Music. Desde macOS 15.4 Apple no deja leer la música de otras apps
+  (Spotify, navegador…) sin usar APIs privadas.
+- **Permiso de Música:** si lo deniegas, el notch no muestra música. Se cambia en Ajustes del Sistema →
+  Privacidad y seguridad → Automatización. Con la firma local, macOS puede volver a pedirlo tras recompilar.
+- **Notch:** solo aparece en pantallas con notch. En un Mac sin notch las métricas siguen en el menú de la barra.
 - La app necesita el **App Sandbox desactivado** para leer IOKit, por lo que no se puede publicar
   en la Mac App Store tal como está.

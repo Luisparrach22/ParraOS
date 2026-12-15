@@ -33,6 +33,8 @@ targets:
         CFBundleDisplayName: MediMac
         # Sin icono en el Dock: la app solo vive en la barra de menú
         LSUIElement: true
+        # Texto del aviso de permiso para leer y controlar la app Música con AppleScript
+        NSAppleEventsUsageDescription: MediMac muestra en el notch la canción que suena en Música y permite controlarla.
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.parra.MediMac

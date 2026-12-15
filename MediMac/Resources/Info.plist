@@ -22,5 +22,7 @@
 	<string>1</string>
 	<key>LSUIElement</key>
 	<true/>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>MediMac muestra en el notch la canción que suena en Música y permite controlarla.</string>
 </dict>
 </plist>

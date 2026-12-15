@@ -1,16 +1,19 @@
 import Foundation
 import Observation
 
-/// Coordina los cuatro lectores y actualiza `stats` una vez por segundo.
-/// Es el único sitio de la app con temporizador; las vistas solo observan `stats`.
+/// Coordina los lectores y actualiza `stats` y `nowPlaying` una vez por segundo.
+/// Es el único sitio de la app con temporizador; las vistas solo observan sus datos.
 @Observable
 final class SystemMonitor {
     private(set) var stats = SystemStats()
+    /// Canción que suena en Música, o nil si no suena nada.
+    private(set) var nowPlaying: NowPlaying?
 
     private let cpuReader = CPUReader()
     private let memoryReader = MemoryReader()
     private let gpuReader = GPUReader()
     private let diskReader = DiskReader()
+    private let musicReader = MusicReader()
 
     init() {
         update()
@@ -35,5 +38,6 @@ final class SystemMonitor {
         newStats.diskWriteSpeed = diskSpeed.write
 
         stats = newStats
+        nowPlaying = musicReader.read()
     }
 }

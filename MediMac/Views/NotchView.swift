@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Panel compacto que se muestra en el notch: CPU, GPU y RAM con barra,
+/// Contenido del notch desplegado: la música (si suena algo) y debajo CPU, GPU y RAM con barra,
 /// y la velocidad del disco con ↓ (lectura) y ↑ (escritura).
 struct NotchView: View {
     let monitor: SystemMonitor
@@ -9,6 +9,11 @@ struct NotchView: View {
         let stats = monitor.stats
 
         VStack(spacing: 10) {
+            if let nowPlaying = monitor.nowPlaying {
+                MusicView(nowPlaying: nowPlaying)
+                Divider()
+            }
+
             MetricView(title: "CPU", value: Formatters.percent(stats.cpuUsage), percent: stats.cpuUsage)
             MetricView(title: "GPU", value: Formatters.percent(stats.gpuUsage), percent: stats.gpuUsage)
             MetricView(title: "RAM", value: Formatters.memory(used: stats.memoryUsed, total: stats.memoryTotal), percent: stats.memoryUsage)
@@ -23,6 +28,6 @@ struct NotchView: View {
             .monospacedDigit()
         }
         .font(.system(size: 12))
-        .frame(width: 260)
+        .frame(width: 300)
     }
 }

@@ -1,32 +1,58 @@
 import SwiftUI
+import Combine
 import DynamicNotchKit
 
-/// Muestra y oculta el panel del notch con DynamicNotchKit.
-/// Con el estilo `.auto` la librería dibuja el panel en el notch y, si la pantalla no tiene notch,
-/// lo muestra como ventana flotante.
+/// Controla el notch al estilo de la Dynamic Island del iPhone:
+/// - Recogido (compacto) sobre el notch. Si suena música, muestra la carátula y las barras a los lados.
+/// - Al pasar el cursor se despliega con la música y las métricas, y al quitarlo se vuelve a recoger.
+/// Solo se muestra en pantallas con notch, porque la librería no tiene estado compacto sin notch.
 /// Es @MainActor porque DynamicNotch solo se puede usar desde el hilo principal.
 @MainActor
-@Observable
 final class NotchController {
-    private(set) var isVisible = false
-
-    // Se crea un solo DynamicNotch y se reutiliza: la librería lo mantiene vivo internamente,
-    // así que crear uno nuevo cada vez dejaría los anteriores en memoria.
-    @ObservationIgnored private let notch: DynamicNotch<NotchView, EmptyView, EmptyView>
+    private let notch: DynamicNotch<NotchView, CompactArtworkView, CompactBarsView>
+    private var hoverObserver: AnyCancellable?
 
     init(monitor: SystemMonitor) {
-        notch = DynamicNotch(style: .auto) {
+        notch = DynamicNotch(style: .notch) {
             NotchView(monitor: monitor)
+        } compactLeading: {
+            CompactArtworkView(monitor: monitor)
+        } compactTrailing: {
+            CompactBarsView(monitor: monitor)
+        }
+        // Pasa directamente de recogido a desplegado, sin esconderse entre medias.
+        notch.transitionConfiguration.skipIntermediateHides = true
+
+        // isHovering es @Published en la librería: cada vez que cambia se ejecuta este bloque.
+        hoverObserver = notch.$isHovering
+            .removeDuplicates()
+            .sink { [weak self] isHovering in
+                self?.hoverChanged(isHovering)
+            }
+
+        showCompact()
+    }
+
+    /// Despliega el notch al entrar el cursor y lo recoge al salir.
+    private func hoverChanged(_ isHovering: Bool) {
+        guard let screen = notchScreen() else { return }
+        Task {
+            if isHovering {
+                await notch.expand(on: screen)
+            } else {
+                await notch.compact(on: screen)
+            }
         }
     }
 
-    /// Muestra el panel si está oculto y lo oculta si está visible. Se queda abierto hasta ocultarlo.
-    func toggle() {
-        isVisible.toggle()
-        if isVisible {
-            Task { await notch.expand() }
-        } else {
-            Task { await notch.hide() }
-        }
+    /// Coloca el notch recogido en su sitio. Mientras está visible es cuando detecta el cursor.
+    private func showCompact() {
+        guard let screen = notchScreen() else { return }
+        Task { await notch.compact(on: screen) }
+    }
+
+    /// Pantalla que tiene notch (la del MacBook), aunque haya un monitor externo conectado.
+    private func notchScreen() -> NSScreen? {
+        NSScreen.screens.first { $0.safeAreaInsets.top > 0 }
     }
 }
