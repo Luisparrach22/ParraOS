@@ -7,6 +7,20 @@ sin icono en el Dock.
 > Estado: **Fase 2** (monitor, menú de la barra y notch al estilo Dynamic Island con la música
 > de Apple Music). Los controles rápidos llegarán en la siguiente fase.
 
+## Descarga
+
+**[Descargar MediMac.dmg](https://github.com/Luisparrach22/MediMac/releases/latest/download/MediMac.dmg)**
+(última versión, ahora la [1.0](https://github.com/Luisparrach22/MediMac/releases/tag/v1.0)).
+Necesita un Mac con Apple Silicon (M1 o posterior) y macOS 14 o superior.
+
+<p align="center">
+  <img src="docs/instalador.png" alt="Ventana del instalador de MediMac" width="520">
+</p>
+
+1. Abre el `.dmg` y arrastra **MediMac** a **Aplicaciones**.
+2. La app no está firmada con un certificado de Apple Developer, así que la primera vez macOS la bloqueará.
+   Para abrirla: **Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente**.
+
 ## Requisitos
 
 - macOS 14 o superior (probada en un MacBook Air M4).
