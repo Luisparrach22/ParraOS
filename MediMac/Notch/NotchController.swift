@@ -52,16 +52,17 @@ final class NotchController {
     /// Al entrar el cursor despliega el notch de esa pantalla.
     private func addHotZone(on screen: NSScreen, notch: Notch) {
         let width: CGFloat = 300
-        let height = screen.frame.maxY - screen.visibleFrame.maxY // alto de la barra de menú
+        // Alto de la barra de menú. Si está oculta sale 0, así que se usa un mínimo de 24 pt.
+        let height = max(screen.frame.maxY - screen.visibleFrame.maxY, 24)
         let frame = NSRect(x: screen.frame.midX - width / 2, y: screen.frame.maxY - height, width: width, height: height)
 
         let panel = NSPanel(contentRect: frame, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
         panel.backgroundColor = .clear
         // Por defecto el ratón atraviesa las partes transparentes; así la ventana sí lo detecta.
         panel.ignoresMouseEvents = false
-        // Por encima de la barra de menú y visible en todos los escritorios.
+        // Por encima de la barra de menú y visible en todos los escritorios, también en apps a pantalla completa.
         panel.level = .statusBar
-        panel.collectionBehavior = [.canJoinAllSpaces, .stationary]
+        panel.collectionBehavior = [.canJoinAllSpaces, .stationary, .fullScreenAuxiliary]
         panel.contentView = NSHostingView(rootView: Color.clear
             .contentShape(Rectangle())
             .onHover { isHovering in
