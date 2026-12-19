@@ -3,6 +3,8 @@ import Observation
 
 /// Coordina los lectores y actualiza `stats` y `nowPlaying` una vez por segundo.
 /// Es el único sitio de la app con temporizador; las vistas solo observan sus datos.
+/// Las métricas solo se leen mientras alguna vista las muestra (panel de la barra o notch desplegado),
+/// para ahorrar batería. La música se lee siempre porque el notch recogido la necesita.
 @Observable
 final class SystemMonitor {
     private(set) var stats = SystemStats()
@@ -16,6 +18,9 @@ final class SystemMonitor {
     private let temperatureReader = TemperatureReader()
     private let musicReader = MusicReader()
 
+    // Número de vistas abiertas que muestran métricas. @ObservationIgnored porque las vistas no lo pintan.
+    @ObservationIgnored private var openViews = 0
+
     init() {
         update()
 
@@ -28,7 +33,29 @@ final class SystemMonitor {
         RunLoop.main.add(timer, forMode: .common)
     }
 
+    /// Lo llaman las vistas con métricas al aparecer.
+    func viewOpened() {
+        openViews += 1
+        // Se actualiza al momento para no enseñar datos viejos durante un segundo.
+        if openViews == 1 {
+            update()
+        }
+    }
+
+    /// Lo llaman las vistas con métricas al desaparecer.
+    func viewClosed() {
+        openViews -= 1
+    }
+
     private func update() {
+        // Solo se asigna si ha cambiado, para que el notch recogido no se redibuje cada segundo.
+        let music = musicReader.read()
+        if music != nowPlaying {
+            nowPlaying = music
+        }
+
+        guard openViews > 0 else { return }
+
         var newStats = SystemStats()
         newStats.cpuUsage = cpuReader.readUsage()
         newStats.memoryUsed = memoryReader.readUsedMemory()
@@ -44,11 +71,5 @@ final class SystemMonitor {
         newStats.batteryTemperature = temperatures.battery
 
         stats = newStats
-
-        // Solo se asigna si ha cambiado, para que el notch recogido no se redibuje cada segundo.
-        let music = musicReader.read()
-        if music != nowPlaying {
-            nowPlaying = music
-        }
     }
 }

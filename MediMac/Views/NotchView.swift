@@ -43,5 +43,7 @@ struct NotchView: View {
         // cada vez que cambia una cifra. Dibujar el contenido como una sola imagen lo abarata (del ~43 % al ~23 %).
         // Por eso las barras de MetricView son de SwiftUI: los ProgressView no se pueden dibujar así.
         .drawingGroup()
+        .onAppear { monitor.viewOpened() }
+        .onDisappear { monitor.viewClosed() }
     }
 }

@@ -24,5 +24,7 @@ struct MenuBarView: View {
         .monospacedDigit()
         .padding()
         .frame(width: 260)
+        .onAppear { monitor.viewOpened() }
+        .onDisappear { monitor.viewClosed() }
     }
 }
