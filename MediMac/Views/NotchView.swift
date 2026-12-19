@@ -39,5 +39,9 @@ struct NotchView: View {
         }
         .font(.system(size: 12))
         .frame(width: 300)
+        // La librería pone una máscara y una sombra a todo el notch, y macOS las recalcula con la GPU
+        // cada vez que cambia una cifra. Dibujar el contenido como una sola imagen lo abarata (del ~43 % al ~23 %).
+        // Por eso las barras de MetricView son de SwiftUI: los ProgressView no se pueden dibujar así.
+        .drawingGroup()
     }
 }

@@ -16,7 +16,17 @@ struct MetricView: View {
                 Text(value)
                     .monospacedDigit()
             }
-            ProgressView(value: percent ?? 0, total: 100)
+            // Barra hecha con SwiftUI en vez de ProgressView para poder usar .drawingGroup() en el notch.
+            GeometryReader { geometry in
+                ZStack(alignment: .leading) {
+                    Capsule()
+                        .fill(.quaternary)
+                    Capsule()
+                        .fill(Color.accentColor)
+                        .frame(width: geometry.size.width * (percent ?? 0) / 100)
+                }
+            }
+            .frame(height: 6)
         }
     }
 }
