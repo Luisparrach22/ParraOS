@@ -88,6 +88,10 @@ Medido en un MacBook Air M4 con Música sonando (compilación Debug): **~0,3 % d
 **30 MB** de memoria. Para conseguirlo, la temperatura se lee cada 5 s, la música se actualiza por
 avisos en vez de preguntar cada segundo, y las barras del notch las anima Core Animation.
 
+Para ahorrar batería, CPU, GPU, RAM, internet y temperaturas solo se leen mientras se ven: con el panel
+de la barra de menú abierto o con el notch desplegado. El resto del tiempo solo se lee la música, que el
+notch recogido necesita. Con todo cerrado, el consumo baja de **~0,06 %** a **~0,01 % de CPU**.
+
 ## Limitaciones conocidas
 
 - **GPU:** Apple no documenta la lectura de `IOAccelerator`, así que puede dejar de funcionar en
@@ -96,6 +100,8 @@ avisos en vez de preguntar cada segundo, y las barras del notch las anima Core A
   futura de macOS las cambia, se muestra "N/D". Apple no indica qué sensor es CPU y cuál GPU, por eso
   se muestra la media de todo el chip.
 - La primera lectura de CPU y de internet es 0, porque se calculan comparando con la lectura anterior.
+  Por lo mismo, al abrir el panel o el notch, el primer valor es la media de todo el tiempo que estuvieron
+  cerrados; al segundo siguiente ya es el real.
 - **RAM:** la suma de apps + cableada + comprimida sale entre 0,6 y 0,8 GB por debajo de la
   "Memoria usada" del Monitor de Actividad, que también cuenta la memoria reservada por el hardware.
 - **Música:** solo Apple Music. Desde macOS 15.4 Apple no deja leer la música de otras apps
