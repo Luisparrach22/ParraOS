@@ -1,4 +1,4 @@
-name: MediMac
+name: ParraOS
 
 options:
   bundleIdPrefix: com.parra
@@ -20,38 +20,38 @@ settings:
     DEVELOPMENT_TEAM: ""
 
 targets:
-  MediMac:
+  ParraOS:
     type: application
     platform: macOS
     sources:
-      - MediMac
+      - ParraOS
     dependencies:
       - package: DynamicNotchKit
     info:
-      path: MediMac/Resources/Info.plist
+      path: ParraOS/Resources/Info.plist
       properties:
-        CFBundleDisplayName: MediMac
+        CFBundleDisplayName: ParraOS
         # Sin icono en el Dock: la app solo vive en la barra de menú
         LSUIElement: true
         # Texto del aviso de permiso para leer y controlar la app Música con AppleScript
-        NSAppleEventsUsageDescription: MediMac muestra en el notch la canción que suena en Música y permite controlarla.
+        NSAppleEventsUsageDescription: ParraOS muestra en el notch la canción que suena en Música y permite controlarla.
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.parra.MediMac
+        PRODUCT_BUNDLE_IDENTIFIER: com.parra.ParraOS
         # IOKit necesita acceso al sistema, por eso el sandbox va desactivado
         ENABLE_APP_SANDBOX: NO
     scheme:
       testTargets:
-        - MediMacTests
+        - ParraOSTests
 
-  MediMacTests:
+  ParraOSTests:
     type: bundle.unit-test
     platform: macOS
     sources:
-      - MediMacTests
+      - ParraOSTests
     dependencies:
-      - target: MediMac
+      - target: ParraOS
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.parra.MediMacTests
+        PRODUCT_BUNDLE_IDENTIFIER: com.parra.ParraOSTests
         GENERATE_INFOPLIST_FILE: YES

@@ -1,5 +1,5 @@
 import XCTest
-@testable import MediMac
+@testable import ParraOS
 
 final class TemperatureTests: XCTestCase {
 

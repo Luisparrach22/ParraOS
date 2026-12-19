@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct MediMacApp: App {
+struct ParraOSApp: App {
     // La App se crea una sola vez al arrancar, así que basta con constantes.
     private let monitor = SystemMonitor()
     // Se guarda aquí para que el notch siga vivo mientras la app esté abierta.
@@ -12,7 +12,7 @@ struct MediMacApp: App {
     }
 
     var body: some Scene {
-        MenuBarExtra("MediMac", image: "MenuBarIcon") {
+        MenuBarExtra("ParraOS", image: "MenuBarIcon") {
             MenuBarView(monitor: monitor)
         }
         // Estilo ventana: con el estilo menú SwiftUI no refresca los valores mientras está abierto.

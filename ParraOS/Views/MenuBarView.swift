@@ -8,7 +8,7 @@ struct MenuBarView: View {
         let stats = monitor.stats
 
         VStack(alignment: .leading, spacing: 8) {
-            Text("MediMac")
+            Text("ParraOS")
                 .font(.headline)
 
             Divider()

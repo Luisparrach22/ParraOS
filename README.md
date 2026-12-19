@@ -1,4 +1,4 @@
-# MediMac
+# ParraOS
 
 App nativa para macOS que monitoriza en tiempo real el uso de **CPU, RAM y GPU**, la velocidad de
 **internet** (bajada y subida) y la **temperatura** del chip y de la batería. Vive en la barra de menú,
@@ -9,15 +9,15 @@ sin icono en el Dock.
 
 ## Descarga
 
-**[Descargar MediMac.dmg](https://github.com/Luisparrach22/MediMac/releases/latest/download/MediMac.dmg)**
-(última versión, ahora la [1.0](https://github.com/Luisparrach22/MediMac/releases/tag/v1.0)).
+**[Descargar ParraOS.dmg](https://github.com/Luisparrach22/ParraOS/releases/latest/download/ParraOS.dmg)**
+(última versión, ahora la [1.0](https://github.com/Luisparrach22/ParraOS/releases/tag/v1.0)).
 Necesita un Mac con Apple Silicon (M1 o posterior) y macOS 14 o superior.
 
 <p align="center">
-  <img src="docs/instalador.png" alt="Ventana del instalador de MediMac" width="520">
+  <img src="docs/instalador.png" alt="Ventana del instalador de ParraOS" width="520">
 </p>
 
-1. Abre el `.dmg` y arrastra **MediMac** a **Aplicaciones**.
+1. Abre el `.dmg` y arrastra **ParraOS** a **Aplicaciones**.
 2. La app no está firmada con un certificado de Apple Developer, así que la primera vez macOS la bloqueará.
    Para abrirla: **Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente**.
 
@@ -41,7 +41,7 @@ Necesita un Mac con Apple Silicon (M1 o posterior) y macOS 14 o superior.
 El archivo `.xcodeproj` no se guarda en git: se genera a partir de `project.yml`.
 
 ```bash
-cd MediMac
+cd ParraOS
 xcodegen generate
 ```
 
@@ -49,30 +49,30 @@ Hay que volver a ejecutarlo cada vez que se añadan o se borren archivos, o se c
 
 ## Ejecutar
 
-1. Abre `MediMac.xcodeproj` en Xcode.
-2. Elige el esquema **MediMac** y pulsa ▶︎ (`⌘R`).
-3. Aparecerá el icono de MediMac en la barra de menú, junto a la batería. Al pulsarlo se abre el panel
+1. Abre `ParraOS.xcodeproj` en Xcode.
+2. Elige el esquema **ParraOS** y pulsa ▶︎ (`⌘R`).
+3. Aparecerá el icono de ParraOS en la barra de menú, junto a la batería. Al pulsarlo se abre el panel
    con las métricas.
 4. **Notch**, como la Dynamic Island del iPhone:
    - Recogido: si suena música en la app Música, se ven la carátula a la izquierda y unas barras de
      sonido a la derecha. Sin música, el notch se ve normal.
    - Al pasar el cursor por el notch se despliega con la canción (⏮ ⏯ ⏭) y las métricas.
      Al quitar el cursor se vuelve a recoger.
-   - La primera vez que suene música, macOS pedirá permiso para que MediMac controle Música.
+   - La primera vez que suene música, macOS pedirá permiso para que ParraOS controle Música.
 
 Para pasar los tests: `⌘U` en Xcode, o desde la terminal:
 
 ```bash
-xcodebuild -project MediMac.xcodeproj -scheme MediMac -destination 'platform=macOS,arch=arm64' test
+xcodebuild -project ParraOS.xcodeproj -scheme ParraOS -destination 'platform=macOS,arch=arm64' test
 ```
 
 ## Estructura de carpetas
 
 ```
-MediMac/
+ParraOS/
 ├── project.yml          → configuración del proyecto para XcodeGen
-├── MediMac/
-│   ├── App/             → punto de entrada (MediMacApp) con el MenuBarExtra
+├── ParraOS/
+│   ├── App/             → punto de entrada (ParraOSApp) con el MenuBarExtra
 │   ├── Models/          → SystemStats (métricas) y NowPlaying (canción que suena)
 │   ├── Monitor/         → SystemMonitor (temporizador de 1 s) y un lector por recurso, música incluida
 │   ├── Notch/           → NotchController: notch recogido/desplegado con DynamicNotchKit
@@ -82,7 +82,8 @@ MediMac/
 │   ├── Utilities/       → formateadores de texto (%, GB, MB/s)
 │   └── Resources/       → Info.plist (generado), AppIcon.icon (icono de la app) y Assets.xcassets
 │                          (MenuBarIcon, el icono de la barra de menú)
-└── MediMacTests/        → tests de los cálculos de CPU, velocidad de red y temperatura media
+├── ParraOSTests/        → tests de los cálculos de CPU, velocidad de red y temperatura media
+└── docs/                → captura del instalador que se ve en este README
 ```
 
 ## Cómo se lee cada métrica
