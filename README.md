@@ -10,11 +10,11 @@ sin icono en el Dock.
 ## Descarga
 
 **[Descargar ParraOS.dmg](https://github.com/Luisparrach22/ParraOS/releases/latest/download/ParraOS.dmg)**
-(última versión, ahora la [1.0](https://github.com/Luisparrach22/ParraOS/releases/tag/v1.0)).
+(última versión, ahora la [1.0.1](https://github.com/Luisparrach22/ParraOS/releases/tag/v1.0.1)).
 Necesita un Mac con Apple Silicon (M1 o posterior) y macOS 14 o superior.
 
 <p align="center">
-  <img src="docs/instalador.png" alt="Ventana del instalador de ParraOS" width="520">
+  <img src="docs/instalador-parraos.png" alt="Ventana del instalador de ParraOS" width="520">
 </p>
 
 1. Abre el `.dmg` y arrastra **ParraOS** a **Aplicaciones**.
