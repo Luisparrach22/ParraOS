@@ -102,6 +102,8 @@ avisos en vez de preguntar cada segundo, y las barras del notch las anima Core A
   (Spotify, navegador…) sin usar APIs privadas.
 - **Permiso de Música:** si lo deniegas, el notch no muestra música. Se cambia en Ajustes del Sistema →
   Privacidad y seguridad → Automatización. Con la firma local, macOS puede volver a pedirlo tras recompilar.
-- **Notch:** solo aparece en pantallas con notch. En un Mac sin notch las métricas siguen en el menú de la barra.
+- **Notch en monitores externos:** como no tienen notch, no se ve nada hasta pasar el cursor por el
+  centro de la parte de arriba de la pantalla; entonces se despliega igual que en el MacBook y al
+  quitar el cursor se esconde. Esa zona (300 pt de ancho) tapa los clics de la barra de menú que caigan debajo.
 - La app necesita el **App Sandbox desactivado** para leer IOKit, por lo que no se puede publicar
   en la Mac App Store tal como está.
