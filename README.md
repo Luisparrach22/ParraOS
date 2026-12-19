@@ -10,10 +10,17 @@ sin icono en el Dock.
 ## Requisitos
 
 - macOS 14 o superior (probada en un MacBook Air M4).
-- Xcode con el SDK de macOS.
+- Xcode 26 o superior con el SDK de macOS (el icono de la app está hecho con Icon Composer).
 - [DynamicNotchKit](https://github.com/MrKai77/DynamicNotchKit) 1.1.0: Xcode la descarga sola
   por Swift Package Manager al abrir el proyecto.
 - [XcodeGen](https://github.com/yonaskolb/XcodeGen): `brew install xcodegen`
+
+## Iconos
+
+| Icono | Archivo | Detalles |
+|---|---|---|
+| App | `Resources/AppIcon.icon` | Creado con Icon Composer. En macOS 26 se ve con el efecto Liquid Glass; para versiones anteriores Xcode genera solo `AppIcon.icns`. Como la app no aparece en el Dock, se ve en Finder, Launchpad y Ajustes del Sistema. |
+| Barra de menú | `Assets.xcassets/MenuBarIcon` | PDF vectorial de 18×18 pt en modo plantilla: macOS lo pinta en blanco o negro según el modo claro u oscuro. |
 
 ## Generar el proyecto
 
@@ -30,7 +37,8 @@ Hay que volver a ejecutarlo cada vez que se añadan o se borren archivos, o se c
 
 1. Abre `MediMac.xcodeproj` en Xcode.
 2. Elige el esquema **MediMac** y pulsa ▶︎ (`⌘R`).
-3. Aparecerá un icono de indicador en la barra de menú. Al pulsarlo se abre el panel con las métricas.
+3. Aparecerá el icono de MediMac en la barra de menú, junto a la batería. Al pulsarlo se abre el panel
+   con las métricas.
 4. **Notch**, como la Dynamic Island del iPhone:
    - Recogido: si suena música en la app Música, se ven la carátula a la izquierda y unas barras de
      sonido a la derecha. Sin música, el notch se ve normal.
@@ -58,7 +66,8 @@ MediMac/
 │   ├── Views/           → MenuBarView, NotchView (desplegado) y NotchCompactViews (recogido)
 │   │   └── Components/  → vistas reutilizables (MetricView, MusicView, ArtworkView)
 │   ├── Utilities/       → formateadores de texto (%, GB, MB/s)
-│   └── Resources/       → Info.plist (generado) y Assets.xcassets
+│   └── Resources/       → Info.plist (generado), AppIcon.icon (icono de la app) y Assets.xcassets
+│                          (MenuBarIcon, el icono de la barra de menú)
 └── MediMacTests/        → tests de los cálculos de CPU, velocidad de red y temperatura media
 ```
 
