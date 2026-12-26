@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Panel que se abre al pulsar el icono de la barra de menú: métricas y pomodoro.
+/// Panel que se abre al pulsar el icono de la barra de menú: métricas, pomodoro y portapapeles.
 struct MenuBarView: View {
     let monitor: SystemMonitor
     let pomodoro: PomodoroTimer
@@ -25,6 +25,10 @@ struct MenuBarView: View {
             Divider()
 
             PomodoroView(pomodoro: pomodoro)
+
+            Divider()
+
+            ClipboardView(clipboard: monitor.clipboard)
         }
         .monospacedDigit()
         .padding()

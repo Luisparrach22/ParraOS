@@ -2,7 +2,7 @@
 
 App nativa para macOS que monitoriza en tiempo real el uso de **CPU, RAM y GPU**, la velocidad de
 **internet** (bajada y subida) y la **temperatura** del chip y de la batería. Vive en la barra de menú,
-sin icono en el Dock. También incluye un **pomodoro**.
+sin icono en el Dock. También incluye un **pomodoro** y un **historial del portapapeles**.
 
 > Estado: **Fase 2** (monitor, menú de la barra y notch al estilo Dynamic Island con la música
 > de Apple Music). Los controles rápidos llegarán en la siguiente fase.
@@ -62,6 +62,8 @@ Hay que volver a ejecutarlo cada vez que se añadan o se borren archivos, o se c
 5. **Pomodoro**: se maneja desde el panel o desde el notch desplegado. Son 25 minutos de concentración y
    5 de descanso, que empieza solo; cada fase termina con un sonido. En marcha, el tiempo que queda se ve
    en el notch recogido.
+6. **Portapapeles**: el panel guarda los últimos 20 textos copiados. Al pulsar uno se vuelve a copiar, listo
+   para pegarlo con `⌘V`.
 
 Para pasar los tests: `⌘U` en Xcode, o desde la terminal:
 
@@ -77,15 +79,15 @@ ParraOS/
 ├── ParraOS/
 │   ├── App/             → punto de entrada (ParraOSApp) con el MenuBarExtra
 │   ├── Models/          → SystemStats (métricas) y NowPlaying (canción que suena)
-│   ├── Monitor/         → SystemMonitor (temporizador de 1 s) y un lector por recurso, música incluida
+│   ├── Monitor/         → SystemMonitor (temporizador de 1 s) y un lector por recurso, música y portapapeles incluidos
 │   ├── Notch/           → NotchController: notch recogido/desplegado con DynamicNotchKit
 │   ├── Controls/        → MusicController (anterior, reproducir/pausar y siguiente) y PomodoroTimer
 │   ├── Views/           → MenuBarView, NotchView (desplegado) y NotchCompactViews (recogido)
-│   │   └── Components/  → vistas reutilizables (MetricView, MusicView, ArtworkView, PomodoroView)
+│   │   └── Components/  → vistas reutilizables (MetricView, MusicView, ArtworkView, PomodoroView, ClipboardView)
 │   ├── Utilities/       → formateadores de texto (%, GB, MB/s)
 │   └── Resources/       → Info.plist (generado), AppIcon.icon (icono de la app) y Assets.xcassets
 │                          (MenuBarIcon, el icono de la barra de menú)
-├── ParraOSTests/        → tests de CPU, velocidad de red, temperatura media y pomodoro
+├── ParraOSTests/        → tests de CPU, velocidad de red, temperatura media, pomodoro y portapapeles
 └── docs/                → captura del instalador que se ve en este README
 ```
 
@@ -106,12 +108,12 @@ Medido en un MacBook Air M4 con Música sonando (compilación Debug): **~0,3 % d
 **30 MB** de memoria. Para conseguirlo, la temperatura se lee cada 5 s, la música se actualiza por
 avisos en vez de preguntar cada segundo, y las barras del notch las anima Core Animation.
 
-El pomodoro programa un único aviso para el final.
+El pomodoro programa un único aviso para el final y el portapapeles solo compara un número cada segundo.
 Medido sin música y con todo cerrado (Debug): **~0,65 % de CPU** con un pomodoro en marcha en el notch.
 
 Para ahorrar batería, CPU, GPU, RAM, internet y temperaturas solo se leen mientras se ven: con el panel
-de la barra de menú abierto o con el notch desplegado. El resto del tiempo solo se lee la música, que el
-notch recogido necesita. Con todo cerrado, el consumo baja de **~0,06 %** a **~0,01 % de CPU**.
+de la barra de menú abierto o con el notch desplegado. El resto del tiempo solo se leen la música, que el
+notch recogido necesita, y el portapapeles. Con todo cerrado, el consumo baja de **~0,06 %** a **~0,01 % de CPU**.
 
 ## Limitaciones conocidas
 
@@ -132,5 +134,8 @@ notch recogido necesita. Con todo cerrado, el consumo baja de **~0,06 %** a **~0
 - **Notch en monitores externos:** como no tienen notch, no se ve nada hasta pasar el cursor por el
   centro de la parte de arriba de la pantalla; entonces se despliega igual que en el MacBook y al
   quitar el cursor se esconde. Esa zona (300 pt de ancho) tapa los clics de la barra de menú que caigan debajo.
+- **Portapapeles:** solo guarda texto, no imágenes ni archivos, y se borra al cerrar la app. Descarta lo que los
+  gestores de contraseñas marcan como secreto. Si se copian dos textos en menos de un segundo, solo guarda el último.
+  Si macOS pregunta, hay que permitir a ParraOS pegar desde otras apps.
 - La app necesita el **App Sandbox desactivado** para leer IOKit, por lo que no se puede publicar
   en la Mac App Store tal como está.

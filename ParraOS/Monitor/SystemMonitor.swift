@@ -2,7 +2,8 @@ import Foundation
 import Observation
 
 /// Coordina los lectores y actualiza `stats` y `nowPlaying` una vez por segundo.
-/// Es el único sitio de la app con temporizador; las vistas solo observan sus datos.
+/// Es el único sitio de la app que se repite cada segundo; las vistas solo observan sus datos.
+/// Por eso también revisa el portapapeles, en vez de tener otro temporizador para él.
 /// Las métricas solo se leen mientras alguna vista las muestra (panel de la barra o notch desplegado),
 /// para ahorrar batería. La música se lee siempre porque el notch recogido la necesita.
 @Observable
@@ -10,6 +11,7 @@ final class SystemMonitor {
     private(set) var stats = SystemStats()
     /// Canción que suena en Música, o nil si no suena nada.
     private(set) var nowPlaying: NowPlaying?
+    let clipboard = ClipboardHistory()
 
     private let cpuReader = CPUReader()
     private let memoryReader = MemoryReader()
@@ -53,6 +55,8 @@ final class SystemMonitor {
         if music != nowPlaying {
             nowPlaying = music
         }
+
+        clipboard.update()
 
         guard openViews > 0 else { return }
 

@@ -1,0 +1,80 @@
+import SwiftUI
+
+/// Lista de los últimos textos copiados. Al pulsar uno se vuelve a copiar.
+struct ClipboardView: View {
+    let clipboard: ClipboardHistory
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Text("Portapapeles")
+                    .foregroundStyle(.secondary)
+                Spacer()
+                Button("Borrar", action: clipboard.clear)
+                    .buttonStyle(.plain)
+                    .foregroundStyle(.secondary)
+                    .disabled(clipboard.texts.isEmpty)
+            }
+
+            if clipboard.needsPermission {
+                Text("Para guardar lo que copias, permite a ParraOS pegar desde otras apps en Ajustes del Sistema → Privacidad y seguridad.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else if clipboard.texts.isEmpty {
+                Text("Lo que copies aparecerá aquí")
+                    .font(.caption)
+                    .foregroundStyle(.tertiary)
+            }
+
+            if !clipboard.texts.isEmpty {
+                ScrollView {
+                    VStack(spacing: 2) {
+                        ForEach(clipboard.texts, id: \.self) { text in
+                            ClipboardRow(text: text, isCurrent: text == clipboard.texts.first) {
+                                clipboard.copy(text)
+                            }
+                        }
+                    }
+                }
+                // Hasta 5 filas a la vista; el resto, con scroll.
+                .frame(height: CGFloat(min(clipboard.texts.count, 5)) * 26)
+            }
+        }
+    }
+}
+
+/// Fila del historial. El texto más reciente lleva una marca.
+private struct ClipboardRow: View {
+    let text: String
+    let isCurrent: Bool
+    let action: () -> Void
+
+    @State private var isHovering = false
+
+    var body: some View {
+        Button(action: action) {
+            HStack {
+                // Solo se pinta el principio: con textos muy largos la lista iría lenta.
+                Text(text.prefix(100).trimmingCharacters(in: .whitespacesAndNewlines))
+                    .lineLimit(1)
+                Spacer()
+                if isCurrent {
+                    Image(systemName: "checkmark")
+                        .foregroundStyle(.secondary)
+                } else if isHovering {
+                    Image(systemName: "doc.on.doc")
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .font(.system(size: 12))
+            .padding(.horizontal, 6)
+            .frame(height: 24)
+            .background(isHovering ? Color.primary.opacity(0.1) : .clear, in: RoundedRectangle(cornerRadius: 5))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .onHover { isHovering = $0 }
+        .help(String(text.prefix(500)))
+    }
+}
