@@ -2,7 +2,8 @@
 
 App nativa para macOS que monitoriza en tiempo real el uso de **CPU, RAM y GPU**, la velocidad de
 **internet** (bajada y subida) y la **temperatura** del chip y de la batería. Vive en la barra de menú,
-sin icono en el Dock. También incluye un **pomodoro** y un **historial del portapapeles**.
+sin icono en el Dock. También incluye un **pomodoro**, un **historial del portapapeles** y una
+**vista previa de las ventanas** al pasar el cursor por el Dock.
 
 > Estado: **Fase 2** (monitor, menú de la barra y notch al estilo Dynamic Island con la música
 > de Apple Music). Los controles rápidos llegarán en la siguiente fase.
@@ -64,6 +65,9 @@ Hay que volver a ejecutarlo cada vez que se añadan o se borren archivos, o se c
    en el notch recogido.
 6. **Portapapeles**: el panel guarda los últimos 20 textos copiados. Al pulsar uno se vuelve a copiar, listo
    para pegarlo con `⌘V`.
+7. **Vista previa del Dock**: se activa con el interruptor del panel. Al pasar el cursor por el icono de una app
+   abierta se ven sus ventanas, y al pulsar una se trae al frente. Necesita dos permisos en Ajustes del Sistema →
+   Privacidad y seguridad: **Accesibilidad** (saber qué icono se señala) y **Grabación de pantalla** (miniaturas).
 
 Para pasar los tests: `⌘U` en Xcode, o desde la terminal:
 
@@ -78,16 +82,18 @@ ParraOS/
 ├── project.yml          → configuración del proyecto para XcodeGen
 ├── ParraOS/
 │   ├── App/             → punto de entrada (ParraOSApp) con el MenuBarExtra
-│   ├── Models/          → SystemStats (métricas) y NowPlaying (canción que suena)
+│   ├── Models/          → SystemStats (métricas), NowPlaying (canción que suena) y DockWindow (ventana abierta)
 │   ├── Monitor/         → SystemMonitor (temporizador de 1 s) y un lector por recurso, música y portapapeles incluidos
 │   ├── Notch/           → NotchController: notch recogido/desplegado con DynamicNotchKit
+│   ├── Dock/            → vista previa del Dock: DockPreviewController (cuándo y dónde se muestra)
+│   │                      y DockWindowReader (ventanas y miniaturas)
 │   ├── Controls/        → MusicController (anterior, reproducir/pausar y siguiente) y PomodoroTimer
-│   ├── Views/           → MenuBarView, NotchView (desplegado) y NotchCompactViews (recogido)
+│   ├── Views/           → MenuBarView, NotchView (desplegado), NotchCompactViews (recogido) y DockPreviewView
 │   │   └── Components/  → vistas reutilizables (MetricView, MusicView, ArtworkView, PomodoroView, ClipboardView)
 │   ├── Utilities/       → formateadores de texto (%, GB, MB/s)
 │   └── Resources/       → Info.plist (generado), AppIcon.icon (icono de la app) y Assets.xcassets
 │                          (MenuBarIcon, el icono de la barra de menú)
-├── ParraOSTests/        → tests de CPU, velocidad de red, temperatura media, pomodoro y portapapeles
+├── ParraOSTests/        → tests de CPU, velocidad de red, temperatura media, pomodoro, portapapeles y posición de la vista previa
 └── docs/                → captura del instalador que se ve en este README
 ```
 
@@ -108,8 +114,10 @@ Medido en un MacBook Air M4 con Música sonando (compilación Debug): **~0,3 % d
 **30 MB** de memoria. Para conseguirlo, la temperatura se lee cada 5 s, la música se actualiza por
 avisos en vez de preguntar cada segundo, y las barras del notch las anima Core Animation.
 
-El pomodoro programa un único aviso para el final y el portapapeles solo compara un número cada segundo.
-Medido sin música y con todo cerrado (Debug): **~0,65 % de CPU** con un pomodoro en marcha en el notch.
+El pomodoro programa un único aviso para el final, el portapapeles solo compara un número cada segundo y
+la vista previa del Dock espera a que el Dock avise. Medido sin música y con todo cerrado (Debug): **~0,02 % de CPU**
+con la vista previa activada y **~0,65 %** con un pomodoro en marcha en el notch. La memoria sube unos segundos
+al capturar ventanas y después se libera.
 
 Para ahorrar batería, CPU, GPU, RAM, internet y temperaturas solo se leen mientras se ven: con el panel
 de la barra de menú abierto o con el notch desplegado. El resto del tiempo solo se leen la música, que el
@@ -134,6 +142,11 @@ notch recogido necesita, y el portapapeles. Con todo cerrado, el consumo baja de
 - **Notch en monitores externos:** como no tienen notch, no se ve nada hasta pasar el cursor por el
   centro de la parte de arriba de la pantalla; entonces se despliega igual que en el MacBook y al
   quitar el cursor se esconde. Esa zona (300 pt de ancho) tapa los clics de la barra de menú que caigan debajo.
+- **Vista previa del Dock:** usa funciones privadas de macOS (las mismas que apps como AltTab) que pueden cambiar.
+  Las ventanas que el Organizador visual aparta a un lado no se pueden capturar: se ve el icono de la app.
+  Al pulsar una ventana de otro escritorio se activa su app, pero no se puede elegir la ventana exacta.
+- **Permisos de la vista previa:** con la firma local, macOS los pierde al recompilar o actualizar la app. Hay que
+  quitar ParraOS de las dos listas y volver a añadirla.
 - **Portapapeles:** solo guarda texto, no imágenes ni archivos, y se borra al cerrar la app. Descarta lo que los
   gestores de contraseñas marcan como secreto. Si se copian dos textos en menos de un segundo, solo guarda el último.
   Si macOS pregunta, hay que permitir a ParraOS pegar desde otras apps.

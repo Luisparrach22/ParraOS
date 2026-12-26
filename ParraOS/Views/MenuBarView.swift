@@ -1,9 +1,11 @@
 import SwiftUI
 
-/// Panel que se abre al pulsar el icono de la barra de menú: métricas, pomodoro y portapapeles.
+/// Panel que se abre al pulsar el icono de la barra de menú: métricas, pomodoro, portapapeles
+/// y el interruptor de la vista previa del Dock.
 struct MenuBarView: View {
     let monitor: SystemMonitor
     let pomodoro: PomodoroTimer
+    @Bindable var dockPreview: DockPreviewController
 
     var body: some View {
         let stats = monitor.stats
@@ -29,11 +31,31 @@ struct MenuBarView: View {
             Divider()
 
             ClipboardView(clipboard: monitor.clipboard)
+
+            Divider()
+
+            Toggle(isOn: $dockPreview.isEnabled) {
+                Text("Vista previa del Dock")
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .toggleStyle(.switch)
+            .controlSize(.small)
+
+            if dockPreview.isEnabled && dockPreview.needsPermission {
+                Text("Da permiso a ParraOS en Accesibilidad y en Grabación de pantalla (Ajustes del Sistema → Privacidad y seguridad) y vuelve a abrir la app.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
         .monospacedDigit()
         .padding()
         .frame(width: 260)
-        .onAppear { monitor.viewOpened() }
+        .onAppear {
+            monitor.viewOpened()
+            // Por si se ha dado el permiso después de activar la vista previa.
+            dockPreview.start()
+        }
         .onDisappear { monitor.viewClosed() }
     }
 }
