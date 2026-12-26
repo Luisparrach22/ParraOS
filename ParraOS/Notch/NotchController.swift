@@ -13,6 +13,7 @@ final class NotchController {
     private typealias Notch = DynamicNotch<NotchView, CompactArtworkView, CompactBarsView>
 
     private let monitor: SystemMonitor
+    private let pomodoro: PomodoroTimer
     // Cada DynamicNotch dibuja una sola ventana, así que se crea uno por pantalla (la clave es su número).
     // Los de pantallas desconectadas se guardan para reutilizarlos, porque la librería nunca los libera.
     private var notches: [CGDirectDisplayID: Notch] = [:]
@@ -21,8 +22,9 @@ final class NotchController {
     private var hotZones: [NSPanel] = []
     private var screenObserver: AnyCancellable?
 
-    init(monitor: SystemMonitor) {
+    init(monitor: SystemMonitor, pomodoro: PomodoroTimer) {
         self.monitor = monitor
+        self.pomodoro = pomodoro
         showOnAllScreens()
 
         // Al conectar o desconectar un monitor el aviso llega varias veces seguidas:
@@ -82,13 +84,15 @@ final class NotchController {
         }
 
         // Estilo .notch también en pantallas sin notch; con .auto la librería no tendría estado recogido en ellas.
-        let monitor = monitor // copia local para que los bloques de las vistas no capturen self
+        // Copias locales para que los bloques de las vistas no capturen self.
+        let monitor = monitor
+        let pomodoro = pomodoro
         let notch = Notch(style: .notch) {
-            NotchView(monitor: monitor)
+            NotchView(monitor: monitor, pomodoro: pomodoro)
         } compactLeading: {
-            CompactArtworkView(monitor: monitor)
+            CompactArtworkView(monitor: monitor, pomodoro: pomodoro)
         } compactTrailing: {
-            CompactBarsView(monitor: monitor)
+            CompactBarsView(monitor: monitor, pomodoro: pomodoro)
         }
         // Pasa directamente de recogido a desplegado, sin esconderse entre medias.
         notch.transitionConfiguration.skipIntermediateHides = true

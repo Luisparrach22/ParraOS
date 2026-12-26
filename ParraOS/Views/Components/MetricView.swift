@@ -6,6 +6,7 @@ struct MetricView: View {
     let value: String
     /// Porcentaje de 0 a 100 para la barra. Si es nil (GPU sin dato) la barra se queda vacía.
     let percent: Double?
+    var color = Color.accentColor
 
     var body: some View {
         VStack(spacing: 4) {
@@ -22,7 +23,7 @@ struct MetricView: View {
                     Capsule()
                         .fill(.quaternary)
                     Capsule()
-                        .fill(Color.accentColor)
+                        .fill(color)
                         .frame(width: geometry.size.width * (percent ?? 0) / 100)
                 }
             }

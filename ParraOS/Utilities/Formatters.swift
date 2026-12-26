@@ -1,6 +1,6 @@
 import Foundation
 
-/// Convierte los valores de `SystemStats` en texto para las vistas.
+/// Convierte los valores de `SystemStats` y del pomodoro en texto para las vistas.
 enum Formatters {
     /// Porcentaje sin decimales, por ejemplo "37 %". Si no hay dato devuelve "N/D".
     static func percent(_ value: Double?) -> String {
@@ -30,5 +30,12 @@ enum Formatters {
     static func temperature(_ value: Double?) -> String {
         guard let value else { return "N/D" }
         return String(format: "%.0f °C", value)
+    }
+
+    /// Tiempo en minutos y segundos, por ejemplo "24:59".
+    static func time(_ seconds: TimeInterval) -> String {
+        // Se redondea hacia arriba para que llegue a "0:00" justo al terminar.
+        let total = Int(seconds.rounded(.up))
+        return String(format: "%d:%02d", total / 60, total % 60)
     }
 }

@@ -2,7 +2,7 @@
 
 App nativa para macOS que monitoriza en tiempo real el uso de **CPU, RAM y GPU**, la velocidad de
 **internet** (bajada y subida) y la **temperatura** del chip y de la batería. Vive en la barra de menú,
-sin icono en el Dock.
+sin icono en el Dock. También incluye un **pomodoro**.
 
 > Estado: **Fase 2** (monitor, menú de la barra y notch al estilo Dynamic Island con la música
 > de Apple Music). Los controles rápidos llegarán en la siguiente fase.
@@ -59,6 +59,9 @@ Hay que volver a ejecutarlo cada vez que se añadan o se borren archivos, o se c
    - Al pasar el cursor por el notch se despliega con la canción (⏮ ⏯ ⏭) y las métricas.
      Al quitar el cursor se vuelve a recoger.
    - La primera vez que suene música, macOS pedirá permiso para que ParraOS controle Música.
+5. **Pomodoro**: se maneja desde el panel o desde el notch desplegado. Son 25 minutos de concentración y
+   5 de descanso, que empieza solo; cada fase termina con un sonido. En marcha, el tiempo que queda se ve
+   en el notch recogido.
 
 Para pasar los tests: `⌘U` en Xcode, o desde la terminal:
 
@@ -76,13 +79,13 @@ ParraOS/
 │   ├── Models/          → SystemStats (métricas) y NowPlaying (canción que suena)
 │   ├── Monitor/         → SystemMonitor (temporizador de 1 s) y un lector por recurso, música incluida
 │   ├── Notch/           → NotchController: notch recogido/desplegado con DynamicNotchKit
-│   ├── Controls/        → MusicController: anterior, reproducir/pausar y siguiente
+│   ├── Controls/        → MusicController (anterior, reproducir/pausar y siguiente) y PomodoroTimer
 │   ├── Views/           → MenuBarView, NotchView (desplegado) y NotchCompactViews (recogido)
-│   │   └── Components/  → vistas reutilizables (MetricView, MusicView, ArtworkView)
+│   │   └── Components/  → vistas reutilizables (MetricView, MusicView, ArtworkView, PomodoroView)
 │   ├── Utilities/       → formateadores de texto (%, GB, MB/s)
 │   └── Resources/       → Info.plist (generado), AppIcon.icon (icono de la app) y Assets.xcassets
 │                          (MenuBarIcon, el icono de la barra de menú)
-├── ParraOSTests/        → tests de los cálculos de CPU, velocidad de red y temperatura media
+├── ParraOSTests/        → tests de CPU, velocidad de red, temperatura media y pomodoro
 └── docs/                → captura del instalador que se ve en este README
 ```
 
@@ -102,6 +105,9 @@ ParraOS/
 Medido en un MacBook Air M4 con Música sonando (compilación Debug): **~0,3 % de CPU** (de un núcleo),
 **30 MB** de memoria. Para conseguirlo, la temperatura se lee cada 5 s, la música se actualiza por
 avisos en vez de preguntar cada segundo, y las barras del notch las anima Core Animation.
+
+El pomodoro programa un único aviso para el final.
+Medido sin música y con todo cerrado (Debug): **~0,65 % de CPU** con un pomodoro en marcha en el notch.
 
 Para ahorrar batería, CPU, GPU, RAM, internet y temperaturas solo se leen mientras se ven: con el panel
 de la barra de menú abierto o con el notch desplegado. El resto del tiempo solo se lee la música, que el

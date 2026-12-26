@@ -1,9 +1,10 @@
 import SwiftUI
 
-/// Contenido del notch desplegado: la música (si suena algo) y debajo CPU, GPU y RAM con barra,
+/// Contenido del notch desplegado: la música (si suena algo), el pomodoro y debajo CPU, GPU y RAM con barra,
 /// la velocidad de internet con ↓ (bajada) y ↑ (subida) y las temperaturas.
 struct NotchView: View {
     let monitor: SystemMonitor
+    let pomodoro: PomodoroTimer
 
     var body: some View {
         let stats = monitor.stats
@@ -13,6 +14,9 @@ struct NotchView: View {
                 MusicView(nowPlaying: nowPlaying)
                 Divider()
             }
+
+            PomodoroView(pomodoro: pomodoro)
+            Divider()
 
             MetricView(title: "CPU", value: Formatters.percent(stats.cpuUsage), percent: stats.cpuUsage)
             MetricView(title: "GPU", value: Formatters.percent(stats.gpuUsage), percent: stats.gpuUsage)

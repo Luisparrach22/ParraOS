@@ -1,28 +1,48 @@
 import SwiftUI
 
 // Vistas de los dos lados del notch recogido, como la Dynamic Island del iPhone.
-// Sin música no muestran nada y el notch se ve normal.
+// Sin música ni pomodoro no muestran nada y el notch se ve normal.
 
-/// Lado izquierdo: la carátula de la canción que suena.
+/// Lado izquierdo: la carátula de la canción que suena o, sin música, el icono del pomodoro en marcha.
 struct CompactArtworkView: View {
     let monitor: SystemMonitor
+    let pomodoro: PomodoroTimer
 
     var body: some View {
         if let nowPlaying = monitor.nowPlaying {
             ArtworkView(image: nowPlaying.artwork, size: 20)
+        } else if pomodoro.isActive {
+            Image(systemName: "timer")
+                .foregroundStyle(pomodoro.phase.color)
         }
     }
 }
 
-/// Lado derecho: barras de sonido que se mueven mientras suena la música.
+/// Lado derecho: el tiempo del pomodoro o, si no hay ninguno, barras de sonido que se mueven con la música.
 struct CompactBarsView: View {
     let monitor: SystemMonitor
+    let pomodoro: PomodoroTimer
 
     var body: some View {
-        if let nowPlaying = monitor.nowPlaying {
+        if pomodoro.isRunning {
+            TimelineView(.periodic(from: .now, by: 1)) { context in
+                timeText(at: context.date)
+            }
+        } else if pomodoro.isActive {
+            // En pausa el tiempo no cambia, así que no hace falta redibujarlo.
+            timeText(at: .now)
+        } else if let nowPlaying = monitor.nowPlaying {
             SoundBarsView(isPlaying: nowPlaying.isPlaying)
                 .frame(width: 18, height: 16)
         }
+    }
+
+    private func timeText(at date: Date) -> some View {
+        Text(Formatters.time(pomodoro.remainingTime(at: date)))
+            .font(.system(size: 12, weight: .semibold))
+            .monospacedDigit()
+            .foregroundStyle(pomodoro.phase.color)
+            .opacity(pomodoro.isRunning ? 1 : 0.5)
     }
 }
 
