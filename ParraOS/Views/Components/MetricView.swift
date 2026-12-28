@@ -21,7 +21,7 @@ struct MetricView: View {
             GeometryReader { geometry in
                 ZStack(alignment: .leading) {
                     Capsule()
-                        .fill(.quaternary)
+                        .fill(Color.primary.opacity(0.15))
                     Capsule()
                         .fill(color)
                         .frame(width: geometry.size.width * (percent ?? 0) / 100)

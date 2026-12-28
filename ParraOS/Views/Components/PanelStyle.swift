@@ -8,18 +8,30 @@ extension Color {
 }
 
 extension View {
-    /// Tarjeta del panel con el efecto Liquid Glass. Antes de macOS 26 no existe, así que se usa un fondo semitransparente.
+    /// Fondo del panel con el efecto Liquid Glass. Antes de macOS 26 no existe, así que se usa un material translúcido.
     @ViewBuilder
-    func card() -> some View {
-        let content = self
-            .padding(12)
-            .frame(maxWidth: .infinity)
+    func panelBackground() -> some View {
+        let shape = RoundedRectangle(cornerRadius: 24)
 
         if #available(macOS 26.0, *) {
-            // .clear es la variante más transparente: el fondo del panel ya es cristal esmerilado.
-            content.glassEffect(.clear, in: .rect(cornerRadius: 16))
+            // El tinte es claro u oscuro según el modo del sistema. Con menos opacidad
+            // el texto no se lee bien cuando hay una ventana blanca detrás.
+            self
+                .glassEffect(.clear.tint(Color(nsColor: .windowBackgroundColor).opacity(0.7)), in: shape)
+                .overlay { shape.strokeBorder(.primary.opacity(0.12)) }
         } else {
-            content.background(.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 16))
+            self.background(.regularMaterial, in: shape)
         }
+    }
+
+    /// Tarjeta para cada apartado del panel.
+    func card() -> some View {
+        let shape = RoundedRectangle(cornerRadius: 14)
+
+        return self
+            .padding(12)
+            .frame(maxWidth: .infinity)
+            .background(Color.primary.opacity(0.08), in: shape)
+            .overlay { shape.strokeBorder(Color.primary.opacity(0.08)) }
     }
 }

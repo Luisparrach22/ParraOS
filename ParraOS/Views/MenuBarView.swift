@@ -1,26 +1,26 @@
 import SwiftUI
 
-/// Panel que se abre al pulsar el icono de la barra de menú: medidores de consumo, pomodoro, portapapeles
-/// y el interruptor de la vista previa del Dock.
+/// Panel que se abre al pulsar el icono de la barra de menú: medidores de consumo, pomodoro
+/// y portapapeles.
 struct MenuBarView: View {
     let monitor: SystemMonitor
     let pomodoro: PomodoroTimer
-    @Bindable var dockPreview: DockPreviewController
 
     var body: some View {
         let stats = monitor.stats
 
         VStack(alignment: .leading, spacing: 8) {
-            Text("ParraOS")
-                .font(.headline)
-                .padding(.leading, 4)
+            VStack(alignment: .leading, spacing: 10) {
+                Text("ParraOS")
+                    .font(.headline)
 
-            HStack {
-                GaugeView(title: "CPU", percent: stats.cpuUsage)
-                Spacer()
-                GaugeView(title: "GPU", percent: stats.gpuUsage)
-                Spacer()
-                GaugeView(title: "RAM", percent: stats.memoryUsage)
+                HStack {
+                    GaugeView(title: "CPU", percent: stats.cpuUsage)
+                    Spacer()
+                    GaugeView(title: "GPU", percent: stats.gpuUsage)
+                    Spacer()
+                    GaugeView(title: "RAM", percent: stats.memoryUsage)
+                }
             }
             .card()
 
@@ -38,33 +38,15 @@ struct MenuBarView: View {
 
             ClipboardView(clipboard: monitor.clipboard)
                 .card()
-
-            VStack(alignment: .leading, spacing: 8) {
-                Toggle(isOn: $dockPreview.isEnabled) {
-                    Text("Vista previa del Dock")
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                }
-                .toggleStyle(.switch)
-                .controlSize(.small)
-
-                if dockPreview.isEnabled && dockPreview.needsPermission {
-                    Text("Da permiso a ParraOS en Accesibilidad y en Grabación de pantalla (Ajustes del Sistema → Privacidad y seguridad) y vuelve a abrir la app.")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-            }
-            .card()
         }
         .font(.system(size: 12))
         .monospacedDigit()
         .padding(12)
         .frame(width: 280)
-        .onAppear {
-            monitor.viewOpened()
-            // Por si se ha dado el permiso después de activar la vista previa.
-            dockPreview.start()
-        }
+        // Textos secundarios más marcados que los del sistema, que sobre el cristal casi no se leen.
+        .foregroundStyle(Color.primary, Color.primary.opacity(0.75), Color.primary.opacity(0.5))
+        .panelBackground()
+        .onAppear { monitor.viewOpened() }
         .onDisappear { monitor.viewClosed() }
     }
 
