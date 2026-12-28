@@ -2,6 +2,17 @@ import XCTest
 @testable import ParraOS
 
 final class PomodoroTests: XCTestCase {
+    // Los tests usan los mismos ajustes que la app: se guarda la duración del usuario y se devuelve al acabar.
+    private var savedMinutes: Any?
+
+    override func setUp() {
+        savedMinutes = UserDefaults.standard.object(forKey: PomodoroTimer.workMinutesKey)
+        UserDefaults.standard.removeObject(forKey: PomodoroTimer.workMinutesKey)
+    }
+
+    override func tearDown() {
+        UserDefaults.standard.set(savedMinutes, forKey: PomodoroTimer.workMinutesKey)
+    }
 
     func testNewPomodoroIsStoppedAt25Minutes() {
         let pomodoro = PomodoroTimer()
@@ -39,6 +50,39 @@ final class PomodoroTests: XCTestCase {
         pomodoro.finishPhase()
         XCTAssertEqual(pomodoro.phase, .work)
         XCTAssertFalse(pomodoro.isActive)
+    }
+
+    func testChangeWorkMinutes() {
+        let pomodoro = PomodoroTimer()
+        pomodoro.changeWorkMinutes(by: 15)
+
+        XCTAssertFalse(pomodoro.isActive)
+        XCTAssertEqual(pomodoro.remainingTime(at: Date()), 2400)
+
+        // Al reiniciar se mantiene la duración elegida.
+        pomodoro.start()
+        pomodoro.reset()
+        XCTAssertEqual(pomodoro.remainingTime(at: Date()), 2400)
+    }
+
+    func testWorkMinutesAreRemembered() {
+        PomodoroTimer().changeWorkMinutes(by: 15)
+
+        // Un pomodoro nuevo es como volver a abrir la app.
+        let pomodoro = PomodoroTimer()
+        XCTAssertEqual(pomodoro.workMinutes, 40)
+        XCTAssertEqual(pomodoro.remainingTime(at: Date()), 2400)
+        XCTAssertFalse(pomodoro.isActive)
+    }
+
+    func testWorkMinutesLimits() {
+        let pomodoro = PomodoroTimer()
+
+        pomodoro.changeWorkMinutes(by: -100)
+        XCTAssertEqual(pomodoro.workMinutes, 5)
+
+        pomodoro.changeWorkMinutes(by: 500)
+        XCTAssertEqual(pomodoro.workMinutes, 120)
     }
 
     func testTimeFormat() {

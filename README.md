@@ -53,16 +53,18 @@ Hay que volver a ejecutarlo cada vez que se añadan o se borren archivos, o se c
 1. Abre `ParraOS.xcodeproj` en Xcode.
 2. Elige el esquema **ParraOS** y pulsa ▶︎ (`⌘R`).
 3. Aparecerá el icono de ParraOS en la barra de menú, junto a la batería. Al pulsarlo se abre el panel
-   con las métricas.
+   con las métricas. Los medidores de CPU, GPU y RAM se ven en verde, en ámbar desde el 50 % y en rojo
+   desde el 80 %. Con clic derecho en el icono sale el menú para cerrar la app.
 4. **Notch**, como la Dynamic Island del iPhone:
    - Recogido: si suena música en la app Música, se ven la carátula a la izquierda y unas barras de
      sonido a la derecha. Sin música, el notch se ve normal.
    - Al pasar el cursor por el notch se despliega con la canción (⏮ ⏯ ⏭) y las métricas.
      Al quitar el cursor se vuelve a recoger.
    - La primera vez que suene música, macOS pedirá permiso para que ParraOS controle Música.
-5. **Pomodoro**: se maneja desde el panel o desde el notch desplegado. Son 25 minutos de concentración y
-   5 de descanso, que empieza solo; cada fase termina con un sonido. En marcha, el tiempo que queda se ve
-   en el notch recogido.
+5. **Pomodoro**: se maneja desde el panel o desde el notch desplegado. Son 25 minutos de concentración,
+   que se pueden cambiar con − y + antes de empezar (de 5 en 5, entre 5 y 120; la app recuerda
+   los elegidos), y 5 de descanso, que empieza solo; cada fase termina con un sonido. En marcha, el tiempo
+   que queda se ve en el notch recogido.
 6. **Portapapeles**: el panel guarda los últimos 20 textos copiados. Al pulsar uno se vuelve a copiar, listo
    para pegarlo con `⌘V`.
 7. **Vista previa del Dock**: se activa con el interruptor del panel. Al pasar el cursor por el icono de una app
@@ -89,7 +91,8 @@ ParraOS/
 │   │                      y DockWindowReader (ventanas y miniaturas)
 │   ├── Controls/        → MusicController (anterior, reproducir/pausar y siguiente) y PomodoroTimer
 │   ├── Views/           → MenuBarView, NotchView (desplegado), NotchCompactViews (recogido) y DockPreviewView
-│   │   └── Components/  → vistas reutilizables (MetricView, MusicView, ArtworkView, PomodoroView, ClipboardView)
+│   │   └── Components/  → vistas reutilizables (MetricView, GaugeView, MusicView, ArtworkView, PomodoroView, ClipboardView)
+│   │                      y PanelStyle (colores y tarjetas del panel)
 │   ├── Utilities/       → formateadores de texto (%, GB, MB/s)
 │   └── Resources/       → Info.plist (generado), AppIcon.icon (icono de la app) y Assets.xcassets
 │                          (MenuBarIcon, el icono de la barra de menú)

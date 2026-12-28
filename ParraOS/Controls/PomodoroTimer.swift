@@ -1,17 +1,12 @@
 import AppKit
 import Observation
 
-/// Fases del pomodoro: 25 minutos de concentración y 5 de descanso.
+/// Fases del pomodoro.
 enum PomodoroPhase {
     case work, rest
 
     var name: String {
         self == .work ? "Concentración" : "Descanso"
-    }
-
-    /// Duración en segundos.
-    var duration: TimeInterval {
-        self == .work ? 25 * 60 : 5 * 60
     }
 }
 
@@ -20,13 +15,26 @@ enum PomodoroPhase {
 /// Las vistas calculan el tiempo que queda solo mientras se ven.
 @Observable
 final class PomodoroTimer {
+    static let workMinutesKey = "pomodoroWorkMinutes"
+
     private(set) var phase = PomodoroPhase.work
+    /// Minutos de concentración (25 si el usuario no ha elegido otros). El descanso siempre dura 5.
+    private(set) var workMinutes = UserDefaults.standard.object(forKey: workMinutesKey) as? Int ?? 25
     /// Hora a la que termina la fase, o nil si está parado o en pausa.
     private(set) var endDate: Date?
     // Segundos que quedaban al pausar.
-    private var pausedTime = PomodoroPhase.work.duration
+    private var pausedTime: TimeInterval = 0
 
     @ObservationIgnored private var timer: Timer?
+
+    init() {
+        pausedTime = duration
+    }
+
+    /// Duración de la fase actual en segundos.
+    var duration: TimeInterval {
+        phase == .work ? TimeInterval(workMinutes * 60) : 5 * 60
+    }
 
     var isRunning: Bool {
         endDate != nil
@@ -34,14 +42,21 @@ final class PomodoroTimer {
 
     /// Está en marcha o pausado a medias (hay algo que enseñar en el notch recogido).
     var isActive: Bool {
-        isRunning || phase == .rest || pausedTime < phase.duration
+        isRunning || phase == .rest || pausedTime < duration
     }
 
     /// Segundos que quedan de la fase en el momento indicado.
     func remainingTime(at date: Date) -> TimeInterval {
         guard let endDate else { return pausedTime }
         // Nunca más que la fase entera: al empezar, la vista puede traer una hora un poco anterior.
-        return min(max(endDate.timeIntervalSince(date), 0), phase.duration)
+        return min(max(endDate.timeIntervalSince(date), 0), duration)
+    }
+
+    /// Suma o resta minutos a la concentración, entre 5 y 120. Solo se usa con el pomodoro sin empezar.
+    func changeWorkMinutes(by minutes: Int) {
+        workMinutes = min(max(workMinutes + minutes, 5), 120)
+        UserDefaults.standard.set(workMinutes, forKey: Self.workMinutesKey)
+        pausedTime = duration
     }
 
     func start() {
@@ -80,6 +95,6 @@ final class PomodoroTimer {
         timer?.invalidate()
         endDate = nil
         phase = newPhase
-        pausedTime = newPhase.duration
+        pausedTime = duration
     }
 }
