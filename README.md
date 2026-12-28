@@ -64,6 +64,9 @@ Hay que volver a ejecutarlo cada vez que se añadan o se borren archivos, o se c
    que se pueden cambiar con − y + antes de empezar (de 5 en 5, entre 5 y 120; la app recuerda
    los elegidos), y 5 de descanso, que empieza solo; cada fase termina con un sonido. En marcha, el tiempo
    que queda se ve en el notch recogido.
+   Al terminar la concentración, la app avisa a [n8n](https://n8n.io) en `http://localhost:5678/webhook/pomodoro`
+   con los minutos hechos, para apuntarlos en Google Sheets. Es opcional: sin n8n, el pomodoro funciona igual.
+   Los flujos están en `docs/n8n-pomodoros.json`: al importarlos hay que elegir la hoja y poner las credenciales.
 6. **Portapapeles**: el panel guarda los últimos 20 textos copiados. Al pulsar uno se vuelve a copiar, listo
    para pegarlo con `⌘V`.
 
@@ -91,7 +94,7 @@ ParraOS/
 │   └── Resources/       → Info.plist (generado), AppIcon.icon (icono de la app) y Assets.xcassets
 │                          (MenuBarIcon, el icono de la barra de menú)
 ├── ParraOSTests/        → tests de CPU, velocidad de red, temperatura media, pomodoro y portapapeles
-└── docs/                → captura del instalador que se ve en este README
+└── docs/                → captura del instalador que se ve en este README y flujos de n8n
 ```
 
 ## Cómo se lee cada métrica
@@ -137,6 +140,7 @@ notch recogido necesita, y el portapapeles. Con todo cerrado, el consumo baja de
 - **Notch en monitores externos:** como no tienen notch, no se ve nada hasta pasar el cursor por el
   centro de la parte de arriba de la pantalla; entonces se despliega igual que en el MacBook y al
   quitar el cursor se esconde. Esa zona (300 pt de ancho) tapa los clics de la barra de menú que caigan debajo.
+- **Pomodoro y n8n:** si n8n está cerrado al terminar la concentración, ese pomodoro no se apunta.
 - **Portapapeles:** solo guarda texto, no imágenes ni archivos, y se borra al cerrar la app. Descarta lo que los
   gestores de contraseñas marcan como secreto. Si se copian dos textos en menos de un segundo, solo guarda el último.
   Si macOS pregunta, hay que permitir a ParraOS pegar desde otras apps.

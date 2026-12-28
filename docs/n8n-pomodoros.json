@@ -1,0 +1,223 @@
+[
+  {
+    "id": "pomodoroApuntar1",
+    "name": "Pomodoro - Apuntar",
+    "active": false,
+    "settings": {
+      "executionOrder": "v1"
+    },
+    "nodes": [
+      {
+        "id": "a1",
+        "name": "Pomodoro terminado",
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2.1,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "pomodoro",
+          "options": {}
+        },
+        "webhookId": "pomodoro"
+      },
+      {
+        "id": "a2",
+        "name": "Apuntar en Google Sheets",
+        "type": "n8n-nodes-base.googleSheets",
+        "typeVersion": 4.7,
+        "position": [
+          260,
+          0
+        ],
+        "parameters": {
+          "operation": "append",
+          "documentId": {
+            "__rl": true,
+            "mode": "id",
+            "value": ""
+          },
+          "sheetName": {
+            "__rl": true,
+            "mode": "name",
+            "value": "Untitled"
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "Fecha": "={{ $now.toFormat('yyyy-MM-dd HH:mm') }}",
+              "Minutos": "={{ $json.body.minutos }}"
+            },
+            "matchingColumns": [],
+            "schema": [
+              {
+                "id": "Fecha",
+                "displayName": "Fecha",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "Minutos",
+                "displayName": "Minutos",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "number",
+                "canBeUsedToMatch": true
+              }
+            ]
+          },
+          "options": {
+            "cellFormat": "RAW"
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Pomodoro terminado": {
+        "main": [
+          [
+            {
+              "node": "Apuntar en Google Sheets",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "pomodoroResumen1",
+    "name": "Pomodoro - Resumen del domingo",
+    "active": false,
+    "settings": {
+      "executionOrder": "v1"
+    },
+    "nodes": [
+      {
+        "id": "b1",
+        "name": "Domingo a las 21:00",
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.2,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "field": "weeks",
+                "weeksInterval": 1,
+                "triggerAtDay": [
+                  0
+                ],
+                "triggerAtHour": 21,
+                "triggerAtMinute": 0
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "b2",
+        "name": "Leer pomodoros",
+        "type": "n8n-nodes-base.googleSheets",
+        "typeVersion": 4.7,
+        "position": [
+          260,
+          0
+        ],
+        "parameters": {
+          "operation": "read",
+          "documentId": {
+            "__rl": true,
+            "mode": "id",
+            "value": ""
+          },
+          "sheetName": {
+            "__rl": true,
+            "mode": "name",
+            "value": "Untitled"
+          },
+          "filtersUI": {},
+          "options": {}
+        },
+        "alwaysOutputData": true
+      },
+      {
+        "id": "b3",
+        "name": "Sumar la semana",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          520,
+          0
+        ],
+        "parameters": {
+          "jsCode": "// Las fechas son texto con el formato 2026-12-28 17:30, por eso se pueden comparar directamente.\nconst haceUnaSemana = $now.minus({ days: 7 }).toFormat('yyyy-MM-dd HH:mm');\n\nlet pomodoros = 0;\nlet minutos = 0;\nfor (const fila of $input.all()) {\n  if (fila.json.Fecha > haceUnaSemana) {\n    pomodoros++;\n    minutos += Number(fila.json.Minutos);\n  }\n}\n\nconst horas = Math.floor(minutos / 60);\nreturn [{ json: { mensaje: `🍅 Esta semana: ${horas} h ${minutos % 60} min en ${pomodoros} pomodoros` } }];\n"
+        }
+      },
+      {
+        "id": "b4",
+        "name": "Enviar por Telegram",
+        "type": "n8n-nodes-base.telegram",
+        "typeVersion": 1.2,
+        "position": [
+          780,
+          0
+        ],
+        "parameters": {
+          "resource": "message",
+          "operation": "sendMessage",
+          "chatId": "",
+          "text": "={{ $json.mensaje }}",
+          "additionalFields": {
+            "appendAttribution": false
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Domingo a las 21:00": {
+        "main": [
+          [
+            {
+              "node": "Leer pomodoros",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Leer pomodoros": {
+        "main": [
+          [
+            {
+              "node": "Sumar la semana",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Sumar la semana": {
+        "main": [
+          [
+            {
+              "node": "Enviar por Telegram",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    }
+  }
+]
