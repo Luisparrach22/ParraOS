@@ -53,7 +53,8 @@ Hay que volver a ejecutarlo cada vez que se añadan o se borren archivos, o se c
 2. Elige el esquema **ParraOS** y pulsa ▶︎ (`⌘R`).
 3. Aparecerá el icono de ParraOS en la barra de menú, junto a la batería. Al pulsarlo se abre el panel
    con las métricas. Los medidores de CPU, GPU y RAM se ven en verde, en ámbar desde el 50 % y en rojo
-   desde el 80 %. Con clic derecho en el icono sale el menú para cerrar la app.
+   desde el 80 %. Con clic derecho en el icono sale el menú para abrir las
+   Preferencias (por ahora, la duración del pomodoro) y para cerrar la app.
 4. **Notch**, como la Dynamic Island del iPhone:
    - Recogido: si suena música en la app Música, se ven la carátula a la izquierda y unas barras de
      sonido a la derecha. Sin música, el notch se ve normal.
@@ -87,7 +88,7 @@ ParraOS/
 │   ├── Monitor/         → SystemMonitor (temporizador de 1 s) y un lector por recurso, música y portapapeles incluidos
 │   ├── Notch/           → NotchController: notch recogido/desplegado con DynamicNotchKit
 │   ├── Controls/        → MusicController (anterior, reproducir/pausar y siguiente) y PomodoroTimer
-│   ├── Views/           → MenuBarView, NotchView (desplegado) y NotchCompactViews (recogido)
+│   ├── Views/           → MenuBarView, PreferencesView, NotchView (desplegado) y NotchCompactViews (recogido)
 │   │   └── Components/  → vistas reutilizables (MetricView, GaugeView, MusicView, ArtworkView, PomodoroView, ClipboardView)
 │   │                      y PanelStyle (colores, fondo y tarjetas del panel)
 │   ├── Utilities/       → formateadores de texto (%, GB, MB/s)
