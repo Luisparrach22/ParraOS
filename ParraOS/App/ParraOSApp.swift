@@ -19,5 +19,9 @@ struct ParraOSApp: App {
         Settings {
             EmptyView()
         }
+        .commands {
+            // Sin esto, ⌘, abriría la ventana vacía de esta escena.
+            CommandGroup(replacing: .appSettings) {}
+        }
     }
 }

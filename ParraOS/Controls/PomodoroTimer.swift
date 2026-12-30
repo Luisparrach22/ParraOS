@@ -63,7 +63,12 @@ final class PomodoroTimer {
         endDate = Date().addingTimeInterval(pausedTime)
         // En modo .common para que avise aunque haya un menú abierto.
         let timer = Timer(timeInterval: pausedTime, repeats: false) { [weak self] _ in
-            self?.finishPhase()
+            guard let self else { return }
+            // Se avisa aquí y no en finishPhase para que los tests no apunten pomodoros falsos.
+            if phase == .work {
+                sendToN8n()
+            }
+            finishPhase()
         }
         RunLoop.main.add(timer, forMode: .common)
         self.timer = timer
@@ -89,6 +94,15 @@ final class PomodoroTimer {
         } else {
             reset()
         }
+    }
+
+    /// Envía los minutos a n8n, que los apunta en Google Sheets. Si n8n no está abierto, ese pomodoro no se apunta.
+    private func sendToN8n() {
+        var request = URLRequest(url: URL(string: "http://localhost:5678/webhook/pomodoro")!)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpBody = Data("{\"minutos\": \(workMinutes)}".utf8)
+        URLSession.shared.dataTask(with: request).resume()
     }
 
     private func change(to newPhase: PomodoroPhase) {

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Icono de la barra de menú. Con clic izquierdo abre el panel y con clic derecho el menú para salir.
+/// Icono de la barra de menú. Con clic izquierdo abre el panel y con clic derecho el menú con Preferencias y Salir.
 /// No se usa MenuBarExtra porque pone un fondo esmerilado que no se puede quitar y tapa el Liquid Glass:
 /// aquí el panel es una ventana transparente con su propio fondo de cristal.
 @MainActor
@@ -11,6 +11,8 @@ final class MenuBarController: NSObject, NSWindowDelegate {
     private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
     private let panel = MenuBarPanel(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: true)
     private var closeDate = Date.distantPast
+    // Se crea la primera vez que se abre y después se reutiliza.
+    private lazy var preferencesWindow = makePreferencesWindow()
 
     init(monitor: SystemMonitor, pomodoro: PomodoroTimer) {
         self.monitor = monitor
@@ -93,8 +95,26 @@ final class MenuBarController: NSObject, NSWindowDelegate {
     private func showMenu() {
         guard let button = statusItem.button else { return }
         let menu = NSMenu()
+        menu.addItem(withTitle: "Preferencias…", action: #selector(openPreferences), keyEquivalent: "").target = self
+        menu.addItem(.separator())
         menu.addItem(withTitle: "Salir de ParraOS", action: #selector(NSApplication.terminate), keyEquivalent: "")
         menu.popUp(positioning: nil, at: NSPoint(x: 0, y: button.bounds.height + 6), in: button)
+    }
+
+    @objc private func openPreferences() {
+        // La app no sale en el Dock: hay que activarla para que la ventana quede delante de las demás.
+        NSApp.activate()
+        preferencesWindow.makeKeyAndOrderFront(nil)
+    }
+
+    private func makePreferencesWindow() -> NSWindow {
+        let window = NSWindow(contentViewController: NSHostingController(rootView: PreferencesView(pomodoro: pomodoro)))
+        window.title = "Preferencias de ParraOS"
+        window.styleMask = [.titled, .closable]
+        // Al cerrarla solo se oculta, para poder abrirla otra vez.
+        window.isReleasedWhenClosed = false
+        window.center()
+        return window
     }
 }
 
