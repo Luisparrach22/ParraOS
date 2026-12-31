@@ -6,6 +6,8 @@ struct MenuBarView: View {
     let monitor: SystemMonitor
     let pomodoro: PomodoroTimer
     let controls: AppControls
+    /// Abre la ventana de procesos con ese orden.
+    let openProcesses: (KeyPathComparator<ProcessRow>) -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -43,12 +45,19 @@ struct MenuBarView: View {
                 .font(.headline)
 
             HStack {
-                GaugeView(title: "CPU", percent: stats.cpuUsage)
+                Button { openProcesses(KeyPathComparator(\.cpu, order: .reverse)) } label: {
+                    GaugeView(title: "CPU", percent: stats.cpuUsage)
+                }
+                .help("Ver los procesos")
                 Spacer()
                 GaugeView(title: "GPU", percent: stats.gpuUsage)
                 Spacer()
-                GaugeView(title: "RAM", percent: stats.memoryUsage)
+                Button { openProcesses(KeyPathComparator(\.memory, order: .reverse)) } label: {
+                    GaugeView(title: "RAM", percent: stats.memoryUsage)
+                }
+                .help("Ver los procesos")
             }
+            .buttonStyle(.plain)
 
             CoresView(usages: stats.coreUsages)
         }
