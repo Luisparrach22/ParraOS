@@ -8,6 +8,17 @@ enum Formatters {
         return String(format: "%.0f %%", value)
     }
 
+    /// Porcentaje con un decimal, para los procesos, que suelen gastar menos de un 1 %.
+    static func decimalPercent(_ value: Double) -> String {
+        String(format: "%.1f %%", value)
+    }
+
+    /// Memoria de un proceso: en MB por debajo de 1 GB. Si es 0 es que no se puede leer.
+    static func shortMemory(_ bytes: UInt64) -> String {
+        guard bytes > 0 else { return "—" }
+        return bytes < 1_073_741_824 ? String(format: "%.0f MB", Double(bytes) / 1_048_576) : memory(bytes)
+    }
+
     /// Memoria en GB binarios (1 GB = 1024³ bytes), igual que el Monitor de Actividad.
     static func memory(_ bytes: UInt64) -> String {
         String(format: "%.1f GB", Double(bytes) / 1_073_741_824)

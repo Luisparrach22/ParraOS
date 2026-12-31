@@ -9,6 +9,7 @@ struct ParraOSApp: App {
     // Se guardan aquí para que el notch y el icono sigan vivos mientras la app esté abierta.
     private let notchController: NotchController
     private let menuBarController: MenuBarController
+    private let processWindowController = ProcessWindowController()
     private let clipboardWindowController: ClipboardWindowController
     private let windowSuggestionController = WindowSuggestionController()
     private let windowSwitcherController: WindowSwitcherController
@@ -16,7 +17,7 @@ struct ParraOSApp: App {
     init() {
         AppAppearance.applySaved()
         notchController = NotchController(monitor: monitor, pomodoro: pomodoro)
-        menuBarController = MenuBarController(monitor: monitor, pomodoro: pomodoro, controls: controls)
+        menuBarController = MenuBarController(monitor: monitor, pomodoro: pomodoro, controls: controls, processWindowController: processWindowController)
         clipboardWindowController = ClipboardWindowController(clipboard: monitor.clipboard)
         windowSwitcherController = WindowSwitcherController(switcher: controls.windowSwitcher, shortcuts: controls.shortcuts)
         connectShortcuts()
@@ -31,6 +32,7 @@ struct ParraOSApp: App {
     private func connectShortcuts() {
         let menuBarController = menuBarController
         let clipboardWindowController = clipboardWindowController
+        let processWindowController = processWindowController
         let screenDimmer = controls.screenDimmer
         let finderMover = controls.finderMover
         let windowManager = controls.windowManager
@@ -38,6 +40,7 @@ struct ParraOSApp: App {
 
         controls.shortcuts.handlers = [
             .openPanel: { menuBarController.togglePanel() },
+            .openProcesses: { processWindowController.open() },
             .openClipboard: { clipboardWindowController.toggle() },
             .pastePlainText: { clipboardWindowController.pasteLastAsPlainText() },
             .switchWindows: { windowSwitcherController.next() },

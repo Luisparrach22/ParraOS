@@ -8,6 +8,7 @@ final class MenuBarController: NSObject, NSWindowDelegate {
     private let monitor: SystemMonitor
     private let pomodoro: PomodoroTimer
     private let controls: AppControls
+    private let processWindowController: ProcessWindowController
 
     private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
     private let panel = FloatingPanel()
@@ -15,10 +16,11 @@ final class MenuBarController: NSObject, NSWindowDelegate {
     // Se crea la primera vez que se abre y después se reutiliza.
     private lazy var preferencesWindow = makePreferencesWindow()
 
-    init(monitor: SystemMonitor, pomodoro: PomodoroTimer, controls: AppControls) {
+    init(monitor: SystemMonitor, pomodoro: PomodoroTimer, controls: AppControls, processWindowController: ProcessWindowController) {
         self.monitor = monitor
         self.pomodoro = pomodoro
         self.controls = controls
+        self.processWindowController = processWindowController
         super.init()
 
         statusItem.button?.image = NSImage(named: "MenuBarIcon")
@@ -79,7 +81,10 @@ final class MenuBarController: NSObject, NSWindowDelegate {
         guard let icon = statusItem.button?.window, let screen = icon.screen else { return }
 
         // La vista se crea al abrir y se quita al cerrar, para que las métricas solo se lean mientras se ven.
-        let view = MenuBarView(monitor: monitor, pomodoro: pomodoro, controls: controls)
+        let view = MenuBarView(monitor: monitor, pomodoro: pomodoro, controls: controls) { [weak self] order in
+            // El panel se cierra solo, porque la ventana de procesos recibe el foco.
+            self?.processWindowController.open(sortedBy: order)
+        }
             .onGeometryChange(for: CGFloat.self) { geometry in
                 geometry.size.height
             } action: { [weak self] height in

@@ -2,13 +2,14 @@ import Carbon.HIToolbox
 
 /// Acciones que se pueden lanzar con un atajo desde cualquier app.
 enum ShortcutAction: String, CaseIterable {
-    case openPanel, openClipboard, pastePlainText, switchWindows, searchWindows, dimMore, dimLess, moveFiles
+    case openPanel, openProcesses, openClipboard, pastePlainText, switchWindows, searchWindows, dimMore, dimLess, moveFiles
     case windowLeft, windowRight, windowFull, windowTopLeft, windowTopRight, windowBottomLeft, windowBottomRight
     case windowCenter, windowWidescreen, matchWindow
 
     var name: String {
         switch self {
         case .openPanel: "Abrir el panel"
+        case .openProcesses: "Abrir los procesos"
         case .openClipboard: "Abrir el portapapeles"
         case .pastePlainText: "Pegar lo último como texto plano"
         case .switchWindows: "Cambiar de ventana"
@@ -33,6 +34,7 @@ enum ShortcutAction: String, CaseIterable {
     var defaultShortcut: Shortcut? {
         switch self {
         case .openPanel: Shortcut(keyCode: kVK_ANSI_P, modifiers: controlKey | optionKey, key: "P")
+        case .openProcesses: Shortcut(keyCode: kVK_ANSI_A, modifiers: controlKey | optionKey, key: "A")
         case .openClipboard: Shortcut(keyCode: kVK_ANSI_V, modifiers: shiftKey | cmdKey, key: "V")
         case .pastePlainText: Shortcut(keyCode: kVK_ANSI_V, modifiers: controlKey, key: "V")
         case .switchWindows: Shortcut(keyCode: kVK_Tab, modifiers: optionKey, key: "⇥")
@@ -64,7 +66,7 @@ enum ShortcutAction: String, CaseIterable {
         case .windowBottomRight: .bottomRight
         case .windowCenter: .center
         case .windowWidescreen: .widescreen
-        case .openPanel, .openClipboard, .pastePlainText, .switchWindows, .searchWindows, .dimMore, .dimLess, .moveFiles, .matchWindow: nil
+        case .openPanel, .openProcesses, .openClipboard, .pastePlainText, .switchWindows, .searchWindows, .dimMore, .dimLess, .moveFiles, .matchWindow: nil
         }
     }
 
