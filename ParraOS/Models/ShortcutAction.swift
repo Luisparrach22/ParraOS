@@ -4,7 +4,7 @@ import Carbon.HIToolbox
 enum ShortcutAction: String, CaseIterable {
     case openPanel, openProcesses, openClipboard, pastePlainText, switchWindows, searchWindows, dimMore, dimLess, moveFiles
     case windowLeft, windowRight, windowFull, windowTopLeft, windowTopRight, windowBottomLeft, windowBottomRight
-    case windowCenter, windowWidescreen, matchWindow
+    case windowCenter, windowWidescreen, matchWindow, saveLayout
 
     var name: String {
         switch self {
@@ -27,6 +27,7 @@ enum ShortcutAction: String, CaseIterable {
         case .windowCenter: "Centrar"
         case .windowWidescreen: "Ajustar a 16:9"
         case .matchWindow: "Al sitio de otra ventana colocada"
+        case .saveLayout: "Guardar la distribución"
         }
     }
 
@@ -51,6 +52,7 @@ enum ShortcutAction: String, CaseIterable {
         case .windowCenter: Shortcut(keyCode: kVK_ANSI_C, modifiers: controlKey | optionKey, key: "C")
         case .windowWidescreen: Shortcut(keyCode: kVK_ANSI_F, modifiers: controlKey | optionKey, key: "F")
         case .matchWindow: Shortcut(keyCode: kVK_Space, modifiers: controlKey, key: "Espacio")
+        case .saveLayout: Shortcut(keyCode: kVK_ANSI_G, modifiers: controlKey | optionKey, key: "G")
         }
     }
 
@@ -66,12 +68,12 @@ enum ShortcutAction: String, CaseIterable {
         case .windowBottomRight: .bottomRight
         case .windowCenter: .center
         case .windowWidescreen: .widescreen
-        case .openPanel, .openProcesses, .openClipboard, .pastePlainText, .switchWindows, .searchWindows, .dimMore, .dimLess, .moveFiles, .matchWindow: nil
+        case .openPanel, .openProcesses, .openClipboard, .pastePlainText, .switchWindows, .searchWindows, .dimMore, .dimLess, .moveFiles, .matchWindow, .saveLayout: nil
         }
     }
 
     /// Las de ventanas salen en su propio apartado de Preferencias.
     var isForWindows: Bool {
-        windowPosition != nil || self == .matchWindow
+        windowPosition != nil || self == .matchWindow || self == .saveLayout
     }
 }

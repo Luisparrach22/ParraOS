@@ -131,14 +131,19 @@ final class WindowManager {
 
     // MARK: - Distribuciones
 
-    /// Guarda dónde está ahora cada ventana que se ve.
+    /// Guarda dónde está ahora cada ventana que se ve. Va con un atajo y no en Preferencias porque, con el
+    /// Organizador visual, abrir Preferencias aparta las demás ventanas. El sonido confirma que se ha guardado.
     func saveLayout() async {
         guard Accessibility.request() else { return }
         let screens = Self.screens()
         // En segundo plano, porque hay que preguntar a cada app.
         let windows = await Task.detached(priority: .userInitiated) { Self.readWindows(screens: screens) }.value
-        guard !windows.isEmpty else { return }
+        guard !windows.isEmpty else {
+            NSSound.beep()
+            return
+        }
         layouts.append(WindowLayout(name: "Distribución \(layouts.count + 1)", windows: windows))
+        NSSound(named: "Pop")?.play()
     }
 
     /// Coloca las ventanas de las apps que estén abiertas. Las demás apps no se abren.
@@ -161,7 +166,7 @@ final class WindowManager {
     }
 
     private nonisolated static func readWindows(screens: [LayoutScreen]) -> [LayoutWindow] {
-        // Fuera queda ParraOS, porque la distribución se guarda desde sus Preferencias.
+        // Fuera quedan las ventanas de ParraOS, que solo se abren un momento.
         WindowInfo.visible().filter { $0.pid != getpid() }.compactMap { info in
             guard let app = NSRunningApplication(processIdentifier: info.pid), let id = app.bundleIdentifier,
                   let screen = screens.max(by: { overlap($0.frame, info.frame) < overlap($1.frame, info.frame) }),

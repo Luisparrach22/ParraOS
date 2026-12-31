@@ -48,7 +48,8 @@ struct ParraOSApp: App {
             .dimMore: { screenDimmer.changeBrightness(by: -0.1) },
             .dimLess: { screenDimmer.changeBrightness(by: 0.1) },
             .moveFiles: { finderMover.start() },
-            .matchWindow: { windowManager.matchPlaced() }
+            .matchWindow: { windowManager.matchPlaced() },
+            .saveLayout: { Task { await windowManager.saveLayout() } }
         ]
         for action in ShortcutAction.allCases {
             if let position = action.windowPosition {

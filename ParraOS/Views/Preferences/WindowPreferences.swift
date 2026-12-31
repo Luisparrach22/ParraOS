@@ -36,14 +36,15 @@ struct WindowPreferences: View {
             }
 
             Section {
-                ForEach($manager.layouts) { layoutRow($0) }
-                Button("Guardar la distribución actual") {
-                    Task { await manager.saveLayout() }
+                if manager.layouts.isEmpty {
+                    Text("No hay ninguna guardada")
+                        .foregroundStyle(.secondary)
                 }
+                ForEach($manager.layouts) { layoutRow($0) }
             } header: {
                 Text("Distribuciones")
             } footer: {
-                Text("Guarda el sitio de todas las ventanas que se ven. Al recuperarla se colocan las de las apps abiertas.")
+                Text("Con las ventanas a tu gusto, pulsa \(shortcuts.shortcuts[.saveLayout]?.text ?? "el atajo que pongas en Atajos") para guardar su sitio. Al recuperarlo se colocan las de las apps abiertas.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
