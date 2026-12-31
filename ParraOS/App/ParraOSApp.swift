@@ -11,12 +11,14 @@ struct ParraOSApp: App {
     private let menuBarController: MenuBarController
     private let clipboardWindowController: ClipboardWindowController
     private let windowSuggestionController = WindowSuggestionController()
+    private let windowSwitcherController: WindowSwitcherController
 
     init() {
         AppAppearance.applySaved()
         notchController = NotchController(monitor: monitor, pomodoro: pomodoro)
         menuBarController = MenuBarController(monitor: monitor, pomodoro: pomodoro, controls: controls)
         clipboardWindowController = ClipboardWindowController(clipboard: monitor.clipboard)
+        windowSwitcherController = WindowSwitcherController(switcher: controls.windowSwitcher, shortcuts: controls.shortcuts)
         connectShortcuts()
 
         let windowSuggestionController = windowSuggestionController
@@ -32,11 +34,14 @@ struct ParraOSApp: App {
         let screenDimmer = controls.screenDimmer
         let finderMover = controls.finderMover
         let windowManager = controls.windowManager
+        let windowSwitcherController = windowSwitcherController
 
         controls.shortcuts.handlers = [
             .openPanel: { menuBarController.togglePanel() },
             .openClipboard: { clipboardWindowController.toggle() },
             .pastePlainText: { clipboardWindowController.pasteLastAsPlainText() },
+            .switchWindows: { windowSwitcherController.next() },
+            .searchWindows: { windowSwitcherController.search() },
             .dimMore: { screenDimmer.changeBrightness(by: -0.1) },
             .dimLess: { screenDimmer.changeBrightness(by: 0.1) },
             .moveFiles: { finderMover.start() },

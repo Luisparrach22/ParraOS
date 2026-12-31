@@ -18,7 +18,7 @@ struct PreferencesView: View {
                 .tabItem { Label("Portapapeles", systemImage: "doc.on.clipboard") }
             ShortcutPreferences(shortcuts: controls.shortcuts)
                 .tabItem { Label("Atajos", systemImage: "keyboard") }
-            WindowPreferences(dragger: controls.windowDragger, manager: controls.windowManager, shortcuts: controls.shortcuts)
+            WindowPreferences(dragger: controls.windowDragger, manager: controls.windowManager, shortcuts: controls.shortcuts, switcher: controls.windowSwitcher)
                 .tabItem { Label("Ventanas", systemImage: "macwindow") }
             AppBlockerPreferences(appBlocker: controls.appBlocker)
                 .tabItem { Label("Bloqueo", systemImage: "nosign") }

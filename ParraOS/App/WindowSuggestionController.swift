@@ -56,7 +56,6 @@ final class WindowSuggestionController: NSObject, NSWindowDelegate {
         guard let window = AppWindow(suggestion.window) else { return }
         window.move(to: space)
         window.focus()
-        suggestion.app.activate()
     }
 
     private func open() {

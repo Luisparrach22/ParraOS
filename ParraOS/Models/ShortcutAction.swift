@@ -2,7 +2,7 @@ import Carbon.HIToolbox
 
 /// Acciones que se pueden lanzar con un atajo desde cualquier app.
 enum ShortcutAction: String, CaseIterable {
-    case openPanel, openClipboard, pastePlainText, dimMore, dimLess, moveFiles
+    case openPanel, openClipboard, pastePlainText, switchWindows, searchWindows, dimMore, dimLess, moveFiles
     case windowLeft, windowRight, windowFull, windowTopLeft, windowTopRight, windowBottomLeft, windowBottomRight
     case windowCenter, windowWidescreen, matchWindow
 
@@ -11,6 +11,8 @@ enum ShortcutAction: String, CaseIterable {
         case .openPanel: "Abrir el panel"
         case .openClipboard: "Abrir el portapapeles"
         case .pastePlainText: "Pegar lo último como texto plano"
+        case .switchWindows: "Cambiar de ventana"
+        case .searchWindows: "Buscar ventanas y pestañas"
         case .dimMore: "Bajar el brillo de los monitores"
         case .dimLess: "Subir el brillo de los monitores"
         case .moveFiles: "Mover los archivos del Finder"
@@ -33,6 +35,8 @@ enum ShortcutAction: String, CaseIterable {
         case .openPanel: Shortcut(keyCode: kVK_ANSI_P, modifiers: controlKey | optionKey, key: "P")
         case .openClipboard: Shortcut(keyCode: kVK_ANSI_V, modifiers: shiftKey | cmdKey, key: "V")
         case .pastePlainText: Shortcut(keyCode: kVK_ANSI_V, modifiers: controlKey, key: "V")
+        case .switchWindows: Shortcut(keyCode: kVK_Tab, modifiers: optionKey, key: "⇥")
+        case .searchWindows: Shortcut(keyCode: kVK_ANSI_S, modifiers: optionKey, key: "S")
         case .dimMore, .dimLess: nil
         case .moveFiles: Shortcut(keyCode: kVK_ANSI_M, modifiers: controlKey | optionKey, key: "M")
         case .windowLeft: Shortcut(keyCode: kVK_LeftArrow, modifiers: controlKey | optionKey, key: "←")
@@ -60,7 +64,7 @@ enum ShortcutAction: String, CaseIterable {
         case .windowBottomRight: .bottomRight
         case .windowCenter: .center
         case .windowWidescreen: .widescreen
-        case .openPanel, .openClipboard, .pastePlainText, .dimMore, .dimLess, .moveFiles, .matchWindow: nil
+        case .openPanel, .openClipboard, .pastePlainText, .switchWindows, .searchWindows, .dimMore, .dimLess, .moveFiles, .matchWindow: nil
         }
     }
 
