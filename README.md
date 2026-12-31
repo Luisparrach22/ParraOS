@@ -87,11 +87,14 @@ Hay que volver a ejecutarlo cada vez que se añadan o se borren archivos, o se c
 9. **Selector de ventanas**: `⌥⇥` abre la lista de todas las ventanas; con `⇥` se avanza y al soltar `⌥` se pasa a la
    elegida. `Q` cierra su app y `→` enseña sus pestañas. Con `⌥S` se busca por título, también entre las pestañas de
    Safari y otras apps, y se elige con `↩`.
-10. **Mover archivos**: con archivos seleccionados en el Finder, `⌃⌥M` pide una carpeta y los mueve en segundo plano.
+10. **Procesos**: al pulsar el medidor de CPU o de RAM, o con `⌃⌥A`, se abre una ventana con la CPU, la memoria y la red
+   de cada app, sumando los procesos que abre. Se puede ordenar por columnas, buscar y desplegar cada app, y al elegir
+   una se ve su historial de los últimos 5 minutos.
+11. **Mover archivos**: con archivos seleccionados en el Finder, `⌃⌥M` pide una carpeta y los mueve en segundo plano.
    Si ya existe uno con el mismo nombre, pregunta. La primera vez macOS pide permiso para controlar el Finder.
-11. **Limpieza de disco**: en Preferencias → Limpieza se analizan las cachés, los registros y las rutas que se añadan,
+12. **Limpieza de disco**: en Preferencias → Limpieza se analizan las cachés, los registros y las rutas que se añadan,
     y lo elegido se mueve a la Papelera. No admite carpetas del sistema ni otras demasiado generales, como Documentos.
-12. **Preferencias**: abrir la app al iniciar sesión, duración del pomodoro, modo claro u oscuro, transparencia del
+13. **Preferencias**: abrir la app al iniciar sesión, duración del pomodoro, modo claro u oscuro, transparencia del
    panel, frecuencia de las métricas (o apagarlas), métricas que se ven en
    la barra de menú, portapapeles (tamaño, apps excluidas y si se conserva al cerrar la app), atajos de teclado y
    apps que no se deben abrir.
@@ -110,9 +113,11 @@ ParraOS/
 ├── ParraOS/
 │   ├── App/             → punto de entrada (ParraOSApp), MenuBarController (icono de la barra, panel y menú),
 │   │                      ClipboardWindowController, WindowSuggestionController (ventana para el hueco),
-│   │                      WindowSwitcherController (selector) y FloatingPanel (la ventana sin bordes que usan los paneles)
+│   │                      WindowSwitcherController (selector), ProcessWindowController (procesos) y FloatingPanel
+│   │                      (la ventana sin bordes que usan los paneles)
 │   ├── Models/          → SystemStats (métricas), NowPlaying (canción que suena), ClipboardItem, ventanas y zonas, atajos y ajustes
-│   ├── Monitor/         → SystemMonitor (temporizador de 1 s) y un lector por recurso, música y portapapeles incluidos
+│   ├── Monitor/         → SystemMonitor (temporizador de 1 s) y un lector por recurso, música y portapapeles incluidos.
+│   │                      ProcessMonitor, ProcessReader y ProcessNetworkReader son los de la ventana de procesos
 │   ├── Notch/           → NotchController: notch recogido/desplegado con DynamicNotchKit
 │   ├── Controls/        → MusicController, PomodoroTimer y AppControls, que junta SleepBlocker (mantener despierto),
 │   │                      LidSleepBlocker (tapa cerrada), ScreenDimmer (monitores externos), AppBlocker (apps bloqueadas),
@@ -122,7 +127,8 @@ ParraOS/
 │   │                      los huecos, AppWindow mueve la ventana de otra app y WindowSwitcher y WindowTab leen las
 │   │                      ventanas y pestañas del selector
 │   ├── Views/           → MenuBarView, ClipboardWindowView, KeyboardCleaningView, FileMoveView,
-│   │                      WindowSuggestionView, WindowSwitcherView, NotchView (desplegado) y NotchCompactViews (recogido)
+│   │                      WindowSuggestionView, WindowSwitcherView, ProcessesView,
+│   │                      NotchView (desplegado) y NotchCompactViews (recogido)
 │   │   ├── Preferences/ → PreferencesView y una vista por pestaña
 │   │   └── Components/  → vistas reutilizables (MetricView, GaugeView, CoresView, ControlsView, MusicView, ArtworkView,
 │   │                      PomodoroView, ClipboardView, ClipboardImage)
@@ -143,6 +149,7 @@ ParraOS/
 | Disco | `URL.resourceValues`: espacio total y libre, como en el Finder. Tarda unos 40 ms, por eso se lee en segundo plano y cada 30 s |
 | GPU | IOKit, `IOAccelerator` → `PerformanceStatistics` → `Device Utilization %` |
 | Internet | `getifaddrs`: bytes recibidos y enviados de las interfaces Wi-Fi/Ethernet (`en*`), diferencia por segundo |
+| Procesos | `proc_pid_rusage`: tiempo de CPU entre dos lecturas y memoria, como en el Monitor de Actividad. La red sale de `nettop`. La CPU es el porcentaje de todo el Mac, no de un núcleo |
 | Temperatura | IOKit (API privada `IOHIDEventSystemClient`): media de los sensores `tdie` del chip y de la batería. Cada 5 s, porque es lento |
 | Música | Aviso `com.apple.Music.playerInfo` al cambiar de canción o pausar; AppleScript solo al arrancar y para la carátula |
 
@@ -167,6 +174,7 @@ macOS gasta un 1,7 % en redibujar el texto si cambia cada segundo. Con CPU y tem
 Colocar ventanas con el ratón no gasta nada en reposo: macOS solo avisa mientras se arrastra algo. Las posiciones se
 leen del servidor de ventanas (~0,3 ms) y no de cada app, y solo con el cursor en un borde o con `⌘` pulsada.
 El selector lee las ventanas al abrirlo, y las pestañas solo al buscar o al desplegarlas: cerrado no gasta nada.
+La ventana de procesos lee cada 3 segundos y solo mientras se ve: **~1,9 % de CPU** (de un núcleo), con `nettop` incluido.
 Las imágenes copiadas ocupan como mucho 100 MB de memoria; al pasarse, se quitan las más antiguas.
 
 ## Limitaciones conocidas
@@ -204,6 +212,9 @@ Las imágenes copiadas ocupan como mucho 100 MB de memoria; al pasarse, se quita
 - **Selector de ventanas:** de otros escritorios solo sale el nombre de la app, porque macOS no da sus ventanas. Las
   pestañas se leen con Accesibilidad: no funciona con apps que las dibujan como una página web, como VS Code. Si en
   alguna tarda, se puede excluir en Preferencias → Ventanas.
+- **Procesos:** macOS no deja leer los de administrador, como WindowServer. Solo se sabe la CPU que gastan entre todos,
+  así que su memoria no está en la fila Sistema. El historial solo se guarda mientras la ventana está a la vista. Para
+  saber de qué app es cada proceso se usa una función privada de macOS.
 - **Tapa cerrada:** usa una llamada de macOS (`kPMSetClamshellSleepState`) que Apple casi no documenta. Se quita al
   desactivarla, al cerrar la app o al reiniciar. Con la tapa cerrada el Mac se calienta más y gasta batería.
 - **Limpieza del teclado:** el botón de encendido no se puede bloquear.
