@@ -12,6 +12,11 @@ struct ClipboardPreferences: View {
                 }
             }
 
+            Toggle(isOn: $clipboard.keepsItems) {
+                Text("Conservar al cerrar la app")
+                Text("Se guarda en este Mac sin cifrar. Al desactivarlo se borra.")
+            }
+
             Picker("Tecla para pegar como texto plano", selection: $clipboard.plainTextKey) {
                 ForEach("ABCDEFGHIJKLMNOPQRSTUVWXYZ".map(String.init), id: \.self) { key in
                     Text(key).tag(key)

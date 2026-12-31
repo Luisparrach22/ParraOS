@@ -10,7 +10,7 @@ final class ClipboardTests: XCTestCase {
     )!.representation(using: .png, properties: [:])!
 
     // Los ajustes del usuario se guardan y se devuelven al acabar.
-    private let keys = [ClipboardHistory.limitKey, ClipboardHistory.excludedAppsKey]
+    private let keys = [ClipboardHistory.limitKey, ClipboardHistory.excludedAppsKey, ClipboardHistory.keepsItemsKey]
     private var saved: [String: Any] = [:]
 
     override func setUp() {
@@ -118,6 +118,41 @@ final class ClipboardTests: XCTestCase {
         pasteboard.setString("desde una app excluida", forType: .string)
         history.update()
         XCTAssertTrue(history.items.isEmpty)
+    }
+
+    // MARK: - Guardado
+
+    func testKeepsItemsOnDiskOnlyWhenEnabled() {
+        let store = ClipboardStore(folder: FileManager.default.temporaryDirectory.appending(path: UUID().uuidString))
+        defer { store.deleteAll() }
+
+        let history = ClipboardHistory(pasteboard: pasteboard, store: store)
+        history.copy(text("sin guardar"))
+        history.saveNow()
+        XCTAssertFalse(FileManager.default.fileExists(atPath: store.folder.path))
+
+        history.keepsItems = true
+        history.copy(ClipboardItem(kind: .image, text: "Imagen", image: png))
+        history.copy(ClipboardItem(kind: .text, text: "hola", formats: ["public.html": Data("<b>hola</b>".utf8)]))
+        history.saveNow()
+
+        // Un historial nuevo es como volver a abrir la app.
+        let items = ClipboardHistory(pasteboard: pasteboard, store: store).items
+        XCTAssertEqual(items.map(\.text), ["hola", "Imagen", "sin guardar"])
+        XCTAssertEqual(items[0].formats.count, 1)
+        XCTAssertEqual(items[1].image, png)
+    }
+
+    func testClearingAlsoDeletesTheImagesOnDisk() throws {
+        let store = ClipboardStore(folder: FileManager.default.temporaryDirectory.appending(path: UUID().uuidString))
+        defer { store.deleteAll() }
+
+        try store.save([ClipboardItem(kind: .image, text: "Imagen", image: png)])
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: store.folder.path).count, 2)
+
+        try store.save([])
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: store.folder.path), ["historial.json"])
+        XCTAssertTrue(store.load().isEmpty)
     }
 
     // MARK: - Búsqueda

@@ -2,16 +2,20 @@ import AppKit
 import Observation
 
 /// Historial de lo último que se ha copiado, para poder recuperarlo.
+/// Solo está en memoria, a no ser que se elija en Preferencias conservarlo al cerrar la app.
 @Observable
 final class ClipboardHistory {
     static let limitKey = "clipboardLimit"
     static let excludedAppsKey = "clipboardExcludedApps"
+    static let keepsItemsKey = "clipboardKeepsItems"
     static let plainTextKeyKey = "clipboardPlainTextKey"
     /// Memoria máxima para todas las imágenes juntas: 100 MB.
     static let maximumImageBytes = 100_000_000
 
     /// Lo copiado, de lo más reciente a lo más antiguo.
-    private(set) var items: [ClipboardItem] = []
+    private(set) var items: [ClipboardItem] = [] {
+        didSet { scheduleSave() }
+    }
     /// Cuántos elementos se guardan como mucho.
     var limit = UserDefaults.standard.object(forKey: limitKey) as? Int ?? 100 {
         didSet {
@@ -23,6 +27,18 @@ final class ClipboardHistory {
     var excludedApps = UserDefaults.standard.stringArray(forKey: excludedAppsKey) ?? [] {
         didSet { UserDefaults.standard.set(excludedApps, forKey: Self.excludedAppsKey) }
     }
+    /// Si está activado, el historial se guarda en el disco, sin cifrar. Al desactivarlo se borra.
+    var keepsItems = UserDefaults.standard.bool(forKey: keepsItemsKey) {
+        didSet {
+            UserDefaults.standard.set(keepsItems, forKey: Self.keepsItemsKey)
+            if keepsItems {
+                scheduleSave()
+            } else {
+                pendingSave?.cancel()
+                saveQueue.async { [store] in store.deleteAll() }
+            }
+        }
+    }
     /// Tecla que pega como texto plano en la ventana del portapapeles.
     var plainTextKey = UserDefaults.standard.string(forKey: plainTextKeyKey) ?? "P" {
         didSet { UserDefaults.standard.set(plainTextKey, forKey: Self.plainTextKeyKey) }
@@ -32,6 +48,10 @@ final class ClipboardHistory {
 
     @ObservationIgnored private let pasteboard: NSPasteboard
     @ObservationIgnored private var lastChangeCount: Int
+    @ObservationIgnored private let store: ClipboardStore
+    // Una sola cola, para que un guardado no se cruce con el siguiente.
+    @ObservationIgnored private let saveQueue = DispatchQueue(label: "ParraOS.portapapeles", qos: .utility)
+    @ObservationIgnored private var pendingSave: DispatchWorkItem?
 
     // Los gestores de contraseñas marcan con estos tipos lo que no se debe guardar.
     private static let privateTypes: [NSPasteboard.PasteboardType] = [
@@ -39,10 +59,19 @@ final class ClipboardHistory {
         .init("org.nspasteboard.TransientType")
     ]
 
-    /// Los tests usan otro portapapeles para no tocar el del usuario.
-    init(pasteboard: NSPasteboard = .general) {
+    /// Los tests usan otro portapapeles y otra carpeta para no tocar los del usuario.
+    init(pasteboard: NSPasteboard = .general, store: ClipboardStore = .standard) {
         self.pasteboard = pasteboard
+        self.store = store
         lastChangeCount = pasteboard.changeCount
+        if keepsItems {
+            items = store.load()
+        }
+
+        // Si se cierra la app con un guardado pendiente, se hace en ese momento.
+        NotificationCenter.default.addObserver(forName: NSApplication.willTerminateNotification, object: nil, queue: .main) { [weak self] _ in
+            self?.saveNow()
+        }
     }
 
     /// Lo llama SystemMonitor cada segundo, porque macOS no avisa cuando se copia algo.
@@ -103,6 +132,26 @@ final class ClipboardHistory {
 
     private func add(_ item: ClipboardItem) {
         items = Self.adding(item, to: items, limit: limit)
+    }
+
+    // MARK: - Guardado
+
+    /// Guarda en segundo plano cuando pasan 2 segundos sin cambios, para no escribir en el disco con cada copia.
+    private func scheduleSave() {
+        guard keepsItems else { return }
+        pendingSave?.cancel()
+
+        let save = DispatchWorkItem { [store, items] in try? store.save(items) }
+        pendingSave = save
+        saveQueue.asyncAfter(deadline: .now() + 2, execute: save)
+    }
+
+    /// Guarda ya, si hay algo pendiente, y espera a que termine.
+    func saveNow() {
+        guard keepsItems, let pendingSave else { return }
+        pendingSave.cancel()
+        saveQueue.sync { [store, items] in try? store.save(items) }
+        self.pendingSave = nil
     }
 
     // MARK: - Lectura del portapapeles
