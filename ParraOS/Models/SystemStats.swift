@@ -17,6 +17,10 @@ struct SystemStats {
         return Double(memoryUsed) / Double(memoryTotal) * 100
     }
 
+    /// Espacio del disco en bytes. El total es 0 hasta que llega la primera lectura.
+    var diskFree: Int64 = 0
+    var diskTotal: Int64 = 0
+
     /// Uso de GPU de 0 a 100, o nil si no se ha podido leer (es una ruta no documentada).
     var gpuUsage: Double?
 

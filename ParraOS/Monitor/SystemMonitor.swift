@@ -16,6 +16,7 @@ final class SystemMonitor {
     private let cpuReader = CPUReader()
     private let memoryReader = MemoryReader()
     private let gpuReader = GPUReader()
+    private let diskReader = DiskReader()
     private let networkReader = NetworkReader()
     private let temperatureReader = TemperatureReader()
     private let musicReader = MusicReader()
@@ -65,6 +66,10 @@ final class SystemMonitor {
         newStats.memoryUsed = memoryReader.readUsedMemory()
         newStats.memoryTotal = memoryReader.totalMemory
         newStats.gpuUsage = gpuReader.readUsage()
+
+        let diskSpace = diskReader.readSpace()
+        newStats.diskFree = diskSpace.free
+        newStats.diskTotal = diskSpace.total
 
         let networkSpeed = networkReader.readSpeed()
         newStats.networkDownloadSpeed = networkSpeed.download

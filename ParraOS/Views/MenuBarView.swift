@@ -27,6 +27,7 @@ struct MenuBarView: View {
 
             VStack(spacing: 8) {
                 row("Memoria", icon: "memorychip", value: Formatters.memory(used: stats.memoryUsed, total: stats.memoryTotal))
+                row("Disco", icon: "internaldrive", value: Formatters.disk(free: stats.diskFree, total: stats.diskTotal))
                 row("Bajada", icon: "arrow.down", value: Formatters.speed(stats.networkDownloadSpeed))
                 row("Subida", icon: "arrow.up", value: Formatters.speed(stats.networkUploadSpeed))
                 row("Chip", icon: "thermometer.medium", value: Formatters.temperature(stats.chipTemperature))
