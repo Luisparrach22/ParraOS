@@ -5,6 +5,8 @@ import Foundation
 struct SystemStats {
     /// Uso total de CPU, de 0 a 100.
     var cpuUsage: Double = 0
+    /// Uso de cada núcleo, de 0 a 100.
+    var coreUsages: [Double] = []
 
     /// Memoria en bytes.
     var memoryUsed: UInt64 = 0

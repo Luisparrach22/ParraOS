@@ -22,6 +22,8 @@ struct MenuBarView: View {
                     Spacer()
                     GaugeView(title: "RAM", percent: stats.memoryUsage)
                 }
+
+                CoresView(usages: stats.coreUsages)
             }
             .card()
 

@@ -5,6 +5,16 @@ extension Color {
     static let appGreen = Color(red: 0.13, green: 0.77, blue: 0.53)
     static let appAmber = Color(red: 0.98, green: 0.69, blue: 0.14)
     static let appRed = Color(red: 0.95, green: 0.31, blue: 0.36)
+
+    /// Color de un consumo: verde si es bajo, ámbar a partir del 50 % y rojo a partir del 80 %.
+    static func usage(_ percent: Double) -> Color {
+        if percent >= 80 {
+            return .appRed
+        } else if percent >= 50 {
+            return .appAmber
+        }
+        return .appGreen
+    }
 }
 
 extension View {

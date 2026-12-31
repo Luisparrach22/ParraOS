@@ -62,7 +62,9 @@ final class SystemMonitor {
         guard openViews > 0 else { return }
 
         var newStats = SystemStats()
-        newStats.cpuUsage = cpuReader.readUsage()
+        let cpu = cpuReader.readUsage()
+        newStats.cpuUsage = cpu.total
+        newStats.coreUsages = cpu.cores
         newStats.memoryUsed = memoryReader.readUsedMemory()
         newStats.memoryTotal = memoryReader.totalMemory
         newStats.gpuUsage = gpuReader.readUsage()

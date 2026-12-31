@@ -6,18 +6,9 @@ struct GaugeView: View {
     /// Porcentaje de 0 a 100. Si es nil (GPU sin dato) el anillo se queda vacío.
     let percent: Double?
 
-    /// Verde con consumo bajo, ámbar a partir del 50 % y rojo a partir del 80 %.
-    private var color: Color {
-        let percent = percent ?? 0
-        if percent >= 80 {
-            return .appRed
-        } else if percent >= 50 {
-            return .appAmber
-        }
-        return .appGreen
-    }
-
     var body: some View {
+        let color = Color.usage(percent ?? 0)
+
         ZStack {
             // La parte vacía del anillo lleva el mismo color, muy suave.
             Circle()
