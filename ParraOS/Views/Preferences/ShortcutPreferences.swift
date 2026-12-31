@@ -12,11 +12,23 @@ struct ShortcutPreferences: View {
     var body: some View {
         Form {
             Section {
-                ForEach(ShortcutAction.allCases, id: \.self) { action in
+                ForEach(ShortcutAction.allCases.filter { $0.windowPosition == nil }, id: \.self) { action in
                     row(action)
                 }
             } footer: {
                 Text("Pulsa en un atajo para cambiarlo. Con ⌫ se quita y con ⎋ se cancela.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+
+            Section {
+                ForEach(ShortcutAction.allCases.filter { $0.windowPosition != nil }, id: \.self) { action in
+                    row(action)
+                }
+            } header: {
+                Text("Colocar la ventana activa")
+            } footer: {
+                Text("Necesita el permiso de Accesibilidad: sin él, macOS no deja mover ventanas de otras apps.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

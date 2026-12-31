@@ -20,6 +20,8 @@ struct PreferencesView: View {
                 .tabItem { Label("Atajos", systemImage: "keyboard") }
             AppBlockerPreferences(appBlocker: controls.appBlocker)
                 .tabItem { Label("Bloqueo", systemImage: "nosign") }
+            DiskCleanPreferences(cleaner: controls.diskCleaner)
+                .tabItem { Label("Limpieza", systemImage: "trash") }
         }
         .padding()
         .frame(width: 600, height: 420)

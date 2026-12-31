@@ -3,7 +3,7 @@
 App nativa para macOS que monitoriza en tiempo real el uso de **CPU, RAM y GPU**, la velocidad de
 **internet** (bajada y subida) y la **temperatura** del chip y de la batería. Vive en la barra de menú,
 sin icono en el Dock. También incluye un **pomodoro**, un **historial del portapapeles** y controles para
-mantener el Mac despierto, atenuar los monitores externos y bloquear apps.
+mantener el Mac despierto, atenuar los monitores externos, bloquear apps, colocar ventanas y limpiar el disco.
 
 > Estado: **Fase 2** (monitor, menú de la barra y notch al estilo Dynamic Island con la música
 > de Apple Music). Los controles rápidos llegarán en la siguiente fase.
@@ -74,8 +74,15 @@ Hay que volver a ejecutarlo cada vez que se añadan o se borren archivos, o se c
    flechas para moverse, `↩` para pegar, `P` para pegar sin formato, espacio para la vista previa, `⌫` para borrar y
    `⌘F` para buscar por contenido, app o ventana. Con `⌃V` se pega lo último sin formato. Pegar directamente
    necesita el permiso de **Accesibilidad**; sin él, lo elegido queda copiado para pegarlo con `⌘V`.
-7. **Controles**: en el panel se puede mantener despierto el Mac y, si hay monitores externos, bajarles el brillo.
-8. **Preferencias**: abrir la app al iniciar sesión, duración del pomodoro, modo claro u oscuro, transparencia del
+7. **Controles**: en el panel se puede mantener despierto el Mac (también con la tapa cerrada), bloquear el teclado
+   2 minutos para limpiarlo y, si hay monitores externos, bajarles el brillo.
+8. **Ventanas**: `⌃⌥` con `←` `→` (mitades), `↑` (pantalla completa), `U` `I` `J` `K` (esquinas), `C` (centrar) y
+   `F` (16:9) coloca la ventana activa. Necesita el permiso de **Accesibilidad**, igual que bloquear el teclado.
+9. **Mover archivos**: con archivos seleccionados en el Finder, `⌃⌥M` pide una carpeta y los mueve en segundo plano.
+   Si ya existe uno con el mismo nombre, pregunta. La primera vez macOS pide permiso para controlar el Finder.
+10. **Limpieza de disco**: en Preferencias → Limpieza se analizan las cachés, los registros y las rutas que se añadan,
+    y lo elegido se mueve a la Papelera. No admite carpetas del sistema ni otras demasiado generales, como Documentos.
+11. **Preferencias**: abrir la app al iniciar sesión, duración del pomodoro, modo claro u oscuro, transparencia del
    panel, frecuencia de las métricas (o apagarlas), métricas que se ven en
    la barra de menú, portapapeles (tamaño, apps excluidas y si se conserva al cerrar la app), atajos de teclado y
    apps que no se deben abrir.
@@ -93,14 +100,16 @@ ParraOS/
 ├── project.yml          → configuración del proyecto para XcodeGen
 ├── ParraOS/
 │   ├── App/             → punto de entrada (ParraOSApp), MenuBarController (icono de la barra, panel y menú),
-│   │                      ClipboardWindowController y FloatingPanel (la ventana sin bordes que usan los dos)
+│   │                      ClipboardWindowController y FloatingPanel (la ventana sin bordes que usan los paneles)
 │   ├── Models/          → SystemStats (métricas), NowPlaying (canción que suena), ClipboardItem, atajos y ajustes
 │   ├── Monitor/         → SystemMonitor (temporizador de 1 s) y un lector por recurso, música y portapapeles incluidos
 │   ├── Notch/           → NotchController: notch recogido/desplegado con DynamicNotchKit
 │   ├── Controls/        → MusicController, PomodoroTimer y AppControls, que junta SleepBlocker (mantener despierto),
-│   │                      ScreenDimmer (monitores externos), AppBlocker (apps bloqueadas) y GlobalShortcuts (atajos).
-│   │                      Paster pega en la app activa
-│   ├── Views/           → MenuBarView, ClipboardWindowView, NotchView (desplegado) y NotchCompactViews (recogido)
+│   │                      LidSleepBlocker (tapa cerrada), ScreenDimmer (monitores externos), AppBlocker (apps bloqueadas),
+│   │                      KeyboardCleaner (bloqueo del teclado), DiskCleaner y CleanPath (limpieza de disco y sus
+│   │                      rutas), FinderMover (mover archivos) y GlobalShortcuts (atajos). Paster pega en la app
+│   │                      activa y WindowMover coloca su ventana
+│   ├── Views/           → MenuBarView, ClipboardWindowView, KeyboardCleaningView, FileMoveView, NotchView (desplegado) y NotchCompactViews (recogido)
 │   │   ├── Preferences/ → PreferencesView y una vista por pestaña
 │   │   └── Components/  → vistas reutilizables (MetricView, GaugeView, CoresView, ControlsView, MusicView, ArtworkView,
 │   │                      PomodoroView, ClipboardView, ClipboardImage)
@@ -173,6 +182,11 @@ Las imágenes copiadas ocupan como mucho 100 MB de memoria; al pasarse, se quita
   puede apuntar la app equivocada. Si macOS pregunta, hay que permitir a ParraOS pegar desde otras apps.
 - **Atajos:** `⌘⇧V` y `⌃V` dejan de llegar a las demás apps (por ejemplo, `⌃V` en la terminal). Se cambian o se quitan
   en Preferencias → Atajos.
+- **Tapa cerrada:** usa una llamada de macOS (`kPMSetClamshellSleepState`) que Apple casi no documenta. Se quita al
+  desactivarla, al cerrar la app o al reiniciar. Con la tapa cerrada el Mac se calienta más y gasta batería.
+- **Limpieza del teclado:** el botón de encendido no se puede bloquear.
+- **Limpieza de disco:** no toca los archivos de Apple ni los ocultos, y el espacio se libera al vaciar la Papelera.
+  Conviene cerrar antes las apps, porque pueden estar usando sus cachés.
 - **Accesibilidad:** con la firma local, macOS puede volver a pedir el permiso tras recompilar.
 - La app necesita el **App Sandbox desactivado** para leer IOKit, por lo que no se puede publicar
   en la Mac App Store tal como está.

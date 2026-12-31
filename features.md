@@ -51,11 +51,11 @@ Varias partes o un permiso nuevo del sistema.
 | ✅ [#16](https://github.com/Luisparrach22/ParraOS/issues/16) | Guardar imágenes, archivos y texto con formato | One Menu guarda texto con y sin formato, imágenes y archivos, y enseña una vista previa con la barra espaciadora. | [#14](https://github.com/Luisparrach22/ParraOS/issues/14) |
 | ✅ [#17](https://github.com/Luisparrach22/ParraOS/issues/17) | Conservar el portapapeles al cerrar la app | En One Menu el historial se mantiene. En ParraOS solo está en memoria y se borra al cerrar. | [#9](https://github.com/Luisparrach22/ParraOS/issues/9) |
 | ✅ [#18](https://github.com/Luisparrach22/ParraOS/issues/18) | Excluir apps del portapapeles | Lo que se copia desde las apps de una lista no se guarda nunca. | [#1](https://github.com/Luisparrach22/ParraOS/issues/1) |
-| [#19](https://github.com/Luisparrach22/ParraOS/issues/19) | Modo limpieza del teclado | Desactiva el teclado para limpiarlo sin apagar el Mac. | — |
-| [#20](https://github.com/Luisparrach22/ParraOS/issues/20) | Colocar ventanas con el teclado | Atajos por defecto de One Menu, con Ctrl+Opción: ← y → mitades, ↑ pantalla completa, U I J K esquinas, C centrar y F ajustar a 16:9. | [#12](https://github.com/Luisparrach22/ParraOS/issues/12) |
-| [#21](https://github.com/Luisparrach22/ParraOS/issues/21) | Limpieza de disco | Busca archivos que se pueden borrar, como cachés y registros, enseña cuánto ocupan y los elimina. | [#4](https://github.com/Luisparrach22/ParraOS/issues/4) |
-| [#22](https://github.com/Luisparrach22/ParraOS/issues/22) | Carpetas propias en la limpieza de disco | Permite añadir rutas propias, con `~` y con `*` en los nombres. | [#21](https://github.com/Luisparrach22/ParraOS/issues/21), [#1](https://github.com/Luisparrach22/ParraOS/issues/1) |
-| [#23](https://github.com/Luisparrach22/ParraOS/issues/23) | Mover archivos del Finder con un atajo | Un atajo mueve los archivos seleccionados en el Finder. La copia sigue en segundo plano, con un panel de progreso. | [#12](https://github.com/Luisparrach22/ParraOS/issues/12) |
+| ✅ [#19](https://github.com/Luisparrach22/ParraOS/issues/19) | Modo limpieza del teclado | Desactiva el teclado para limpiarlo sin apagar el Mac. | — |
+| ✅ [#20](https://github.com/Luisparrach22/ParraOS/issues/20) | Colocar ventanas con el teclado | Atajos por defecto de One Menu, con Ctrl+Opción: ← y → mitades, ↑ pantalla completa, U I J K esquinas, C centrar y F ajustar a 16:9. | [#12](https://github.com/Luisparrach22/ParraOS/issues/12) |
+| ✅ [#21](https://github.com/Luisparrach22/ParraOS/issues/21) | Limpieza de disco | Busca archivos que se pueden borrar, como cachés y registros, enseña cuánto ocupan y los elimina. | [#4](https://github.com/Luisparrach22/ParraOS/issues/4) |
+| ✅ [#22](https://github.com/Luisparrach22/ParraOS/issues/22) | Carpetas propias en la limpieza de disco | Permite añadir rutas propias, con `~` y con `*` en los nombres. | [#21](https://github.com/Luisparrach22/ParraOS/issues/21), [#1](https://github.com/Luisparrach22/ParraOS/issues/1) |
+| ✅ [#23](https://github.com/Luisparrach22/ParraOS/issues/23) | Mover archivos del Finder con un atajo | Un atajo mueve los archivos seleccionados en el Finder. La copia sigue en segundo plano, con un panel de progreso. | [#12](https://github.com/Luisparrach22/ParraOS/issues/12) |
 | [#24](https://github.com/Luisparrach22/ParraOS/issues/24) | Evitar la suspensión con la tapa cerrada | La versión avanzada de evitar la suspensión: el Mac sigue despierto aunque se cierre la tapa. | [#3](https://github.com/Luisparrach22/ParraOS/issues/3) |
 
 ### Complejidad alta
@@ -77,10 +77,11 @@ Muchos casos o APIs difíciles del sistema.
 
 ## Por dónde seguir
 
-1. **Limpieza del teclado** ([#19](https://github.com/Luisparrach22/ParraOS/issues/19)) y **colocar ventanas con el teclado** ([#20](https://github.com/Luisparrach22/ParraOS/issues/20)), que es la base de casi todo el
-   gestor de ventanas.
-2. **Limpieza de disco** ([#21](https://github.com/Luisparrach22/ParraOS/issues/21), [#22](https://github.com/Luisparrach22/ParraOS/issues/22)), con cuidado, porque borra archivos.
-3. **Arrastrar ventanas a los bordes** ([#25](https://github.com/Luisparrach22/ParraOS/issues/25)) y **selector con Alt+Tab** ([#31](https://github.com/Luisparrach22/ParraOS/issues/31)).
+1. **Arrastrar ventanas a los bordes** ([#25](https://github.com/Luisparrach22/ParraOS/issues/25)), que usa las posiciones ya hechas para el teclado.
+2. **Selector con Alt+Tab** ([#31](https://github.com/Luisparrach22/ParraOS/issues/31)) y **ventana con procesos** ([#33](https://github.com/Luisparrach22/ParraOS/issues/33)), que no dependen del gestor de ventanas.
+3. El resto del gestor de ventanas ([#26](https://github.com/Luisparrach22/ParraOS/issues/26) a [#30](https://github.com/Luisparrach22/ParraOS/issues/30)).
+
+La opción de la tapa cerrada ([#24](https://github.com/Luisparrach22/ParraOS/issues/24)) está hecha, a falta de probarla cerrando la tapa.
 
 El gestor de ventanas, el selector, la limpieza del teclado y pegar desde el portapapeles necesitan el permiso
 de **Accesibilidad**. Con la firma local, macOS puede volver a pedirlo al recompilar.
