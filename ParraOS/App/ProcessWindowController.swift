@@ -15,6 +15,8 @@ final class ProcessWindowController: NSObject, NSWindowDelegate {
         // La app no sale en el Dock: hay que activarla para que la ventana quede delante de las demás.
         NSApp.activate()
         window.makeKeyAndOrderFront(nil)
+        // Al abrirla con el atajo, macOS a veces no activa la app y se quedaría detrás.
+        window.orderFrontRegardless()
     }
 
     /// También avisa al cerrarla, al minimizarla y cuando otra ventana la tapa entera: entonces no hace falta leer nada.
