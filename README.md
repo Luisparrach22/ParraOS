@@ -21,6 +21,11 @@ Necesita un Mac con Apple Silicon (M1 o posterior) y macOS 14 o superior.
 2. La app no está firmada con un certificado de Apple Developer, así que la primera vez macOS la bloqueará.
    Para abrirla: **Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente**.
 
+## Manual de uso
+
+**[Manual de ParraOS en PDF](docs/manual-parraos.pdf)**: todas las funciones explicadas paso a paso y con imágenes,
+la lista de atajos y qué hacer si algo no funciona.
+
 ## Requisitos
 
 - macOS 14 o superior (probada en un MacBook Air M4).
@@ -138,7 +143,7 @@ ParraOS/
 │   └── Resources/       → Info.plist (generado), AppIcon.icon (icono de la app) y Assets.xcassets
 │                          (MenuBarIcon, el icono de la barra de menú)
 ├── ParraOSTests/        → tests de las métricas, los controles, el pomodoro, el portapapeles y los ajustes
-└── docs/                → captura del instalador que se ve en este README y flujos de n8n
+└── docs/                → manual de uso en PDF, captura del instalador que se ve en este README y flujos de n8n
 ```
 
 ## Cómo se lee cada métrica
