@@ -37,6 +37,7 @@ struct ParraOSApp: App {
         let finderMover = controls.finderMover
         let windowManager = controls.windowManager
         let windowSwitcherController = windowSwitcherController
+        let spaceSwitcher = controls.spaceSwitcher
 
         controls.shortcuts.handlers = [
             .openPanel: { menuBarController.togglePanel() },
@@ -45,6 +46,8 @@ struct ParraOSApp: App {
             .pastePlainText: { clipboardWindowController.pasteLastAsPlainText() },
             .switchWindows: { windowSwitcherController.next() },
             .searchWindows: { windowSwitcherController.search() },
+            .previousSpace: { spaceSwitcher.move(by: -1) },
+            .nextSpace: { spaceSwitcher.move(by: 1) },
             .dimMore: { screenDimmer.changeBrightness(by: -0.1) },
             .dimLess: { screenDimmer.changeBrightness(by: 0.1) },
             .moveFiles: { finderMover.start() },

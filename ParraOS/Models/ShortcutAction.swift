@@ -2,7 +2,7 @@ import Carbon.HIToolbox
 
 /// Acciones que se pueden lanzar con un atajo desde cualquier app.
 enum ShortcutAction: String, CaseIterable {
-    case openPanel, openProcesses, openClipboard, pastePlainText, switchWindows, searchWindows, dimMore, dimLess, moveFiles
+    case openPanel, openProcesses, openClipboard, pastePlainText, switchWindows, searchWindows, previousSpace, nextSpace, dimMore, dimLess, moveFiles
     case windowLeft, windowRight, windowFull, windowTopLeft, windowTopRight, windowBottomLeft, windowBottomRight
     case windowCenter, windowWidescreen, matchWindow, saveLayout
 
@@ -14,6 +14,8 @@ enum ShortcutAction: String, CaseIterable {
         case .pastePlainText: "Pegar lo último como texto plano"
         case .switchWindows: "Cambiar de ventana"
         case .searchWindows: "Buscar ventanas y pestañas"
+        case .previousSpace: "Escritorio anterior sin animación"
+        case .nextSpace: "Escritorio siguiente sin animación"
         case .dimMore: "Bajar el brillo de los monitores"
         case .dimLess: "Subir el brillo de los monitores"
         case .moveFiles: "Mover los archivos del Finder"
@@ -40,6 +42,8 @@ enum ShortcutAction: String, CaseIterable {
         case .pastePlainText: Shortcut(keyCode: kVK_ANSI_V, modifiers: controlKey, key: "V")
         case .switchWindows: Shortcut(keyCode: kVK_Tab, modifiers: optionKey, key: "⇥")
         case .searchWindows: Shortcut(keyCode: kVK_ANSI_S, modifiers: optionKey, key: "S")
+        case .previousSpace: Shortcut(keyCode: kVK_LeftArrow, modifiers: controlKey | shiftKey, key: "←")
+        case .nextSpace: Shortcut(keyCode: kVK_RightArrow, modifiers: controlKey | shiftKey, key: "→")
         case .dimMore, .dimLess: nil
         case .moveFiles: Shortcut(keyCode: kVK_ANSI_M, modifiers: controlKey | optionKey, key: "M")
         case .windowLeft: Shortcut(keyCode: kVK_LeftArrow, modifiers: controlKey | optionKey, key: "←")
@@ -68,7 +72,8 @@ enum ShortcutAction: String, CaseIterable {
         case .windowBottomRight: .bottomRight
         case .windowCenter: .center
         case .windowWidescreen: .widescreen
-        case .openPanel, .openProcesses, .openClipboard, .pastePlainText, .switchWindows, .searchWindows, .dimMore, .dimLess, .moveFiles, .matchWindow, .saveLayout: nil
+        case .openPanel, .openProcesses, .openClipboard, .pastePlainText, .switchWindows, .searchWindows, .previousSpace, .nextSpace,
+             .dimMore, .dimLess, .moveFiles, .matchWindow, .saveLayout: nil
         }
     }
 

@@ -88,7 +88,7 @@ Hay que volver a ejecutarlo cada vez que se añadan o se borren archivos, o se c
      recuperarlo.
 9. **Selector de ventanas**: `⌥⇥` abre la lista de todas las ventanas; con `⇥` se avanza y al soltar `⌥` se pasa a la
    elegida. `Q` cierra su app y `→` enseña sus pestañas. Con `⌥S` se busca por título, también entre las pestañas de
-   Safari y otras apps, y se elige con `↩`.
+   Safari y otras apps, y se elige con `↩`. En macOS 27, `⌃⇧←` y `⌃⇧→` cambian de escritorio sin la animación.
 10. **Procesos**: al pulsar el medidor de CPU o de RAM, o con `⌃⌥A`, se abre una ventana con la CPU, la memoria y la red
    de cada app, sumando los procesos que abre. Se puede ordenar por columnas, buscar y desplegar cada app, y al elegir
    una se ve su historial de los últimos 5 minutos.
@@ -127,7 +127,7 @@ ParraOS/
 │   │                      rutas), FinderMover (mover archivos) y GlobalShortcuts (atajos). Paster pega en la app
 │   │                      activa. WindowManager coloca ventanas, WindowDragger las del ratón, WindowSpace calcula
 │   │                      los huecos, AppWindow mueve la ventana de otra app y WindowSwitcher y WindowTab leen las
-│   │                      ventanas y pestañas del selector
+│   │                      ventanas y pestañas del selector. SpaceSwitcher cambia de escritorio
 │   ├── Views/           → MenuBarView, ClipboardWindowView, KeyboardCleaningView, FileMoveView,
 │   │                      WindowSuggestionView, WindowSwitcherView, ProcessesView,
 │   │                      NotchView (desplegado) y NotchCompactViews (recogido)
@@ -219,6 +219,9 @@ Las imágenes copiadas ocupan como mucho 100 MB de memoria; al pasarse, se quita
 - **Procesos:** macOS no deja leer los de administrador, como WindowServer. Solo se sabe la CPU que gastan entre todos,
   así que su memoria no está en la fila Sistema. El historial solo se guarda mientras la ventana está a la vista. Para
   saber de qué app es cada proceso se usa una función privada de macOS.
+- **Cambio de escritorio:** macOS no tiene una función para ello, así que se imita un gesto muy rápido del trackpad con datos
+  que Apple no documenta, tomados de [InstantSpaceSwitcher](https://github.com/jurplel/InstantSpaceSwitcher) (licencia MIT).
+  Está hecho para macOS 27 y una actualización puede romperlo. El gesto normal del trackpad no cambia. No hay ajuste de velocidad.
 - **Tapa cerrada:** usa una llamada de macOS (`kPMSetClamshellSleepState`) que Apple casi no documenta. Se quita al
   desactivarla, al cerrar la app o al reiniciar. Con la tapa cerrada el Mac se calienta más y gasta batería.
 - **Limpieza del teclado:** el botón de encendido no se puede bloquear.
