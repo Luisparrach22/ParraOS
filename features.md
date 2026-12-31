@@ -56,7 +56,7 @@ Varias partes o un permiso nuevo del sistema.
 | ✅ [#21](https://github.com/Luisparrach22/ParraOS/issues/21) | Limpieza de disco | Busca archivos que se pueden borrar, como cachés y registros, enseña cuánto ocupan y los elimina. | [#4](https://github.com/Luisparrach22/ParraOS/issues/4) |
 | ✅ [#22](https://github.com/Luisparrach22/ParraOS/issues/22) | Carpetas propias en la limpieza de disco | Permite añadir rutas propias, con `~` y con `*` en los nombres. | [#21](https://github.com/Luisparrach22/ParraOS/issues/21), [#1](https://github.com/Luisparrach22/ParraOS/issues/1) |
 | ✅ [#23](https://github.com/Luisparrach22/ParraOS/issues/23) | Mover archivos del Finder con un atajo | Un atajo mueve los archivos seleccionados en el Finder. La copia sigue en segundo plano, con un panel de progreso. | [#12](https://github.com/Luisparrach22/ParraOS/issues/12) |
-| [#24](https://github.com/Luisparrach22/ParraOS/issues/24) | Evitar la suspensión con la tapa cerrada | La versión avanzada de evitar la suspensión: el Mac sigue despierto aunque se cierre la tapa. | [#3](https://github.com/Luisparrach22/ParraOS/issues/3) |
+| ✅ [#24](https://github.com/Luisparrach22/ParraOS/issues/24) | Evitar la suspensión con la tapa cerrada | La versión avanzada de evitar la suspensión: el Mac sigue despierto aunque se cierre la tapa. | [#3](https://github.com/Luisparrach22/ParraOS/issues/3) |
 
 ### Complejidad alta
 
@@ -77,9 +77,7 @@ Muchos casos o APIs difíciles del sistema.
 
 ## Por dónde seguir
 
-Todas las tareas están hechas. Falta probar abrir la app al iniciar sesión ([#2](https://github.com/Luisparrach22/ParraOS/issues/2)).
-
-La opción de la tapa cerrada ([#24](https://github.com/Luisparrach22/ParraOS/issues/24)) está hecha, a falta de probarla cerrando la tapa.
+Las 34 tareas están hechas y publicadas en la [versión 1.1.0](https://github.com/Luisparrach22/ParraOS/releases/tag/v1.1.0).
 
 El gestor de ventanas, el selector, la limpieza del teclado y pegar desde el portapapeles necesitan el permiso
 de **Accesibilidad**. Con la firma local, macOS puede volver a pedirlo al recompilar.
