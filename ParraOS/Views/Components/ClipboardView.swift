@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Lista de los últimos textos copiados. Al pulsar uno se vuelve a copiar.
+/// Lista de lo último que se ha copiado. Al pulsar un elemento se vuelve a copiar.
 struct ClipboardView: View {
     let clipboard: ClipboardHistory
 
@@ -13,7 +13,7 @@ struct ClipboardView: View {
                 Button("Borrar", action: clipboard.clear)
                     .buttonStyle(.plain)
                     .foregroundStyle(.secondary)
-                    .disabled(clipboard.texts.isEmpty)
+                    .disabled(clipboard.items.isEmpty)
             }
 
             if clipboard.needsPermission {
@@ -21,33 +21,33 @@ struct ClipboardView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
-            } else if clipboard.texts.isEmpty {
+            } else if clipboard.items.isEmpty {
                 Text("Lo que copies aparecerá aquí")
                     .font(.caption)
                     .foregroundStyle(.tertiary)
             }
 
-            if !clipboard.texts.isEmpty {
+            if !clipboard.items.isEmpty {
                 ScrollView {
                     // Lazy: solo crea las filas que se ven, aunque haya cientos guardadas.
                     LazyVStack(spacing: 2) {
-                        ForEach(clipboard.texts, id: \.self) { text in
-                            ClipboardRow(text: text, isCurrent: text == clipboard.texts.first) {
-                                clipboard.copy(text)
+                        ForEach(clipboard.items) { item in
+                            ClipboardRow(item: item, isCurrent: item.id == clipboard.items.first?.id) {
+                                clipboard.copy(item)
                             }
                         }
                     }
                 }
                 // Hasta 5 filas a la vista; el resto, con scroll.
-                .frame(height: CGFloat(min(clipboard.texts.count, 5)) * 26)
+                .frame(height: CGFloat(min(clipboard.items.count, 5)) * 26)
             }
         }
     }
 }
 
-/// Fila del historial. El texto más reciente lleva una marca.
+/// Fila del historial. El elemento más reciente lleva una marca.
 private struct ClipboardRow: View {
-    let text: String
+    let item: ClipboardItem
     let isCurrent: Bool
     let action: () -> Void
 
@@ -56,8 +56,12 @@ private struct ClipboardRow: View {
     var body: some View {
         Button(action: action) {
             HStack {
+                if item.kind != .text {
+                    Image(systemName: item.kind == .image ? "photo" : "doc")
+                        .foregroundStyle(.secondary)
+                }
                 // Solo se pinta el principio: con textos muy largos la lista iría lenta.
-                Text(text.prefix(100).trimmingCharacters(in: .whitespacesAndNewlines))
+                Text(item.text.prefix(100).trimmingCharacters(in: .whitespacesAndNewlines))
                     .lineLimit(1)
                 Spacer()
                 if isCurrent {
@@ -76,6 +80,6 @@ private struct ClipboardRow: View {
         }
         .buttonStyle(.plain)
         .onHover { isHovering = $0 }
-        .help(String(text.prefix(500)))
+        .help(String(item.text.prefix(500)))
     }
 }

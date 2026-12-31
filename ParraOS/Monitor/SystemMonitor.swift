@@ -5,11 +5,12 @@ import Observation
 /// Es el único sitio de la app que se repite cada segundo; las vistas solo observan sus datos.
 /// Por eso también revisa el portapapeles, en vez de tener otro temporizador para él.
 /// Las métricas solo se leen mientras alguna vista las muestra (panel de la barra o notch desplegado),
-/// para ahorrar batería. La música se lee siempre porque el notch recogido la necesita.
+/// para ahorrar batería. Con todo cerrado solo se leen las elegidas para la barra de menú. La música se lee siempre porque el notch recogido la necesita.
 @Observable
 final class SystemMonitor {
     static let metricsEnabledKey = "metricsEnabled"
     static let refreshSecondsKey = "refreshSeconds"
+    static let menuBarMetricsKey = "menuBarMetrics"
 
     private(set) var stats = SystemStats()
     /// Canción que suena en Música, o nil si no suena nada.
@@ -23,6 +24,13 @@ final class SystemMonitor {
     /// Segundos entre dos lecturas de las métricas.
     var refreshSeconds = UserDefaults.standard.object(forKey: refreshSecondsKey) as? Int ?? 1 {
         didSet { UserDefaults.standard.set(refreshSeconds, forKey: Self.refreshSecondsKey) }
+    }
+    /// Métricas elegidas para la barra de menú. Se leen siempre, aunque el panel esté cerrado.
+    var menuBarMetrics = (UserDefaults.standard.stringArray(forKey: menuBarMetricsKey) ?? []).compactMap(MenuBarMetric.init) {
+        didSet {
+            UserDefaults.standard.set(menuBarMetrics.map(\.rawValue), forKey: Self.menuBarMetricsKey)
+            readStatsNow()
+        }
     }
 
     private let cpuReader = CPUReader()
@@ -39,6 +47,9 @@ final class SystemMonitor {
 
     init() {
         update()
+        if !menuBarMetrics.isEmpty {
+            readStatsNow()
+        }
 
         // Se añade en modo .common para que siga actualizando aunque haya un menú abierto.
         let timer = Timer(timeInterval: 1, repeats: true) { [weak self] _ in
@@ -52,12 +63,8 @@ final class SystemMonitor {
     /// Lo llaman las vistas con métricas al aparecer.
     func viewOpened() {
         openViews += 1
-        // Se leen al momento para no enseñar datos viejos hasta la siguiente lectura.
-        if openViews == 1, metricsEnabled {
-            readStats()
-            // La siguiente llega al segundo aunque la frecuencia sea menor: la CPU, la red y el disco
-            // necesitan dos lecturas para dar un valor real.
-            secondsSinceLastRead = refreshSeconds - 1
+        if openViews == 1 {
+            readStatsNow()
         }
     }
 
@@ -75,36 +82,60 @@ final class SystemMonitor {
 
         clipboard.update()
 
-        guard openViews > 0, metricsEnabled else { return }
+        guard metricsEnabled, openViews > 0 || !menuBarMetrics.isEmpty else { return }
         secondsSinceLastRead += 1
-        if secondsSinceLastRead >= refreshSeconds {
+        if secondsSinceLastRead >= secondsBetweenReads {
             readStats()
         }
     }
 
+    /// Con todo cerrado, la barra de menú se actualiza como mucho cada 5 segundos: leer es barato, pero
+    /// macOS gasta un 1,7 % de CPU si su texto cambia cada segundo.
+    private var secondsBetweenReads: Int {
+        openViews > 0 ? refreshSeconds : max(refreshSeconds, 5)
+    }
+
+    /// Lee al momento, para no enseñar datos viejos, y otra vez al segundo siguiente: la CPU, la red y el disco
+    /// necesitan dos lecturas para dar un valor real.
+    private func readStatsNow() {
+        guard metricsEnabled else { return }
+        readStats()
+        secondsSinceLastRead = secondsBetweenReads - 1
+    }
+
+    /// Con alguna vista abierta lee todo; si no, solo lo que se ve en la barra de menú.
     private func readStats() {
         secondsSinceLastRead = 0
+        let readsAll = openViews > 0
 
-        var newStats = SystemStats()
-        let cpu = cpuReader.readUsage()
-        newStats.cpuUsage = cpu.total
-        newStats.coreUsages = cpu.cores
-        newStats.memoryUsed = memoryReader.readUsedMemory()
-        newStats.memoryTotal = memoryReader.totalMemory
-        newStats.gpuUsage = gpuReader.readUsage()
-
-        let diskSpace = diskReader.readSpace()
-        newStats.diskFree = diskSpace.free
-        newStats.diskTotal = diskSpace.total
-
-        let networkSpeed = networkReader.readSpeed()
-        newStats.networkDownloadSpeed = networkSpeed.download
-        newStats.networkUploadSpeed = networkSpeed.upload
-
-        let temperatures = temperatureReader.readTemperatures()
-        newStats.chipTemperature = temperatures.chip
-        newStats.batteryTemperature = temperatures.battery
-
+        var newStats = stats
+        if readsAll || menuBarMetrics.contains(.cpu) {
+            let cpu = cpuReader.readUsage()
+            newStats.cpuUsage = cpu.total
+            newStats.coreUsages = cpu.cores
+        }
+        if readsAll || menuBarMetrics.contains(.memory) {
+            newStats.memoryUsed = memoryReader.readUsedMemory()
+            newStats.memoryTotal = memoryReader.totalMemory
+        }
+        if readsAll || menuBarMetrics.contains(.gpu) {
+            newStats.gpuUsage = gpuReader.readUsage()
+        }
+        if readsAll || menuBarMetrics.contains(.disk) {
+            let diskSpace = diskReader.readSpace()
+            newStats.diskFree = diskSpace.free
+            newStats.diskTotal = diskSpace.total
+        }
+        if readsAll || menuBarMetrics.contains(.temperature) {
+            let temperatures = temperatureReader.readTemperatures()
+            newStats.chipTemperature = temperatures.chip
+            newStats.batteryTemperature = temperatures.battery
+        }
+        if readsAll {
+            let networkSpeed = networkReader.readSpeed()
+            newStats.networkDownloadSpeed = networkSpeed.download
+            newStats.networkUploadSpeed = networkSpeed.upload
+        }
         stats = newStats
     }
 }

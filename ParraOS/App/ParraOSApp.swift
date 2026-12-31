@@ -9,11 +9,29 @@ struct ParraOSApp: App {
     // Se guardan aquí para que el notch y el icono sigan vivos mientras la app esté abierta.
     private let notchController: NotchController
     private let menuBarController: MenuBarController
+    private let clipboardWindowController: ClipboardWindowController
 
     init() {
         AppAppearance.applySaved()
         notchController = NotchController(monitor: monitor, pomodoro: pomodoro)
         menuBarController = MenuBarController(monitor: monitor, pomodoro: pomodoro, controls: controls)
+        clipboardWindowController = ClipboardWindowController(clipboard: monitor.clipboard)
+        connectShortcuts()
+    }
+
+    /// Une cada atajo de teclado con lo que hace.
+    private func connectShortcuts() {
+        let menuBarController = menuBarController
+        let clipboardWindowController = clipboardWindowController
+        let screenDimmer = controls.screenDimmer
+
+        controls.shortcuts.handlers = [
+            .openPanel: { menuBarController.togglePanel() },
+            .openClipboard: { clipboardWindowController.toggle() },
+            .pastePlainText: { clipboardWindowController.pasteLastAsPlainText() },
+            .dimMore: { screenDimmer.changeBrightness(by: -0.1) },
+            .dimLess: { screenDimmer.changeBrightness(by: 0.1) }
+        ]
     }
 
     var body: some Scene {

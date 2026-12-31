@@ -69,11 +69,16 @@ Hay que volver a ejecutarlo cada vez que se añadan o se borren archivos, o se c
    Al terminar la concentración, la app avisa a [n8n](https://n8n.io) en `http://localhost:5678/webhook/pomodoro`
    con los minutos hechos, para apuntarlos en Google Sheets. Es opcional: sin n8n, el pomodoro funciona igual.
    Los flujos están en `docs/n8n-pomodoros.json`: al importarlos hay que elegir la hoja y poner las credenciales.
-6. **Portapapeles**: el panel guarda los últimos 100 textos copiados (se puede cambiar entre 20 y 500). Al pulsar uno se vuelve a copiar, listo
-   para pegarlo con `⌘V`.
+6. **Portapapeles**: guarda los últimos 100 textos, imágenes y archivos copiados (se puede cambiar entre 20 y 500).
+   En el panel, al pulsar uno se vuelve a copiar. Con `⌘⇧V` se abre una ventana para usarlo con el teclado:
+   flechas para moverse, `↩` para pegar, `P` para pegar sin formato, espacio para la vista previa, `⌫` para borrar y
+   `⌘F` para buscar por contenido, app o ventana. Con `⌃V` se pega lo último sin formato. Pegar directamente
+   necesita el permiso de **Accesibilidad**; sin él, lo elegido queda copiado para pegarlo con `⌘V`.
 7. **Controles**: en el panel se puede mantener despierto el Mac y, si hay monitores externos, bajarles el brillo.
 8. **Preferencias**: abrir la app al iniciar sesión, duración del pomodoro, modo claro u oscuro, transparencia del
-   panel, frecuencia de las métricas (o apagarlas), tamaño del portapapeles y apps que no se deben abrir.
+   panel, frecuencia de las métricas (o apagarlas), métricas que se ven en
+   la barra de menú, portapapeles (tamaño, apps excluidas y si se conserva al cerrar la app), atajos de teclado y
+   apps que no se deben abrir.
 
 Para pasar los tests: `⌘U` en Xcode, o desde la terminal:
 
@@ -87,16 +92,18 @@ xcodebuild -project ParraOS.xcodeproj -scheme ParraOS -destination 'platform=mac
 ParraOS/
 ├── project.yml          → configuración del proyecto para XcodeGen
 ├── ParraOS/
-│   ├── App/             → punto de entrada (ParraOSApp) y MenuBarController (icono de la barra, panel y menú)
-│   ├── Models/          → SystemStats (métricas), NowPlaying (canción que suena) y AppAppearance (modo claro u oscuro)
+│   ├── App/             → punto de entrada (ParraOSApp), MenuBarController (icono de la barra, panel y menú),
+│   │                      ClipboardWindowController y FloatingPanel (la ventana sin bordes que usan los dos)
+│   ├── Models/          → SystemStats (métricas), NowPlaying (canción que suena), ClipboardItem, atajos y ajustes
 │   ├── Monitor/         → SystemMonitor (temporizador de 1 s) y un lector por recurso, música y portapapeles incluidos
 │   ├── Notch/           → NotchController: notch recogido/desplegado con DynamicNotchKit
 │   ├── Controls/        → MusicController, PomodoroTimer y AppControls, que junta SleepBlocker (mantener despierto),
-│   │                      ScreenDimmer (monitores externos) y AppBlocker (apps bloqueadas)
-│   ├── Views/           → MenuBarView, NotchView (desplegado) y NotchCompactViews (recogido)
+│   │                      ScreenDimmer (monitores externos), AppBlocker (apps bloqueadas) y GlobalShortcuts (atajos).
+│   │                      Paster pega en la app activa
+│   ├── Views/           → MenuBarView, ClipboardWindowView, NotchView (desplegado) y NotchCompactViews (recogido)
 │   │   ├── Preferences/ → PreferencesView y una vista por pestaña
 │   │   └── Components/  → vistas reutilizables (MetricView, GaugeView, CoresView, ControlsView, MusicView, ArtworkView,
-│   │                      PomodoroView, ClipboardView)
+│   │                      PomodoroView, ClipboardView, ClipboardImage)
 │   │                      y PanelStyle (colores, fondo y tarjetas del panel)
 │   ├── Utilities/       → formateadores de texto (%, GB, MB/s)
 │   └── Resources/       → Info.plist (generado), AppIcon.icon (icono de la app) y Assets.xcassets
@@ -133,6 +140,10 @@ notch recogido necesita, y el portapapeles. Con todo cerrado, el consumo baja de
 Los controles no usan temporizadores: mantener despierto y atenuar se piden una vez a macOS, y las apps bloqueadas
 se detectan con un aviso del sistema. Con el panel abierto (Debug): **~1,3 % de CPU**.
 
+Las métricas de la barra de menú se actualizan cada 5 segundos como mínimo: leerlas cuesta un 0,1 % de CPU, pero
+macOS gasta un 1,7 % en redibujar el texto si cambia cada segundo. Con CPU y temperatura a la vista: **~0,7 % de CPU**.
+Las imágenes copiadas ocupan como mucho 100 MB de memoria; al pasarse, se quitan las más antiguas.
+
 ## Limitaciones conocidas
 
 - **GPU:** Apple no documenta la lectura de `IOAccelerator`, así que puede dejar de funcionar en
@@ -156,8 +167,12 @@ se detectan con un aviso del sistema. Con el panel abierto (Debug): **~1,3 % de 
 - **Abrir al iniciar sesión:** hay que activarlo con la app en Aplicaciones. Si se activa ejecutándola desde Xcode,
   macOS apunta la copia de compilación.
 - **Pomodoro y n8n:** si n8n está cerrado al terminar la concentración, ese pomodoro no se apunta.
-- **Portapapeles:** solo guarda texto, no imágenes ni archivos, y se borra al cerrar la app. Descarta lo que los
-  gestores de contraseñas marcan como secreto. Si se copian dos textos en menos de un segundo, solo guarda el último.
-  Si macOS pregunta, hay que permitir a ParraOS pegar desde otras apps.
+- **Portapapeles:** se borra al cerrar la app, a no ser que se active «Conservar al cerrar la app»; entonces se guarda
+  sin cifrar en `~/Library/Application Support/ParraOS`. Descarta lo que los gestores de contraseñas marcan como secreto.
+  Si se copian dos cosas en menos de un segundo, solo guarda la última, y si se cambia de app justo después de copiar
+  puede apuntar la app equivocada. Si macOS pregunta, hay que permitir a ParraOS pegar desde otras apps.
+- **Atajos:** `⌘⇧V` y `⌃V` dejan de llegar a las demás apps (por ejemplo, `⌃V` en la terminal). Se cambian o se quitan
+  en Preferencias → Atajos.
+- **Accesibilidad:** con la firma local, macOS puede volver a pedir el permiso tras recompilar.
 - La app necesita el **App Sandbox desactivado** para leer IOKit, por lo que no se puede publicar
   en la Mac App Store tal como está.
