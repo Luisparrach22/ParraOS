@@ -8,34 +8,10 @@ struct MenuBarView: View {
     let controls: AppControls
 
     var body: some View {
-        let stats = monitor.stats
-
         VStack(alignment: .leading, spacing: 8) {
-            VStack(alignment: .leading, spacing: 10) {
-                Text("ParraOS")
-                    .font(.headline)
-
-                HStack {
-                    GaugeView(title: "CPU", percent: stats.cpuUsage)
-                    Spacer()
-                    GaugeView(title: "GPU", percent: stats.gpuUsage)
-                    Spacer()
-                    GaugeView(title: "RAM", percent: stats.memoryUsage)
-                }
-
-                CoresView(usages: stats.coreUsages)
+            if monitor.metricsEnabled {
+                metrics
             }
-            .card()
-
-            VStack(spacing: 8) {
-                row("Memoria", icon: "memorychip", value: Formatters.memory(used: stats.memoryUsed, total: stats.memoryTotal))
-                row("Disco", icon: "internaldrive", value: Formatters.disk(free: stats.diskFree, total: stats.diskTotal))
-                row("Bajada", icon: "arrow.down", value: Formatters.speed(stats.networkDownloadSpeed))
-                row("Subida", icon: "arrow.up", value: Formatters.speed(stats.networkUploadSpeed))
-                row("Chip", icon: "thermometer.medium", value: Formatters.temperature(stats.chipTemperature))
-                row("Batería", icon: "battery.75percent", value: Formatters.temperature(stats.batteryTemperature))
-            }
-            .card()
 
             ControlsView(controls: controls)
                 .card()
@@ -55,6 +31,38 @@ struct MenuBarView: View {
         .panelBackground()
         .onAppear { monitor.viewOpened() }
         .onDisappear { monitor.viewClosed() }
+    }
+
+    /// Medidores, núcleos y filas con el resto de métricas.
+    @ViewBuilder
+    private var metrics: some View {
+        let stats = monitor.stats
+
+        VStack(alignment: .leading, spacing: 10) {
+            Text("ParraOS")
+                .font(.headline)
+
+            HStack {
+                GaugeView(title: "CPU", percent: stats.cpuUsage)
+                Spacer()
+                GaugeView(title: "GPU", percent: stats.gpuUsage)
+                Spacer()
+                GaugeView(title: "RAM", percent: stats.memoryUsage)
+            }
+
+            CoresView(usages: stats.coreUsages)
+        }
+        .card()
+
+        VStack(spacing: 8) {
+            row("Memoria", icon: "memorychip", value: Formatters.memory(used: stats.memoryUsed, total: stats.memoryTotal))
+            row("Disco", icon: "internaldrive", value: Formatters.disk(free: stats.diskFree, total: stats.diskTotal))
+            row("Bajada", icon: "arrow.down", value: Formatters.speed(stats.networkDownloadSpeed))
+            row("Subida", icon: "arrow.up", value: Formatters.speed(stats.networkUploadSpeed))
+            row("Chip", icon: "thermometer.medium", value: Formatters.temperature(stats.chipTemperature))
+            row("Batería", icon: "battery.75percent", value: Formatters.temperature(stats.batteryTemperature))
+        }
+        .card()
     }
 
     /// Fila con icono y nombre a la izquierda y el valor a la derecha.

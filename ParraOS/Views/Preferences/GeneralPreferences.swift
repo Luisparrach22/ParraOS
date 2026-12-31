@@ -1,8 +1,8 @@
 import ServiceManagement
 import SwiftUI
 
-/// Contenido de la ventana de Preferencias, con un apartado por función.
-struct PreferencesView: View {
+/// Pestaña General: abrir al iniciar sesión y pomodoro.
+struct GeneralPreferences: View {
     let pomodoro: PomodoroTimer
 
     // El estado lo guarda macOS, no la app: también se puede cambiar desde Ajustes del Sistema.
@@ -10,7 +10,7 @@ struct PreferencesView: View {
 
     var body: some View {
         Form {
-            Section("General") {
+            Section {
                 Toggle("Abrir al iniciar sesión", isOn: Binding(
                     get: { loginStatus == .enabled },
                     set: { changeOpenAtLogin(to: $0) }
@@ -34,8 +34,6 @@ struct PreferencesView: View {
             }
         }
         .formStyle(.grouped)
-        .frame(width: 380)
-        .fixedSize()
         // Al volver a la app se lee otra vez, por si se ha cambiado en Ajustes del Sistema.
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             loginStatus = SMAppService.mainApp.status
