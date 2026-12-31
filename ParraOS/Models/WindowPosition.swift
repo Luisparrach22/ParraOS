@@ -2,7 +2,7 @@ import Foundation
 
 /// Sitios de la pantalla donde se puede colocar una ventana.
 enum WindowPosition {
-    case left, right, full, topLeft, topRight, bottomLeft, bottomRight, center, widescreen
+    case left, right, top, bottom, full, topLeft, topRight, bottomLeft, bottomRight, center, widescreen
 
     /// Marco que le toca a la ventana dentro del área libre de la pantalla.
     /// Las coordenadas son las de AppKit: la Y crece hacia arriba.
@@ -13,6 +13,8 @@ enum WindowPosition {
         return switch self {
         case .left: CGRect(x: area.minX, y: area.minY, width: width, height: area.height)
         case .right: CGRect(x: area.midX, y: area.minY, width: width, height: area.height)
+        case .top: CGRect(x: area.minX, y: area.midY, width: area.width, height: height)
+        case .bottom: CGRect(x: area.minX, y: area.minY, width: area.width, height: height)
         case .full: area
         case .topLeft: CGRect(x: area.minX, y: area.midY, width: width, height: height)
         case .topRight: CGRect(x: area.midX, y: area.midY, width: width, height: height)

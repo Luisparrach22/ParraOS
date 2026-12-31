@@ -18,12 +18,14 @@ struct PreferencesView: View {
                 .tabItem { Label("Portapapeles", systemImage: "doc.on.clipboard") }
             ShortcutPreferences(shortcuts: controls.shortcuts)
                 .tabItem { Label("Atajos", systemImage: "keyboard") }
+            WindowPreferences(dragger: controls.windowDragger)
+                .tabItem { Label("Ventanas", systemImage: "macwindow") }
             AppBlockerPreferences(appBlocker: controls.appBlocker)
                 .tabItem { Label("Bloqueo", systemImage: "nosign") }
             DiskCleanPreferences(cleaner: controls.diskCleaner)
                 .tabItem { Label("Limpieza", systemImage: "trash") }
         }
         .padding()
-        .frame(width: 600, height: 420)
+        .frame(width: 680, height: 420)
     }
 }

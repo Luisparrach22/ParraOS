@@ -25,6 +25,7 @@ struct ParraOSApp: App {
         let clipboardWindowController = clipboardWindowController
         let screenDimmer = controls.screenDimmer
         let finderMover = controls.finderMover
+        let windowManager = controls.windowManager
 
         controls.shortcuts.handlers = [
             .openPanel: { menuBarController.togglePanel() },
@@ -36,7 +37,7 @@ struct ParraOSApp: App {
         ]
         for action in ShortcutAction.allCases {
             if let position = action.windowPosition {
-                controls.shortcuts.handlers[action] = { WindowMover.move(to: position) }
+                controls.shortcuts.handlers[action] = { windowManager.moveActive(to: position) }
             }
         }
     }

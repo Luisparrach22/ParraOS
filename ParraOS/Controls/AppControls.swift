@@ -8,5 +8,7 @@ struct AppControls {
     let keyboardCleaner = KeyboardCleaner()
     let diskCleaner = DiskCleaner()
     let finderMover = FinderMover()
+    let windowManager = WindowManager()
+    let windowDragger = WindowDragger()
     let shortcuts = GlobalShortcuts()
 }
