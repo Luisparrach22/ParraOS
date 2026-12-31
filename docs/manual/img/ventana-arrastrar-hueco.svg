@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 104">
+<rect x="1" y="1" width="158" height="102" rx="7" fill="#2a2522"/>
+<rect x="5" y="5" width="150" height="94" rx="3.5" fill="#f7e3cf"/>
+<rect x="5" y="5" width="150" height="6" rx="3" fill="#fff" opacity=".65"/>
+<rect x="66" y="5" width="28" height="6" rx="2" fill="#2a2522"/>
+<rect x="8.0" y="14.0" width="56.4" height="82.0" rx="3" fill="#fff" stroke="#cdbfb2" stroke-width="1.2"/>
+<circle cx="13.0" cy="19.0" r="1.5" fill="#cdbfb2"/>
+<circle cx="18.0" cy="19.0" r="1.5" fill="#cdbfb2"/>
+<circle cx="23.0" cy="19.0" r="1.5" fill="#cdbfb2"/>
+<rect x="66.4" y="14.0" width="85.6" height="31.6" rx="3" fill="#fff" stroke="#cdbfb2" stroke-width="1.2"/>
+<circle cx="71.4" cy="19.0" r="1.5" fill="#cdbfb2"/>
+<circle cx="76.4" cy="19.0" r="1.5" fill="#cdbfb2"/>
+<circle cx="81.4" cy="19.0" r="1.5" fill="#cdbfb2"/>
+<rect x="66.4" y="47.6" width="85.6" height="48.4" rx="3" fill="none" stroke="#d9541e" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path transform="translate(100 72)" d="M0 0 L0 13 L3.2 10.2 L5.4 15 L7.8 14 L5.6 9.3 L10 9 Z" fill="#111" stroke="#fff" stroke-width="1"/>
+</svg>
