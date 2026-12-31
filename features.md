@@ -3,22 +3,22 @@
 Funciones de [One Menu](https://coffeebreak.software/one-menu/) comparadas con lo que ya hace ParraOS.
 Sacadas el 29/12/2026 de su web, su documentación y su historial de cambios (versión 26.20.0), sin probar la app.
 
-Hay **34 tareas pendientes**, cada una con su issue: 11 de complejidad baja, 13 media y 10 alta.
+Hay **34 tareas**, cada una con su issue: 11 de complejidad baja, 13 media y 10 alta. Las que llevan ✅ ya están programadas.
 
 ## Lo que ParraOS ya tiene
 
 | Función de One Menu | En ParraOS |
 |---|---|
-| Uso de CPU, GPU y memoria | Hecho. Falta la CPU por núcleo ([#6](https://github.com/Luisparrach22/ParraOS/issues/6)) y afinar la memoria ([#5](https://github.com/Luisparrach22/ParraOS/issues/5)) |
+| Uso de CPU, GPU y memoria | Hecho, también por núcleo |
 | Temperatura | Hecho, chip y batería. Falta verla en la barra de menú ([#13](https://github.com/Luisparrach22/ParraOS/issues/13)) |
 | Velocidad de red | Hecho para todo el Mac. Falta por proceso ([#33](https://github.com/Luisparrach22/ParraOS/issues/33)) |
-| Historial del portapapeles | A medias: solo texto, 20 elementos y sin teclado ni búsqueda |
+| Historial del portapapeles | A medias: solo texto, y sin teclado ni búsqueda |
 | Borrar todo el historial | Hecho |
 | Panel en la barra de menú con Liquid Glass | Hecho |
 
 El notch con la música y el pomodoro con n8n son propios de ParraOS: One Menu no los anuncia.
 
-## Tareas pendientes
+## Tareas
 
 ### Complejidad baja
 
@@ -26,17 +26,17 @@ Cambio pequeño, de pocos archivos.
 
 | Issue | Función | Qué hace | Antes |
 |---|---|---|---|
-| [#1](https://github.com/Luisparrach22/ParraOS/issues/1) | Ventana de Preferencias | One Menu reúne sus ajustes en una ventana de Preferencias. ParraOS no tiene ninguna, y varias funciones de la lista necesitan un sitio donde configurarse. | — |
-| [#2](https://github.com/Luisparrach22/ParraOS/issues/2) | Abrir ParraOS al iniciar sesión | La app se abre sola al encender el Mac. | [#1](https://github.com/Luisparrach22/ParraOS/issues/1) |
-| [#3](https://github.com/Luisparrach22/ParraOS/issues/3) | Evitar que el Mac se suspenda | Un interruptor que mantiene el Mac despierto mientras está activado. | — |
-| [#4](https://github.com/Luisparrach22/ParraOS/issues/4) | Mostrar el uso del disco | Espacio usado y libre del disco en el panel. | — |
-| [#5](https://github.com/Luisparrach22/ParraOS/issues/5) | Memoria usada igual que en el Monitor de Actividad | Desde la versión 26.20, One Menu enseña la memoria en uso como el Monitor de Actividad. En ParraOS sale entre 0,6 y 0,8 GB por debajo (está en las limitaciones del README). | — |
-| [#6](https://github.com/Luisparrach22/ParraOS/issues/6) | Uso de CPU por núcleo | Además del total, enseña cuánto trabaja cada núcleo. | — |
-| [#7](https://github.com/Luisparrach22/ParraOS/issues/7) | Elegir la frecuencia del monitor y poder apagarlo | One Menu permite elegir cada cuánto se leen las métricas y desactivar el monitor del sistema. | [#1](https://github.com/Luisparrach22/ParraOS/issues/1) |
-| [#8](https://github.com/Luisparrach22/ParraOS/issues/8) | Atenuar los monitores externos | Un control deslizante baja la luz de todas las pantallas externas. Es solo por software, así que vale para cualquier monitor. | — |
-| [#9](https://github.com/Luisparrach22/ParraOS/issues/9) | Elegir cuántos elementos guarda el portapapeles | One Menu guarda 100 elementos por defecto y deja subir el número. ParraOS guarda 20 fijos. | [#1](https://github.com/Luisparrach22/ParraOS/issues/1) |
-| [#10](https://github.com/Luisparrach22/ParraOS/issues/10) | Impedir que se abran ciertas apps | La función «Zapp» de One Menu cierra las apps elegidas en cuanto intentan abrirse. | [#1](https://github.com/Luisparrach22/ParraOS/issues/1) |
-| [#11](https://github.com/Luisparrach22/ParraOS/issues/11) | Personalizar la apariencia | One Menu permite cambiar su apariencia. La web no detalla las opciones, así que aquí se propone lo básico. | [#1](https://github.com/Luisparrach22/ParraOS/issues/1) |
+| ✅ [#1](https://github.com/Luisparrach22/ParraOS/issues/1) | Ventana de Preferencias | One Menu reúne sus ajustes en una ventana de Preferencias. ParraOS no tiene ninguna, y varias funciones de la lista necesitan un sitio donde configurarse. | — |
+| ✅ [#2](https://github.com/Luisparrach22/ParraOS/issues/2) | Abrir ParraOS al iniciar sesión | La app se abre sola al encender el Mac. | [#1](https://github.com/Luisparrach22/ParraOS/issues/1) |
+| ✅ [#3](https://github.com/Luisparrach22/ParraOS/issues/3) | Evitar que el Mac se suspenda | Un interruptor que mantiene el Mac despierto mientras está activado. | — |
+| ✅ [#4](https://github.com/Luisparrach22/ParraOS/issues/4) | Mostrar el uso del disco | Espacio usado y libre del disco en el panel. | — |
+| ✅ [#5](https://github.com/Luisparrach22/ParraOS/issues/5) | Memoria usada igual que en el Monitor de Actividad | Desde la versión 26.20, One Menu enseña la memoria en uso como el Monitor de Actividad. En ParraOS sale entre 0,6 y 0,8 GB por debajo (está en las limitaciones del README). | — |
+| ✅ [#6](https://github.com/Luisparrach22/ParraOS/issues/6) | Uso de CPU por núcleo | Además del total, enseña cuánto trabaja cada núcleo. | — |
+| ✅ [#7](https://github.com/Luisparrach22/ParraOS/issues/7) | Elegir la frecuencia del monitor y poder apagarlo | One Menu permite elegir cada cuánto se leen las métricas y desactivar el monitor del sistema. | [#1](https://github.com/Luisparrach22/ParraOS/issues/1) |
+| ✅ [#8](https://github.com/Luisparrach22/ParraOS/issues/8) | Atenuar los monitores externos | Un control deslizante baja la luz de todas las pantallas externas. Es solo por software, así que vale para cualquier monitor. | — |
+| ✅ [#9](https://github.com/Luisparrach22/ParraOS/issues/9) | Elegir cuántos elementos guarda el portapapeles | One Menu guarda 100 elementos por defecto y deja subir el número. ParraOS guarda 20 fijos. | [#1](https://github.com/Luisparrach22/ParraOS/issues/1) |
+| ✅ [#10](https://github.com/Luisparrach22/ParraOS/issues/10) | Impedir que se abran ciertas apps | La función «Zapp» de One Menu cierra las apps elegidas en cuanto intentan abrirse. | [#1](https://github.com/Luisparrach22/ParraOS/issues/1) |
+| ✅ [#11](https://github.com/Luisparrach22/ParraOS/issues/11) | Personalizar la apariencia | One Menu permite cambiar su apariencia. La web no detalla las opciones, así que aquí se propone lo básico. | [#1](https://github.com/Luisparrach22/ParraOS/issues/1) |
 
 ### Complejidad media
 
@@ -75,10 +75,10 @@ Muchos casos o APIs difíciles del sistema.
 | [#33](https://github.com/Luisparrach22/ParraOS/issues/33) | Ventana de monitorización con procesos | Al pulsar el medidor de CPU o de RAM se abre una ventana con el consumo de cada proceso y su historial. Los procesos hijos se suman a su app. | [#12](https://github.com/Luisparrach22/ParraOS/issues/12) |
 | [#34](https://github.com/Luisparrach22/ParraOS/issues/34) | Cambiar de escritorio más rápido | Acelera la animación al cambiar de Space, con velocidad configurable. One Menu lo ofrece desde macOS 26.6. | [#1](https://github.com/Luisparrach22/ParraOS/issues/1) |
 
-## Por dónde empezar
+## Por dónde seguir
 
-1. **Preferencias** ([#1](https://github.com/Luisparrach22/ParraOS/issues/1)) y **atajos globales** ([#12](https://github.com/Luisparrach22/ParraOS/issues/12)): muchas de las demás dependen de ellas.
-2. **Rápidas y sin dependencias**: evitar la suspensión ([#3](https://github.com/Luisparrach22/ParraOS/issues/3)), disco ([#4](https://github.com/Luisparrach22/ParraOS/issues/4)), CPU por núcleo ([#6](https://github.com/Luisparrach22/ParraOS/issues/6)) y atenuar monitores ([#8](https://github.com/Luisparrach22/ParraOS/issues/8)).
+1. **Atajos globales** ([#12](https://github.com/Luisparrach22/ParraOS/issues/12)): casi todas las que quedan dependen de ellos.
+2. **Portapapeles** ([#14](https://github.com/Luisparrach22/ParraOS/issues/14) a [#18](https://github.com/Luisparrach22/ParraOS/issues/18)): empezar por la ventana, que usan la búsqueda y los demás formatos.
 3. **Colocar ventanas con el teclado** ([#20](https://github.com/Luisparrach22/ParraOS/issues/20)): es la base de casi todo el gestor de ventanas.
 
 El gestor de ventanas, el selector, la limpieza del teclado y pegar desde el portapapeles necesitan el permiso

@@ -7,8 +7,6 @@ struct NotchView: View {
     let pomodoro: PomodoroTimer
 
     var body: some View {
-        let stats = monitor.stats
-
         VStack(spacing: 10) {
             if let nowPlaying = monitor.nowPlaying {
                 MusicView(nowPlaying: nowPlaying)
@@ -16,30 +14,9 @@ struct NotchView: View {
             }
 
             PomodoroView(pomodoro: pomodoro)
-            Divider()
-
-            MetricView(title: "CPU", value: Formatters.percent(stats.cpuUsage), percent: stats.cpuUsage)
-            MetricView(title: "GPU", value: Formatters.percent(stats.gpuUsage), percent: stats.gpuUsage)
-            MetricView(title: "RAM", value: Formatters.memory(used: stats.memoryUsed, total: stats.memoryTotal), percent: stats.memoryUsage)
-
-            Group {
-                HStack {
-                    Text("Red")
-                        .foregroundStyle(.secondary)
-                    Spacer()
-                    Text("↓ \(Formatters.speed(stats.networkDownloadSpeed))")
-                    Text("↑ \(Formatters.speed(stats.networkUploadSpeed))")
-                }
-
-                HStack {
-                    Text("Temperatura")
-                        .foregroundStyle(.secondary)
-                    Spacer()
-                    Text("Chip \(Formatters.temperature(stats.chipTemperature))")
-                    Text("Batería \(Formatters.temperature(stats.batteryTemperature))")
-                }
+            if monitor.metricsEnabled {
+                metrics
             }
-            .monospacedDigit()
         }
         .font(.system(size: 12))
         .frame(width: 300)
@@ -49,5 +26,35 @@ struct NotchView: View {
         .drawingGroup()
         .onAppear { monitor.viewOpened() }
         .onDisappear { monitor.viewClosed() }
+    }
+
+    @ViewBuilder
+    private var metrics: some View {
+        let stats = monitor.stats
+
+        Divider()
+
+        MetricView(title: "CPU", value: Formatters.percent(stats.cpuUsage), percent: stats.cpuUsage)
+        MetricView(title: "GPU", value: Formatters.percent(stats.gpuUsage), percent: stats.gpuUsage)
+        MetricView(title: "RAM", value: Formatters.memory(used: stats.memoryUsed, total: stats.memoryTotal), percent: stats.memoryUsage)
+
+        Group {
+            HStack {
+                Text("Red")
+                    .foregroundStyle(.secondary)
+                Spacer()
+                Text("↓ \(Formatters.speed(stats.networkDownloadSpeed))")
+                Text("↑ \(Formatters.speed(stats.networkUploadSpeed))")
+            }
+
+            HStack {
+                Text("Temperatura")
+                    .foregroundStyle(.secondary)
+                Spacer()
+                Text("Chip \(Formatters.temperature(stats.chipTemperature))")
+                Text("Batería \(Formatters.temperature(stats.batteryTemperature))")
+            }
+        }
+        .monospacedDigit()
     }
 }

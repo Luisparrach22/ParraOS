@@ -30,6 +30,22 @@ final class CPUUsageTests: XCTestCase {
         XCTAssertEqual(CPUReader.cpuUsage(previous: ticks, current: ticks), 0)
     }
 
+    func testSumAddsAllCores() {
+        let sum = CPUReader.sum([CPUTicks(busy: 10, total: 100), CPUTicks(busy: 30, total: 100)])
+
+        XCTAssertEqual(sum.busy, 40)
+        XCTAssertEqual(sum.total, 200)
+    }
+
+    func testReadsOneUsagePerCore() {
+        let reader = CPUReader()
+        let first = reader.readUsage()
+        XCTAssertEqual(first.total, 0)
+        XCTAssertTrue(first.cores.isEmpty)
+
+        XCTAssertEqual(reader.readUsage().cores.count, ProcessInfo.processInfo.processorCount)
+    }
+
     func testCounterResetIsZero() {
         let previous = CPUTicks(busy: 500, total: 1000)
         let current = CPUTicks(busy: 10, total: 20)
