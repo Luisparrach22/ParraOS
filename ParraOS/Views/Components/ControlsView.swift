@@ -24,6 +24,18 @@ struct ControlsView: View {
                 .controlSize(.mini)
             }
 
+            HStack(spacing: 8) {
+                Image(systemName: "keyboard")
+                    .foregroundStyle(.secondary)
+                    .frame(width: 16)
+                Text("Limpiar el teclado")
+                    .foregroundStyle(.secondary)
+                Spacer()
+                Button("Bloquear", action: controls.keyboardCleaner.start)
+                    .controlSize(.small)
+            }
+            .help("Bloquea el teclado 2 minutos para poder limpiarlo")
+
             if !screenDimmer.externalScreens.isEmpty {
                 HStack(spacing: 8) {
                     Image(systemName: "sun.max")
