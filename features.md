@@ -10,9 +10,9 @@ Hay **34 tareas**, cada una con su issue: 11 de complejidad baja, 13 media y 10 
 | Función de One Menu | En ParraOS |
 |---|---|
 | Uso de CPU, GPU y memoria | Hecho, también por núcleo |
-| Temperatura | Hecho, chip y batería. Falta verla en la barra de menú ([#13](https://github.com/Luisparrach22/ParraOS/issues/13)) |
+| Temperatura | Hecho, chip y batería, también en la barra de menú |
 | Velocidad de red | Hecho para todo el Mac. Falta por proceso ([#33](https://github.com/Luisparrach22/ParraOS/issues/33)) |
-| Historial del portapapeles | A medias: solo texto, y sin teclado ni búsqueda |
+| Historial del portapapeles | Hecho: textos, imágenes y archivos, con teclado y búsqueda. Falta la sincronización con iCloud |
 | Borrar todo el historial | Hecho |
 | Panel en la barra de menú con Liquid Glass | Hecho |
 
@@ -44,13 +44,13 @@ Varias partes o un permiso nuevo del sistema.
 
 | Issue | Función | Qué hace | Antes |
 |---|---|---|---|
-| [#12](https://github.com/Luisparrach22/ParraOS/issues/12) | Atajos de teclado globales | Atajos que funcionan desde cualquier app y que se pueden cambiar. Es la base del gestor de ventanas, del selector y del portapapeles. | [#1](https://github.com/Luisparrach22/ParraOS/issues/1) |
-| [#13](https://github.com/Luisparrach22/ParraOS/issues/13) | Métricas en la barra de menú | One Menu deja elegir qué se ve en la barra de menú, por ejemplo la temperatura o el disco. ParraOS solo enseña su icono. | [#1](https://github.com/Luisparrach22/ParraOS/issues/1), [#4](https://github.com/Luisparrach22/ParraOS/issues/4) |
-| [#14](https://github.com/Luisparrach22/ParraOS/issues/14) | Ventana del portapapeles manejada con el teclado | Con ⌘⇧V se abre una ventana con el historial, que se recorre con las flechas. Enter pega el elemento, P lo pega como texto plano y Ctrl+V pega el último como texto plano sin abrir la ventana. | [#12](https://github.com/Luisparrach22/ParraOS/issues/12) |
-| [#15](https://github.com/Luisparrach22/ParraOS/issues/15) | Buscar en el portapapeles | Busca por contenido, nombre de archivo, app o título de la ventana de donde se copió. | [#14](https://github.com/Luisparrach22/ParraOS/issues/14) |
-| [#16](https://github.com/Luisparrach22/ParraOS/issues/16) | Guardar imágenes, archivos y texto con formato | One Menu guarda texto con y sin formato, imágenes y archivos, y enseña una vista previa con la barra espaciadora. | [#14](https://github.com/Luisparrach22/ParraOS/issues/14) |
-| [#17](https://github.com/Luisparrach22/ParraOS/issues/17) | Conservar el portapapeles al cerrar la app | En One Menu el historial se mantiene. En ParraOS solo está en memoria y se borra al cerrar. | [#9](https://github.com/Luisparrach22/ParraOS/issues/9) |
-| [#18](https://github.com/Luisparrach22/ParraOS/issues/18) | Excluir apps del portapapeles | Lo que se copia desde las apps de una lista no se guarda nunca. | [#1](https://github.com/Luisparrach22/ParraOS/issues/1) |
+| ✅ [#12](https://github.com/Luisparrach22/ParraOS/issues/12) | Atajos de teclado globales | Atajos que funcionan desde cualquier app y que se pueden cambiar. Es la base del gestor de ventanas, del selector y del portapapeles. | [#1](https://github.com/Luisparrach22/ParraOS/issues/1) |
+| ✅ [#13](https://github.com/Luisparrach22/ParraOS/issues/13) | Métricas en la barra de menú | One Menu deja elegir qué se ve en la barra de menú, por ejemplo la temperatura o el disco. ParraOS solo enseña su icono. | [#1](https://github.com/Luisparrach22/ParraOS/issues/1), [#4](https://github.com/Luisparrach22/ParraOS/issues/4) |
+| ✅ [#14](https://github.com/Luisparrach22/ParraOS/issues/14) | Ventana del portapapeles manejada con el teclado | Con ⌘⇧V se abre una ventana con el historial, que se recorre con las flechas. Enter pega el elemento, P lo pega como texto plano y Ctrl+V pega el último como texto plano sin abrir la ventana. | [#12](https://github.com/Luisparrach22/ParraOS/issues/12) |
+| ✅ [#15](https://github.com/Luisparrach22/ParraOS/issues/15) | Buscar en el portapapeles | Busca por contenido, nombre de archivo, app o título de la ventana de donde se copió. | [#14](https://github.com/Luisparrach22/ParraOS/issues/14) |
+| ✅ [#16](https://github.com/Luisparrach22/ParraOS/issues/16) | Guardar imágenes, archivos y texto con formato | One Menu guarda texto con y sin formato, imágenes y archivos, y enseña una vista previa con la barra espaciadora. | [#14](https://github.com/Luisparrach22/ParraOS/issues/14) |
+| ✅ [#17](https://github.com/Luisparrach22/ParraOS/issues/17) | Conservar el portapapeles al cerrar la app | En One Menu el historial se mantiene. En ParraOS solo está en memoria y se borra al cerrar. | [#9](https://github.com/Luisparrach22/ParraOS/issues/9) |
+| ✅ [#18](https://github.com/Luisparrach22/ParraOS/issues/18) | Excluir apps del portapapeles | Lo que se copia desde las apps de una lista no se guarda nunca. | [#1](https://github.com/Luisparrach22/ParraOS/issues/1) |
 | [#19](https://github.com/Luisparrach22/ParraOS/issues/19) | Modo limpieza del teclado | Desactiva el teclado para limpiarlo sin apagar el Mac. | — |
 | [#20](https://github.com/Luisparrach22/ParraOS/issues/20) | Colocar ventanas con el teclado | Atajos por defecto de One Menu, con Ctrl+Opción: ← y → mitades, ↑ pantalla completa, U I J K esquinas, C centrar y F ajustar a 16:9. | [#12](https://github.com/Luisparrach22/ParraOS/issues/12) |
 | [#21](https://github.com/Luisparrach22/ParraOS/issues/21) | Limpieza de disco | Busca archivos que se pueden borrar, como cachés y registros, enseña cuánto ocupan y los elimina. | [#4](https://github.com/Luisparrach22/ParraOS/issues/4) |
@@ -77,9 +77,10 @@ Muchos casos o APIs difíciles del sistema.
 
 ## Por dónde seguir
 
-1. **Atajos globales** ([#12](https://github.com/Luisparrach22/ParraOS/issues/12)): casi todas las que quedan dependen de ellos.
-2. **Portapapeles** ([#14](https://github.com/Luisparrach22/ParraOS/issues/14) a [#18](https://github.com/Luisparrach22/ParraOS/issues/18)): empezar por la ventana, que usan la búsqueda y los demás formatos.
-3. **Colocar ventanas con el teclado** ([#20](https://github.com/Luisparrach22/ParraOS/issues/20)): es la base de casi todo el gestor de ventanas.
+1. **Limpieza del teclado** ([#19](https://github.com/Luisparrach22/ParraOS/issues/19)) y **colocar ventanas con el teclado** ([#20](https://github.com/Luisparrach22/ParraOS/issues/20)), que es la base de casi todo el
+   gestor de ventanas.
+2. **Limpieza de disco** ([#21](https://github.com/Luisparrach22/ParraOS/issues/21), [#22](https://github.com/Luisparrach22/ParraOS/issues/22)), con cuidado, porque borra archivos.
+3. **Arrastrar ventanas a los bordes** ([#25](https://github.com/Luisparrach22/ParraOS/issues/25)) y **selector con Alt+Tab** ([#31](https://github.com/Luisparrach22/ParraOS/issues/31)).
 
 El gestor de ventanas, el selector, la limpieza del teclado y pegar desde el portapapeles necesitan el permiso
 de **Accesibilidad**. Con la firma local, macOS puede volver a pedirlo al recompilar.
