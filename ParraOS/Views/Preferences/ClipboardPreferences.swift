@@ -1,15 +1,25 @@
 import SwiftUI
 
-/// Pestaña Portapapeles: cuántos textos se guardan.
+/// Pestaña Portapapeles: cuánto se guarda y de qué apps no.
 struct ClipboardPreferences: View {
     @Bindable var clipboard: ClipboardHistory
 
     var body: some View {
         Form {
-            Picker("Textos guardados", selection: $clipboard.limit) {
+            Picker("Elementos guardados", selection: $clipboard.limit) {
                 ForEach([20, 50, 100, 200, 500], id: \.self) { limit in
                     Text("\(limit)").tag(limit)
                 }
+            }
+
+            Section {
+                AppListView(apps: $clipboard.excludedApps)
+            } header: {
+                Text("Apps excluidas")
+            } footer: {
+                Text("Lo que copies en estas apps no se guarda.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
         }
         .formStyle(.grouped)
