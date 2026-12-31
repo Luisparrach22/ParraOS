@@ -49,6 +49,15 @@ final class MenuBarController: NSObject, NSWindowDelegate {
         }
     }
 
+    /// Abre o cierra el panel con el atajo de teclado.
+    func togglePanel() {
+        if panel.isVisible {
+            close()
+        } else {
+            open()
+        }
+    }
+
     private func open() {
         guard let icon = statusItem.button?.window, let screen = icon.screen else { return }
 

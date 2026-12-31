@@ -16,10 +16,12 @@ struct PreferencesView: View {
                 .tabItem { Label("Monitor", systemImage: "gauge.with.dots.needle.50percent") }
             ClipboardPreferences(clipboard: monitor.clipboard)
                 .tabItem { Label("Portapapeles", systemImage: "doc.on.clipboard") }
+            ShortcutPreferences(shortcuts: controls.shortcuts)
+                .tabItem { Label("Atajos", systemImage: "keyboard") }
             AppBlockerPreferences(appBlocker: controls.appBlocker)
                 .tabItem { Label("Bloqueo", systemImage: "nosign") }
         }
         .padding()
-        .frame(width: 520, height: 340)
+        .frame(width: 600, height: 420)
     }
 }

@@ -27,6 +27,11 @@ final class ScreenDimmer {
         }
     }
 
+    /// Sube o baja el brillo un 10 %, para los atajos de teclado.
+    func changeBrightness(by amount: Double) {
+        brightness = min(max(brightness + amount, Self.minimumBrightness), 1)
+    }
+
     private func screensChanged() {
         externalScreens = NSScreen.screens
             .compactMap { $0.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? CGDirectDisplayID }

@@ -14,6 +14,19 @@ struct ParraOSApp: App {
         AppAppearance.applySaved()
         notchController = NotchController(monitor: monitor, pomodoro: pomodoro)
         menuBarController = MenuBarController(monitor: monitor, pomodoro: pomodoro, controls: controls)
+        connectShortcuts()
+    }
+
+    /// Une cada atajo de teclado con lo que hace.
+    private func connectShortcuts() {
+        let menuBarController = menuBarController
+        let screenDimmer = controls.screenDimmer
+
+        controls.shortcuts.handlers = [
+            .openPanel: { menuBarController.togglePanel() },
+            .dimMore: { screenDimmer.changeBrightness(by: -0.1) },
+            .dimLess: { screenDimmer.changeBrightness(by: 0.1) }
+        ]
     }
 
     var body: some Scene {
