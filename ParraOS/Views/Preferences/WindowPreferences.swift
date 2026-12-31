@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Pestaña Ventanas: cómo se colocan al arrastrarlas las zonas propias y el selector.
+/// Pestaña Ventanas: cómo se colocan al arrastrarlas, las distribuciones, las zonas propias y el selector.
 struct WindowPreferences: View {
     @Bindable var dragger: WindowDragger
     @Bindable var manager: WindowManager
@@ -33,6 +33,19 @@ struct WindowPreferences: View {
                     Text("Proponer otra ventana para el hueco")
                     Text("Al colocar una a la izquierda o a la derecha, sale la lista de las demás.")
                 }
+            }
+
+            Section {
+                ForEach($manager.layouts) { layoutRow($0) }
+                Button("Guardar la distribución actual") {
+                    Task { await manager.saveLayout() }
+                }
+            } header: {
+                Text("Distribuciones")
+            } footer: {
+                Text("Guarda el sitio de todas las ventanas que se ven. Al recuperarla se colocan las de las apps abiertas.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
 
             Section {
@@ -71,6 +84,49 @@ struct WindowPreferences: View {
         }
     }
 
+    private func layoutRow(_ layout: Binding<WindowLayout>) -> some View {
+        let value = layout.wrappedValue
+
+        return HStack {
+            VStack(alignment: .leading) {
+                TextField("Nombre", text: layout.name)
+                    .labelsHidden()
+                    .textFieldStyle(.plain)
+                Text(value.appNames)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                shortcutError(value.shortcut)
+            }
+            Spacer()
+            ShortcutButton(id: value.id.uuidString, shortcut: value.shortcut, shortcuts: shortcuts) { shortcut in
+                // Se busca otra vez por si se ha borrado mientras se grababa el atajo.
+                if let index = manager.layouts.firstIndex(where: { $0.id == value.id }) {
+                    manager.layouts[index].shortcut = shortcut
+                }
+            }
+            Button("Colocar") { manager.apply(value) }
+            Button {
+                manager.layouts.removeAll { $0.id == value.id }
+            } label: {
+                Image(systemName: "minus.circle.fill")
+            }
+            .buttonStyle(.plain)
+            .foregroundStyle(.secondary)
+            .help("Borrar la distribución")
+        }
+    }
+
+    /// Aviso de que el atajo no se ha podido registrar.
+    @ViewBuilder
+    private func shortcutError(_ shortcut: Shortcut?) -> some View {
+        if let shortcut, shortcuts.failedZoneShortcuts.contains(shortcut), shortcuts.recordingID == nil {
+            Text("Ya lo usa otra app")
+                .font(.caption)
+                .foregroundStyle(Color.appRed)
+        }
+    }
+
     private func row(_ zone: WindowZone) -> some View {
         HStack {
             VStack(alignment: .leading) {
@@ -78,11 +134,7 @@ struct WindowPreferences: View {
                 Text("\(WindowZone.text(from: zone.width)) × \(WindowZone.text(from: zone.height)) · \(zone.screens.name)")
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                if let shortcut = zone.shortcut, shortcuts.failedZoneShortcuts.contains(shortcut), shortcuts.recordingID == nil {
-                    Text("Ya lo usa otra app")
-                        .font(.caption)
-                        .foregroundStyle(Color.appRed)
-                }
+                shortcutError(zone.shortcut)
             }
             Spacer()
             ShortcutButton(id: zone.id.uuidString, shortcut: zone.shortcut, shortcuts: shortcuts) { shortcut in
