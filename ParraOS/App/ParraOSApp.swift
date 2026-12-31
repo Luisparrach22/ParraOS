@@ -10,6 +10,7 @@ struct ParraOSApp: App {
     private let notchController: NotchController
     private let menuBarController: MenuBarController
     private let clipboardWindowController: ClipboardWindowController
+    private let windowSuggestionController = WindowSuggestionController()
 
     init() {
         AppAppearance.applySaved()
@@ -17,6 +18,11 @@ struct ParraOSApp: App {
         menuBarController = MenuBarController(monitor: monitor, pomodoro: pomodoro, controls: controls)
         clipboardWindowController = ClipboardWindowController(clipboard: monitor.clipboard)
         connectShortcuts()
+
+        let windowSuggestionController = windowSuggestionController
+        controls.windowManager.suggest = { space, placed in
+            Task { await windowSuggestionController.suggest(for: space, besides: placed) }
+        }
     }
 
     /// Une cada atajo de teclado con lo que hace.
@@ -25,6 +31,7 @@ struct ParraOSApp: App {
         let clipboardWindowController = clipboardWindowController
         let screenDimmer = controls.screenDimmer
         let finderMover = controls.finderMover
+        let windowManager = controls.windowManager
 
         controls.shortcuts.handlers = [
             .openPanel: { menuBarController.togglePanel() },
@@ -32,11 +39,12 @@ struct ParraOSApp: App {
             .pastePlainText: { clipboardWindowController.pasteLastAsPlainText() },
             .dimMore: { screenDimmer.changeBrightness(by: -0.1) },
             .dimLess: { screenDimmer.changeBrightness(by: 0.1) },
-            .moveFiles: { finderMover.start() }
+            .moveFiles: { finderMover.start() },
+            .matchWindow: { windowManager.matchPlaced() }
         ]
         for action in ShortcutAction.allCases {
             if let position = action.windowPosition {
-                controls.shortcuts.handlers[action] = { WindowMover.move(to: position) }
+                controls.shortcuts.handlers[action] = { windowManager.moveActive(to: position) }
             }
         }
     }
