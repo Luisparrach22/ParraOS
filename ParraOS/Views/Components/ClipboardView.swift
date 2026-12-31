@@ -29,7 +29,8 @@ struct ClipboardView: View {
 
             if !clipboard.texts.isEmpty {
                 ScrollView {
-                    VStack(spacing: 2) {
+                    // Lazy: solo crea las filas que se ven, aunque haya cientos guardadas.
+                    LazyVStack(spacing: 2) {
                         ForEach(clipboard.texts, id: \.self) { text in
                             ClipboardRow(text: text, isCurrent: text == clipboard.texts.first) {
                                 clipboard.copy(text)

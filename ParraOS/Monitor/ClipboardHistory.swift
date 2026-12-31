@@ -5,8 +5,17 @@ import Observation
 /// Solo está en memoria: al cerrar la app se borra y nunca se escribe en el disco.
 @Observable
 final class ClipboardHistory {
+    static let limitKey = "clipboardLimit"
+
     /// Textos copiados, del más reciente al más antiguo.
     private(set) var texts: [String] = []
+    /// Cuántos textos se guardan como mucho.
+    var limit = UserDefaults.standard.object(forKey: limitKey) as? Int ?? 100 {
+        didSet {
+            UserDefaults.standard.set(limit, forKey: Self.limitKey)
+            texts = Array(texts.prefix(limit))
+        }
+    }
     /// macOS pide permiso para leer lo que copian otras apps y no está concedido.
     private(set) var needsPermission = false
 
@@ -39,7 +48,7 @@ final class ClipboardHistory {
         // De los archivos copiados en el Finder solo se podría recuperar el nombre, por eso se descartan.
         guard !types.contains(.fileURL), !types.contains(where: Self.privateTypes.contains) else { return }
         guard let text = pasteboard.string(forType: .string) else { return }
-        texts = Self.adding(text, to: texts)
+        texts = Self.adding(text, to: texts, limit: limit)
     }
 
     /// Vuelve a poner un texto en el portapapeles para pegarlo con ⌘V.
@@ -47,17 +56,17 @@ final class ClipboardHistory {
         pasteboard.clearContents()
         pasteboard.setString(text, forType: .string)
         lastChangeCount = pasteboard.changeCount
-        texts = Self.adding(text, to: texts)
+        texts = Self.adding(text, to: texts, limit: limit)
     }
 
     func clear() {
         texts.removeAll()
     }
 
-    /// Pone el texto el primero. Si ya estaba lo sube en vez de repetirlo, y solo guarda los 20 últimos.
-    static func adding(_ text: String, to texts: [String]) -> [String] {
+    /// Pone el texto el primero. Si ya estaba lo sube en vez de repetirlo, y solo guarda los últimos.
+    static func adding(_ text: String, to texts: [String], limit: Int) -> [String] {
         guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return texts }
         let others = texts.filter { $0 != text }
-        return Array(([text] + others).prefix(20))
+        return Array(([text] + others).prefix(limit))
     }
 }
