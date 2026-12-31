@@ -7,6 +7,7 @@ import SwiftUI
 final class MenuBarController: NSObject, NSWindowDelegate {
     private let monitor: SystemMonitor
     private let pomodoro: PomodoroTimer
+    private let controls: AppControls
 
     private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
     private let panel = MenuBarPanel(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: true)
@@ -14,9 +15,10 @@ final class MenuBarController: NSObject, NSWindowDelegate {
     // Se crea la primera vez que se abre y después se reutiliza.
     private lazy var preferencesWindow = makePreferencesWindow()
 
-    init(monitor: SystemMonitor, pomodoro: PomodoroTimer) {
+    init(monitor: SystemMonitor, pomodoro: PomodoroTimer, controls: AppControls) {
         self.monitor = monitor
         self.pomodoro = pomodoro
+        self.controls = controls
         super.init()
 
         statusItem.button?.image = NSImage(named: "MenuBarIcon")
@@ -51,7 +53,7 @@ final class MenuBarController: NSObject, NSWindowDelegate {
         guard let icon = statusItem.button?.window, let screen = icon.screen else { return }
 
         // La vista se crea al abrir y se quita al cerrar, para que las métricas solo se lean mientras se ven.
-        let view = MenuBarView(monitor: monitor, pomodoro: pomodoro)
+        let view = MenuBarView(monitor: monitor, pomodoro: pomodoro, controls: controls)
             .onGeometryChange(for: CGFloat.self) { geometry in
                 geometry.size.height
             } action: { [weak self] height in

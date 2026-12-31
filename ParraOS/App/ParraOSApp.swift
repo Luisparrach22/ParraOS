@@ -5,13 +5,14 @@ struct ParraOSApp: App {
     // La App se crea una sola vez al arrancar, así que basta con constantes.
     private let monitor = SystemMonitor()
     private let pomodoro = PomodoroTimer()
+    private let controls = AppControls()
     // Se guardan aquí para que el notch y el icono sigan vivos mientras la app esté abierta.
     private let notchController: NotchController
     private let menuBarController: MenuBarController
 
     init() {
         notchController = NotchController(monitor: monitor, pomodoro: pomodoro)
-        menuBarController = MenuBarController(monitor: monitor, pomodoro: pomodoro)
+        menuBarController = MenuBarController(monitor: monitor, pomodoro: pomodoro, controls: controls)
     }
 
     var body: some Scene {

@@ -1,10 +1,11 @@
 import SwiftUI
 
-/// Panel que se abre al pulsar el icono de la barra de menú: medidores de consumo, pomodoro
-/// y portapapeles.
+/// Panel que se abre al pulsar el icono de la barra de menú: medidores de consumo, controles rápidos,
+/// pomodoro y portapapeles.
 struct MenuBarView: View {
     let monitor: SystemMonitor
     let pomodoro: PomodoroTimer
+    let controls: AppControls
 
     var body: some View {
         let stats = monitor.stats
@@ -32,6 +33,9 @@ struct MenuBarView: View {
                 row("Batería", icon: "battery.75percent", value: Formatters.temperature(stats.batteryTemperature))
             }
             .card()
+
+            ControlsView(controls: controls)
+                .card()
 
             PomodoroView(pomodoro: pomodoro)
                 .card()
