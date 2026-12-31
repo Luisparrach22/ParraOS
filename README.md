@@ -2,7 +2,8 @@
 
 App nativa para macOS que monitoriza en tiempo real el uso de **CPU, RAM y GPU**, la velocidad de
 **internet** (bajada y subida) y la **temperatura** del chip y de la batería. Vive en la barra de menú,
-sin icono en el Dock. También incluye un **pomodoro** y un **historial del portapapeles**.
+sin icono en el Dock. También incluye un **pomodoro**, un **historial del portapapeles** y controles para
+mantener el Mac despierto, atenuar los monitores externos y bloquear apps.
 
 > Estado: **Fase 2** (monitor, menú de la barra y notch al estilo Dynamic Island con la música
 > de Apple Music). Los controles rápidos llegarán en la siguiente fase.
@@ -53,8 +54,8 @@ Hay que volver a ejecutarlo cada vez que se añadan o se borren archivos, o se c
 2. Elige el esquema **ParraOS** y pulsa ▶︎ (`⌘R`).
 3. Aparecerá el icono de ParraOS en la barra de menú, junto a la batería. Al pulsarlo se abre el panel
    con las métricas. Los medidores de CPU, GPU y RAM se ven en verde, en ámbar desde el 50 % y en rojo
-   desde el 80 %. Con clic derecho en el icono sale el menú para abrir las
-   Preferencias (abrir la app al iniciar sesión y la duración del pomodoro) y para cerrar la app.
+   desde el 80 %. Debajo hay una barra por cada núcleo de la CPU. Con clic derecho en el icono
+   sale el menú para abrir las Preferencias y para cerrar la app.
 4. **Notch**, como la Dynamic Island del iPhone:
    - Recogido: si suena música en la app Música, se ven la carátula a la izquierda y unas barras de
      sonido a la derecha. Sin música, el notch se ve normal.
@@ -68,8 +69,11 @@ Hay que volver a ejecutarlo cada vez que se añadan o se borren archivos, o se c
    Al terminar la concentración, la app avisa a [n8n](https://n8n.io) en `http://localhost:5678/webhook/pomodoro`
    con los minutos hechos, para apuntarlos en Google Sheets. Es opcional: sin n8n, el pomodoro funciona igual.
    Los flujos están en `docs/n8n-pomodoros.json`: al importarlos hay que elegir la hoja y poner las credenciales.
-6. **Portapapeles**: el panel guarda los últimos 20 textos copiados. Al pulsar uno se vuelve a copiar, listo
+6. **Portapapeles**: el panel guarda los últimos 100 textos copiados (se puede cambiar entre 20 y 500). Al pulsar uno se vuelve a copiar, listo
    para pegarlo con `⌘V`.
+7. **Controles**: en el panel se puede mantener despierto el Mac y, si hay monitores externos, bajarles el brillo.
+8. **Preferencias**: abrir la app al iniciar sesión, duración del pomodoro, modo claro u oscuro, transparencia del
+   panel, frecuencia de las métricas (o apagarlas), tamaño del portapapeles y apps que no se deben abrir.
 
 Para pasar los tests: `⌘U` en Xcode, o desde la terminal:
 
@@ -84,17 +88,20 @@ ParraOS/
 ├── project.yml          → configuración del proyecto para XcodeGen
 ├── ParraOS/
 │   ├── App/             → punto de entrada (ParraOSApp) y MenuBarController (icono de la barra, panel y menú)
-│   ├── Models/          → SystemStats (métricas) y NowPlaying (canción que suena)
+│   ├── Models/          → SystemStats (métricas), NowPlaying (canción que suena) y AppAppearance (modo claro u oscuro)
 │   ├── Monitor/         → SystemMonitor (temporizador de 1 s) y un lector por recurso, música y portapapeles incluidos
 │   ├── Notch/           → NotchController: notch recogido/desplegado con DynamicNotchKit
-│   ├── Controls/        → MusicController (anterior, reproducir/pausar y siguiente) y PomodoroTimer
-│   ├── Views/           → MenuBarView, PreferencesView, NotchView (desplegado) y NotchCompactViews (recogido)
-│   │   └── Components/  → vistas reutilizables (MetricView, GaugeView, MusicView, ArtworkView, PomodoroView, ClipboardView)
+│   ├── Controls/        → MusicController, PomodoroTimer y AppControls, que junta SleepBlocker (mantener despierto),
+│   │                      ScreenDimmer (monitores externos) y AppBlocker (apps bloqueadas)
+│   ├── Views/           → MenuBarView, NotchView (desplegado) y NotchCompactViews (recogido)
+│   │   ├── Preferences/ → PreferencesView y una vista por pestaña
+│   │   └── Components/  → vistas reutilizables (MetricView, GaugeView, CoresView, ControlsView, MusicView, ArtworkView,
+│   │                      PomodoroView, ClipboardView)
 │   │                      y PanelStyle (colores, fondo y tarjetas del panel)
 │   ├── Utilities/       → formateadores de texto (%, GB, MB/s)
 │   └── Resources/       → Info.plist (generado), AppIcon.icon (icono de la app) y Assets.xcassets
 │                          (MenuBarIcon, el icono de la barra de menú)
-├── ParraOSTests/        → tests de CPU, velocidad de red, temperatura media, pomodoro y portapapeles
+├── ParraOSTests/        → tests de las métricas, los controles, el pomodoro, el portapapeles y los ajustes
 └── docs/                → captura del instalador que se ve en este README y flujos de n8n
 ```
 
@@ -102,8 +109,9 @@ ParraOS/
 
 | Métrica | Fuente |
 |---|---|
-| CPU | `host_processor_info`: diferencia de ticks ocupados / ticks totales entre dos lecturas |
-| RAM | `host_statistics64`: memoria de apps + cableada + comprimida |
+| CPU | `host_processor_info`: diferencia de ticks ocupados / ticks totales entre dos lecturas, de cada núcleo y de todos |
+| RAM | `host_statistics64`: la memoria del Mac menos la libre y la de caché |
+| Disco | `URL.resourceValues`: espacio total y libre, como en el Finder. Tarda unos 40 ms, por eso se lee en segundo plano y cada 30 s |
 | GPU | IOKit, `IOAccelerator` → `PerformanceStatistics` → `Device Utilization %` |
 | Internet | `getifaddrs`: bytes recibidos y enviados de las interfaces Wi-Fi/Ethernet (`en*`), diferencia por segundo |
 | Temperatura | IOKit (API privada `IOHIDEventSystemClient`): media de los sensores `tdie` del chip y de la batería. Cada 5 s, porque es lento |
@@ -122,6 +130,9 @@ Para ahorrar batería, CPU, GPU, RAM, internet y temperaturas solo se leen mient
 de la barra de menú abierto o con el notch desplegado. El resto del tiempo solo se leen la música, que el
 notch recogido necesita, y el portapapeles. Con todo cerrado, el consumo baja de **~0,06 %** a **~0,01 % de CPU**.
 
+Los controles no usan temporizadores: mantener despierto y atenuar se piden una vez a macOS, y las apps bloqueadas
+se detectan con un aviso del sistema. Con el panel abierto (Debug): **~1,3 % de CPU**.
+
 ## Limitaciones conocidas
 
 - **GPU:** Apple no documenta la lectura de `IOAccelerator`, así que puede dejar de funcionar en
@@ -132,8 +143,9 @@ notch recogido necesita, y el portapapeles. Con todo cerrado, el consumo baja de
 - La primera lectura de CPU y de internet es 0, porque se calculan comparando con la lectura anterior.
   Por lo mismo, al abrir el panel o el notch, el primer valor es la media de todo el tiempo que estuvieron
   cerrados; al segundo siguiente ya es el real.
-- **RAM:** la suma de apps + cableada + comprimida sale entre 0,6 y 0,8 GB por debajo de la
-  "Memoria usada" del Monitor de Actividad, que también cuenta la memoria reservada por el hardware.
+- **Monitores externos:** se atenúan cambiando la gamma, así que mientras tanto no se aplica su perfil de color.
+- **Apps bloqueadas:** macOS avisa cuando la app ya se está abriendo, por eso su icono puede verse un instante.
+  Si se bloquea Música, el notch se queda sin canciones.
 - **Música:** solo Apple Music. Desde macOS 15.4 Apple no deja leer la música de otras apps
   (Spotify, navegador…) sin usar APIs privadas.
 - **Permiso de Música:** si lo deniegas, el notch no muestra música. Se cambia en Ajustes del Sistema →
