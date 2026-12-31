@@ -2,6 +2,7 @@ import Carbon.HIToolbox
 import SwiftUI
 
 /// Panel del selector de ventanas. Se abre con ⌥⇥, se avanza con ⇥ y al soltar ⌥ se pasa a la ventana elegida.
+/// Con ⌥S se busca por título, también entre las pestañas, y se elige con ↩.
 /// Mientras está abierto recibe él el teclado, así que no hace falta escuchar el de las demás apps.
 @MainActor
 final class WindowSwitcherController: NSObject, NSWindowDelegate {
@@ -13,6 +14,7 @@ final class WindowSwitcherController: NSObject, NSWindowDelegate {
     private var isLoading = false
     /// Veces que se ha pulsado ⇥ antes de que la lista estuviera lista.
     private var pendingMoves = 0
+    private var opensSearching = false
 
     init(switcher: WindowSwitcher, shortcuts: GlobalShortcuts) {
         self.switcher = switcher
@@ -28,11 +30,27 @@ final class WindowSwitcherController: NSObject, NSWindowDelegate {
         } else if isLoading {
             pendingMoves += 1
         } else {
-            guard Accessibility.request() else { return }
-            isLoading = true
-            pendingMoves = 0
-            Task { await open() }
+            load(searching: false)
         }
+    }
+
+    /// Abre el selector para buscar o, si ya está abierto, pasa a buscar.
+    func search() {
+        if panel.isVisible {
+            switcher.startSearching()
+        } else if isLoading {
+            opensSearching = true
+        } else {
+            load(searching: true)
+        }
+    }
+
+    private func load(searching: Bool) {
+        guard Accessibility.request() else { return }
+        isLoading = true
+        pendingMoves = 0
+        opensSearching = searching
+        Task { await open() }
     }
 
     private func open() async {
@@ -40,6 +58,11 @@ final class WindowSwitcherController: NSObject, NSWindowDelegate {
         isLoading = false
         switcher.move(by: pendingMoves)
         guard let selected = switcher.selected else { return }
+        if opensSearching {
+            switcher.startSearching()
+            showPanel()
+            return
+        }
 
         // Con una pulsación rápida ya se ha soltado ⌥: se cambia sin llegar a enseñar la lista.
         guard isShortcutHeld(NSEvent.modifierFlags) else {
@@ -59,8 +82,8 @@ final class WindowSwitcherController: NSObject, NSWindowDelegate {
         // La ventana tiene el tamaño máximo y es transparente: el fondo de la vista se ajusta a la lista.
         let size = WindowSwitcherView.maximumSize
         let origin = NSPoint(x: screen.frame.midX - size.width / 2, y: screen.frame.midY - size.height / 2)
-        panel.contentView = NSHostingView(rootView: WindowSwitcherView(switcher: switcher) { [weak self] window in
-            self?.choose(window)
+        panel.contentView = NSHostingView(rootView: WindowSwitcherView(switcher: switcher) { [weak self] row in
+            self?.choose(row)
         })
         panel.setFrame(NSRect(origin: origin, size: size), display: true)
         panel.makeKeyAndOrderFront(nil)
@@ -86,17 +109,17 @@ final class WindowSwitcherController: NSObject, NSWindowDelegate {
         close()
     }
 
-    private func choose(_ window: SwitcherWindow?) {
+    private func choose(_ row: SwitcherRow?) {
         close()
-        if let window {
-            switcher.choose(window)
+        if let row {
+            switcher.choose(row)
         }
     }
 
-    /// Hace lo que corresponda a la tecla. Devuelve false si no es del selector.
+    /// Hace lo que corresponda a la tecla. Devuelve false si no es del selector, para que llegue al buscador.
     private func handle(_ event: NSEvent) -> Bool {
         if event.type == .flagsChanged {
-            if !isShortcutHeld(event.modifierFlags) {
+            if !switcher.isSearching, !isShortcutHeld(event.modifierFlags) {
                 choose(switcher.selected)
             }
             return true
@@ -107,6 +130,10 @@ final class WindowSwitcherController: NSObject, NSWindowDelegate {
             switcher.move(by: 1)
         case kVK_UpArrow:
             switcher.move(by: -1)
+        case kVK_RightArrow:
+            Task { await switcher.expandSelected() }
+        case kVK_LeftArrow:
+            switcher.collapseSelected()
         case kVK_Tab:
             // ⌥⇥ lo recibe el atajo global; aquí solo llega con ⇧, que va hacia atrás.
             switcher.move(by: event.modifierFlags.contains(.shift) ? -1 : 1)
@@ -114,13 +141,13 @@ final class WindowSwitcherController: NSObject, NSWindowDelegate {
             choose(switcher.selected)
         case kVK_Escape:
             close()
-        case kVK_ANSI_Q:
+        case kVK_ANSI_Q where !switcher.isSearching:
             switcher.quitSelectedApp()
             if switcher.windows.isEmpty {
                 close()
             }
         default:
-            break
+            return !switcher.isSearching
         }
         return true
     }

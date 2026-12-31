@@ -41,6 +41,7 @@ struct ParraOSApp: App {
             .openClipboard: { clipboardWindowController.toggle() },
             .pastePlainText: { clipboardWindowController.pasteLastAsPlainText() },
             .switchWindows: { windowSwitcherController.next() },
+            .searchWindows: { windowSwitcherController.search() },
             .dimMore: { screenDimmer.changeBrightness(by: -0.1) },
             .dimLess: { screenDimmer.changeBrightness(by: 0.1) },
             .moveFiles: { finderMover.start() },

@@ -1,10 +1,11 @@
 import SwiftUI
 
-/// Pestaña Ventanas: cómo se colocan al arrastrarlas y las zonas propias.
+/// Pestaña Ventanas: cómo se colocan al arrastrarlas las zonas propias y el selector.
 struct WindowPreferences: View {
     @Bindable var dragger: WindowDragger
     @Bindable var manager: WindowManager
     let shortcuts: GlobalShortcuts
+    @Bindable var switcher: WindowSwitcher
 
     @State private var editedZone: WindowZone?
 
@@ -43,6 +44,16 @@ struct WindowPreferences: View {
                 Text("Zonas propias")
             } footer: {
                 Text("También salen al arrastrar al borde que tocan. Si varias comparten atajo, cada pulsación pasa a la siguiente.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+
+            Section {
+                AppListView(apps: $switcher.excludedApps)
+            } header: {
+                Text("Apps sin pestañas en el selector")
+            } footer: {
+                Text("Añade aquí las que tarden o no enseñen bien sus pestañas al buscar.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

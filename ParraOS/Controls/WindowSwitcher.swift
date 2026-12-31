@@ -10,14 +10,39 @@ struct SwitcherWindow: Identifiable {
     var isMinimized = false
     /// Es nil si la ventana está en otro escritorio: entonces se activa su app y macOS cambia a él.
     var window: AppWindow?
+    /// Es nil hasta que se leen, que solo se hace al buscar o al desplegarla.
+    var tabs: [WindowTab]?
 }
 
-/// Estado del selector de ventanas: las que hay y la elegida.
+/// Fila del selector: una ventana o una de sus pestañas.
+struct SwitcherRow: Identifiable {
+    let window: SwitcherWindow
+    /// Posición de la pestaña, o nil si la fila es la ventana.
+    var tabIndex: Int?
+
+    var id: String { "\(window.id) \(tabIndex ?? -1)" }
+    var tab: WindowTab? { tabIndex.flatMap { window.tabs?[$0] } }
+}
+
+/// Estado del selector de ventanas: las que hay, lo que se busca y la fila elegida.
 @MainActor
 @Observable
 final class WindowSwitcher {
+    static let excludedAppsKey = "tabExcludedApps"
+
+    /// Apps en las que no se leen las pestañas.
+    var excludedApps = UserDefaults.standard.stringArray(forKey: excludedAppsKey) ?? [] {
+        didSet { UserDefaults.standard.set(excludedApps, forKey: Self.excludedAppsKey) }
+    }
+
     private(set) var windows: [SwitcherWindow] = []
     private(set) var index = 0
+    var isSearching = false
+    /// Al cambiar la búsqueda se vuelve al primer resultado.
+    var query = "" {
+        didSet { index = 0 }
+    }
+    private var expandedWindows: Set<UUID> = []
 
     /// Apps por orden de uso, la más reciente primero. Sirve para ordenar las ventanas que no se ven.
     @ObservationIgnored private var recentApps: [pid_t] = []
@@ -36,8 +61,26 @@ final class WindowSwitcher {
         }
     }
 
-    var selected: SwitcherWindow? {
-        windows.indices.contains(index) ? windows[index] : nil
+    /// Sin búsqueda, las ventanas y las pestañas de las desplegadas. Con ella, las ventanas y pestañas que coinciden.
+    var rows: [SwitcherRow] {
+        windows.flatMap { window in
+            let tabRows = (window.tabs ?? []).indices.map { SwitcherRow(window: window, tabIndex: $0) }
+            if query.isEmpty {
+                return [SwitcherRow(window: window)] + (expandedWindows.contains(window.id) ? tabRows : [])
+            }
+            let isMatch = matches(window.title) || matches(window.appName)
+            return (isMatch ? [SwitcherRow(window: window)] : []) + tabRows.filter { matches($0.tab?.title ?? "") }
+        }
+    }
+
+    var selected: SwitcherRow? {
+        let rows = rows
+        return rows.indices.contains(index) ? rows[index] : nil
+    }
+
+    /// Sin distinguir mayúsculas ni tildes.
+    private func matches(_ text: String) -> Bool {
+        text.localizedStandardContains(query)
     }
 
     /// Lee las ventanas abiertas en segundo plano, porque hay que preguntar a cada app.
@@ -50,30 +93,73 @@ final class WindowSwitcher {
     /// Empieza con la segunda elegida: la primera es la que ya se está usando.
     func show(_ windows: [SwitcherWindow]) {
         self.windows = windows
+        isSearching = false
+        query = ""
+        expandedWindows = []
         index = windows.count > 1 ? 1 : 0
+    }
+
+    /// Pasa a buscar por título y lee las pestañas de todas las ventanas, que van saliendo según llegan.
+    func startSearching() {
+        guard !isSearching else { return }
+        isSearching = true
+        index = 0
+        for window in windows {
+            Task { await loadTabs(of: window.id) }
+        }
+    }
+
+    /// Enseña las pestañas de la ventana elegida.
+    func expandSelected() async {
+        guard let id = selected?.window.id else { return }
+        await loadTabs(of: id)
+        expandedWindows.insert(id)
+    }
+
+    func collapseSelected() {
+        guard query.isEmpty, let id = selected?.window.id, expandedWindows.contains(id) else { return }
+        expandedWindows.remove(id)
+        // La elegida pasa a ser la ventana, aunque se estuviera en una de sus pestañas.
+        index = rows.firstIndex { $0.window.id == id } ?? 0
+    }
+
+    private func loadTabs(of id: UUID) async {
+        guard let window = windows.first(where: { $0.id == id }), window.tabs == nil, let appWindow = window.window else { return }
+        let app = NSRunningApplication(processIdentifier: window.pid)?.bundleIdentifier ?? ""
+        guard !excludedApps.contains(app) else { return }
+
+        let tabs = await Task.detached(priority: .userInitiated) { appWindow.tabs() }.value
+        // Mientras se leían ha podido cambiar la lista.
+        guard let index = windows.firstIndex(where: { $0.id == id }) else { return }
+        // Las filas nuevas pueden salir antes de la elegida: se vuelve a buscar para que no cambie.
+        let selectedID = selected?.id
+        windows[index].tabs = tabs
+        self.index = rows.firstIndex { $0.id == selectedID } ?? 0
     }
 
     /// Al pasar del final vuelve al principio, y al revés.
     func move(by offset: Int) {
-        guard !windows.isEmpty else { return }
-        index = (index + offset + windows.count) % windows.count
+        let count = rows.count
+        guard count > 0 else { return }
+        index = (index + offset + count) % count
     }
 
-    func choose(_ window: SwitcherWindow) {
-        if let appWindow = window.window {
+    func choose(_ row: SwitcherRow) {
+        if let appWindow = row.window.window {
+            row.tab?.select()
             appWindow.focus()
         } else {
-            AppWindow.activate(window.pid)
+            AppWindow.activate(row.window.pid)
         }
     }
 
     /// Cierra la app de la ventana elegida y quita sus ventanas de la lista.
     func quitSelectedApp() {
-        guard let pid = selected?.pid else { return }
+        guard let pid = selected?.window.pid else { return }
         // Igual que ⌘Q: si hay cambios sin guardar, la app pregunta antes.
         NSRunningApplication(processIdentifier: pid)?.terminate()
         windows.removeAll { $0.pid == pid }
-        index = max(0, min(index, windows.count - 1))
+        index = max(0, min(index, rows.count - 1))
     }
 
     private func appActivated(_ pid: pid_t) {

@@ -42,6 +42,11 @@ struct AppWindow {
         attribute(kAXMinimizedAttribute) as? Bool ?? false
     }
 
+    /// Pestañas de la ventana. Puede tardar, porque hay que buscarlas dentro de ella.
+    func tabs() -> [WindowTab] {
+        WindowTab.read(from: element)
+    }
+
     /// En coordenadas de AppKit, con la Y hacia arriba.
     var frame: CGRect? {
         guard let position = attribute(kAXPositionAttribute), let size = attribute(kAXSizeAttribute) else { return nil }
