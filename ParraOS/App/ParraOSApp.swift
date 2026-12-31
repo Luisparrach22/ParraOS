@@ -33,7 +33,8 @@ struct ParraOSApp: App {
             .pastePlainText: { clipboardWindowController.pasteLastAsPlainText() },
             .dimMore: { screenDimmer.changeBrightness(by: -0.1) },
             .dimLess: { screenDimmer.changeBrightness(by: 0.1) },
-            .moveFiles: { finderMover.start() }
+            .moveFiles: { finderMover.start() },
+            .matchWindow: { windowManager.matchPlaced() }
         ]
         for action in ShortcutAction.allCases {
             if let position = action.windowPosition {

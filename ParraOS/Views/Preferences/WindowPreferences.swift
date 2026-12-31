@@ -13,6 +13,7 @@ struct WindowPreferences: View {
             } footer: {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(dragger.needsShift ? "Sin ⇧ la ventana se mueve sin colocarse." : "Con ⇧ pulsada la ventana se mueve sin colocarse.")
+                    Text("Con ⌘ se encaja en el hueco libre. Al cambiar de tamaño con ⌘ una ventana pegada a otra, cambian las dos.")
                     if dragger.isEnabled, Self.isMacOSTilingEnabled {
                         Text("macOS también coloca ventanas en los bordes. Para que no se mezclen, desactívalo en Ajustes del Sistema → Escritorio y Dock.")
                             .foregroundStyle(Color.appAmber)

@@ -12,7 +12,7 @@ struct ShortcutPreferences: View {
     var body: some View {
         Form {
             Section {
-                ForEach(ShortcutAction.allCases.filter { $0.windowPosition == nil }, id: \.self) { action in
+                ForEach(ShortcutAction.allCases.filter { !$0.isForWindows }, id: \.self) { action in
                     row(action)
                 }
             } footer: {
@@ -22,7 +22,7 @@ struct ShortcutPreferences: View {
             }
 
             Section {
-                ForEach(ShortcutAction.allCases.filter { $0.windowPosition != nil }, id: \.self) { action in
+                ForEach(ShortcutAction.allCases.filter(\.isForWindows), id: \.self) { action in
                     row(action)
                 }
             } header: {

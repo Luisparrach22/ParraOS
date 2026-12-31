@@ -3,6 +3,7 @@ import Observation
 import SwiftUI
 
 /// Coloca la ventana que se arrastra con el ratón al llevarla a un borde o a una esquina.
+/// Con ⌘ la encaja en el hueco libre, o cambia a la vez el tamaño de dos ventanas pegadas.
 /// macOS solo avisa mientras se arrastra algo, así que con el ratón quieto no gasta nada.
 @MainActor
 @Observable
@@ -26,8 +27,14 @@ final class WindowDragger {
 
     // Datos del arrastre actual.
     @ObservationIgnored private var isDragging = false
-    /// Ventana que hay bajo el cursor, como estaba al empezar.
+    /// Las ventanas como estaban al empezar, de delante a atrás. Solo cambia la arrastrada, así que se leen una vez.
+    @ObservationIgnored private var windows: [WindowInfo] = []
+    /// Las que había bajo el cursor. En el borde entre dos ventanas pegadas no se sabe cuál es hasta que cambia.
+    @ObservationIgnored private var candidates: [WindowInfo] = []
+    /// La ventana que se está arrastrando o cambiando de tamaño.
     @ObservationIgnored private var window: WindowInfo?
+    /// Ventanas pegadas a la que se está cambiando de tamaño.
+    @ObservationIgnored private var neighbors: [Neighbor]?
     /// Sitio donde se colocará al soltar.
     @ObservationIgnored private var target: CGRect?
 
@@ -54,21 +61,45 @@ final class WindowDragger {
         if !isDragging {
             isDragging = true
             // Sin el permiso no se podría mover: se ignora en vez de pedirlo en cada arrastre.
-            window = AXIsProcessTrusted() ? WindowInfo.visible().first { $0.frame.contains(point) } : nil
+            windows = AXIsProcessTrusted() ? WindowInfo.visible() : []
+            // Con un margen, porque el tamaño también se cambia desde justo fuera de la ventana.
+            candidates = windows.filter { $0.frame.insetBy(dx: -5, dy: -5).contains(point) }
         }
 
-        // Se mira si la ventana se mueve solo cuando el cursor está en un borde: la mayoría de arrastres
-        // son para seleccionar texto o mover archivos.
+        // Se mira si la ventana ha cambiado solo cuando hace falta: la mayoría de arrastres son para
+        // seleccionar texto o mover archivos.
+        let usesCommand = modifiers.contains(.command)
         let edgeTarget = modifiers.contains(.shift) == needsShift ? Self.target(at: point) : nil
-        guard let window, let edgeTarget, let frame = window.currentFrame() else {
+        guard usesCommand || edgeTarget != nil, let (window, frame) = changedWindow() else {
             show(nil)
             return
         }
-        let isMoving = frame.size == window.frame.size && frame.origin != window.frame.origin
-        show(isMoving ? edgeTarget : nil)
+
+        if frame.size == window.frame.size {
+            show(usesCommand ? freeSpace(at: point) : edgeTarget)
+        } else {
+            show(nil)
+            if usesCommand {
+                resizeNeighbors(of: window, to: frame)
+            }
+        }
+    }
+
+    /// La ventana que ha cambiado desde que empezó el arrastre y su marco actual, o nil si no ha cambiado ninguna.
+    private func changedWindow() -> (WindowInfo, CGRect)? {
+        for candidate in window.map({ [$0] }) ?? candidates {
+            if let frame = candidate.currentFrame(), frame != candidate.frame {
+                window = candidate
+                return (candidate, frame)
+            }
+        }
+        return nil
     }
 
     private func mouseReleased() {
+        if let window, let neighbors, !neighbors.isEmpty, let frame = window.currentFrame() {
+            finishResizing(window, frame: frame, neighbors: neighbors)
+        }
         if let window, let target, let frame = window.currentFrame() {
             // Se espera a que la app termine su propio arrastre: si no, la volvería a dejar donde estaba.
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
@@ -78,12 +109,70 @@ final class WindowDragger {
         show(nil)
         isDragging = false
         window = nil
+        windows = []
+        candidates = []
+        neighbors = nil
     }
 
     /// Sitio que corresponde al borde donde está el cursor, o nil si no está en ninguno.
     private static func target(at point: CGPoint) -> CGRect? {
         guard let screen = NSScreen.screens.first(where: { NSMouseInRect(point, $0.frame, false) }) else { return nil }
         return ScreenEdges(at: point, in: screen.frame).position?.frame(for: .zero, in: screen.visibleFrame)
+    }
+
+    private func freeSpace(at point: CGPoint) -> CGRect? {
+        guard let area = NSScreen.screens.first(where: { NSMouseInRect(point, $0.frame, false) })?.visibleFrame else { return nil }
+        let frames = windows.filter { $0.id != window?.id }.map(\.frame).filter { $0.intersects(area) }
+        return WindowSpace.free(at: point, in: area, windows: frames)
+    }
+
+    // MARK: - Dos ventanas a la vez
+
+    /// Ventana pegada a la que se arrastra, y su lado que no se mueve.
+    private struct Neighbor {
+        let window: AppWindow
+        let frame: CGRect
+        let isOnTheRight: Bool
+
+        /// Marco para que siga pegada cuando la otra acaba en esa posición.
+        func frame(touching x: CGFloat) -> CGRect {
+            let minX = isOnTheRight ? x : frame.minX
+            let maxX = isOnTheRight ? frame.maxX : x
+            return CGRect(x: minX, y: frame.minY, width: max(maxX - minX, 0), height: frame.height)
+        }
+    }
+
+    private func resizeNeighbors(of window: WindowInfo, to frame: CGRect) {
+        // Se buscan una sola vez, con las posiciones que tenían al empezar.
+        let neighbors = neighbors ?? windows.filter { $0.id != window.id }.compactMap { other in
+            let isOnTheRight = WindowSpace.areSideBySide(window.frame, other.frame)
+            guard isOnTheRight || WindowSpace.areSideBySide(other.frame, window.frame) else { return nil }
+            return AppWindow(other).map { Neighbor(window: $0, frame: other.frame, isOnTheRight: isOnTheRight) }
+        }
+        self.neighbors = neighbors
+
+        for neighbor in neighbors {
+            neighbor.window.move(to: neighbor.frame(touching: neighbor.isOnTheRight ? frame.maxX : frame.minX))
+        }
+    }
+
+    /// Si una vecina no ha podido encoger tanto, por su tamaño mínimo, se ajusta la arrastrada para que no se tapen.
+    private func finishResizing(_ window: WindowInfo, frame: CGRect, neighbors: [Neighbor]) {
+        var minX = frame.minX
+        var maxX = frame.maxX
+        for neighbor in neighbors {
+            guard let size = neighbor.window.frame?.size else { continue }
+            if neighbor.isOnTheRight {
+                maxX = min(maxX, neighbor.frame.maxX - size.width)
+                neighbor.window.move(to: neighbor.frame(touching: maxX))
+            } else {
+                minX = max(minX, neighbor.frame.minX + size.width)
+                neighbor.window.move(to: neighbor.frame(touching: minX))
+            }
+        }
+        guard minX != frame.minX || maxX != frame.maxX else { return }
+        AppWindow(WindowInfo(id: window.id, pid: window.pid, frame: frame))?
+            .move(to: CGRect(x: minX, y: frame.minY, width: maxX - minX, height: frame.height))
     }
 
     // MARK: - Vista previa

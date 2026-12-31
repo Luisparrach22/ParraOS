@@ -4,7 +4,7 @@ import Carbon.HIToolbox
 enum ShortcutAction: String, CaseIterable {
     case openPanel, openClipboard, pastePlainText, dimMore, dimLess, moveFiles
     case windowLeft, windowRight, windowFull, windowTopLeft, windowTopRight, windowBottomLeft, windowBottomRight
-    case windowCenter, windowWidescreen
+    case windowCenter, windowWidescreen, matchWindow
 
     var name: String {
         switch self {
@@ -23,6 +23,7 @@ enum ShortcutAction: String, CaseIterable {
         case .windowBottomRight: "Esquina inferior derecha"
         case .windowCenter: "Centrar"
         case .windowWidescreen: "Ajustar a 16:9"
+        case .matchWindow: "Al sitio de otra ventana colocada"
         }
     }
 
@@ -43,6 +44,7 @@ enum ShortcutAction: String, CaseIterable {
         case .windowBottomRight: Shortcut(keyCode: kVK_ANSI_K, modifiers: controlKey | optionKey, key: "K")
         case .windowCenter: Shortcut(keyCode: kVK_ANSI_C, modifiers: controlKey | optionKey, key: "C")
         case .windowWidescreen: Shortcut(keyCode: kVK_ANSI_F, modifiers: controlKey | optionKey, key: "F")
+        case .matchWindow: Shortcut(keyCode: kVK_Space, modifiers: controlKey, key: "Espacio")
         }
     }
 
@@ -58,7 +60,12 @@ enum ShortcutAction: String, CaseIterable {
         case .windowBottomRight: .bottomRight
         case .windowCenter: .center
         case .windowWidescreen: .widescreen
-        case .openPanel, .openClipboard, .pastePlainText, .dimMore, .dimLess, .moveFiles: nil
+        case .openPanel, .openClipboard, .pastePlainText, .dimMore, .dimLess, .moveFiles, .matchWindow: nil
         }
+    }
+
+    /// Las de ventanas salen en su propio apartado de Preferencias.
+    var isForWindows: Bool {
+        windowPosition != nil || self == .matchWindow
     }
 }
