@@ -5,13 +5,12 @@ App nativa para macOS que monitoriza en tiempo real el uso de **CPU, RAM y GPU**
 sin icono en el Dock. También incluye un **pomodoro**, un **historial del portapapeles** y controles para
 mantener el Mac despierto, atenuar los monitores externos, bloquear apps, colocar ventanas y limpiar el disco.
 
-> Estado: **Fase 2** (monitor, menú de la barra y notch al estilo Dynamic Island con la música
-> de Apple Music). Los controles rápidos llegarán en la siguiente fase.
+> Estado: **versión 1.1.0**. Las funciones hechas y las pendientes están en [features.md](features.md).
 
 ## Descarga
 
 **[Descargar ParraOS.dmg](https://github.com/Luisparrach22/ParraOS/releases/latest/download/ParraOS.dmg)**
-(última versión, ahora la [1.0.1](https://github.com/Luisparrach22/ParraOS/releases/tag/v1.0.1)).
+(última versión, ahora la [1.1.0](https://github.com/Luisparrach22/ParraOS/releases/tag/v1.1.0)).
 Necesita un Mac con Apple Silicon (M1 o posterior) y macOS 14 o superior.
 
 <p align="center">
