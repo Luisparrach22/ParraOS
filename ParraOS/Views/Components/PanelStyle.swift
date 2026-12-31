@@ -18,20 +18,9 @@ extension Color {
 }
 
 extension View {
-    /// Fondo del panel con el efecto Liquid Glass. Antes de macOS 26 no existe, así que se usa un material translúcido.
-    @ViewBuilder
+    /// Fondo del panel con el efecto Liquid Glass.
     func panelBackground() -> some View {
-        let shape = RoundedRectangle(cornerRadius: 24)
-
-        if #available(macOS 26.0, *) {
-            // El tinte es claro u oscuro según el modo del sistema. Con menos opacidad
-            // el texto no se lee bien cuando hay una ventana blanca detrás.
-            self
-                .glassEffect(.clear.tint(Color(nsColor: .windowBackgroundColor).opacity(0.7)), in: shape)
-                .overlay { shape.strokeBorder(.primary.opacity(0.12)) }
-        } else {
-            self.background(.regularMaterial, in: shape)
-        }
+        modifier(PanelBackground())
     }
 
     /// Tarjeta para cada apartado del panel.
@@ -43,5 +32,27 @@ extension View {
             .frame(maxWidth: .infinity)
             .background(Color.primary.opacity(0.08), in: shape)
             .overlay { shape.strokeBorder(Color.primary.opacity(0.08)) }
+    }
+}
+
+/// Antes de macOS 26 no existe Liquid Glass, así que se usa un material translúcido.
+struct PanelBackground: ViewModifier {
+    static let opacityKey = "panelOpacity"
+    // Con menos opacidad el texto no se lee bien cuando hay una ventana blanca detrás.
+    static let defaultOpacity = 0.7
+
+    @AppStorage(opacityKey) private var opacity = defaultOpacity
+
+    func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 24)
+
+        if #available(macOS 26.0, *) {
+            // El tinte es claro u oscuro según el modo de la app.
+            content
+                .glassEffect(.clear.tint(Color(nsColor: .windowBackgroundColor).opacity(opacity)), in: shape)
+                .overlay { shape.strokeBorder(.primary.opacity(0.12)) }
+        } else {
+            content.background(.regularMaterial, in: shape)
+        }
     }
 }

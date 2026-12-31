@@ -10,6 +10,8 @@ struct PreferencesView: View {
         TabView {
             GeneralPreferences(pomodoro: pomodoro)
                 .tabItem { Label("General", systemImage: "gearshape") }
+            AppearancePreferences()
+                .tabItem { Label("Apariencia", systemImage: "circle.lefthalf.filled") }
             MonitorPreferences(monitor: monitor)
                 .tabItem { Label("Monitor", systemImage: "gauge.with.dots.needle.50percent") }
             ClipboardPreferences(clipboard: monitor.clipboard)
@@ -18,6 +20,6 @@ struct PreferencesView: View {
                 .tabItem { Label("Bloqueo", systemImage: "nosign") }
         }
         .padding()
-        .frame(width: 460, height: 340)
+        .frame(width: 520, height: 340)
     }
 }

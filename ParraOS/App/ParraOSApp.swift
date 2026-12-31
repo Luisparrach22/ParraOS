@@ -11,6 +11,7 @@ struct ParraOSApp: App {
     private let menuBarController: MenuBarController
 
     init() {
+        AppAppearance.applySaved()
         notchController = NotchController(monitor: monitor, pomodoro: pomodoro)
         menuBarController = MenuBarController(monitor: monitor, pomodoro: pomodoro, controls: controls)
     }
