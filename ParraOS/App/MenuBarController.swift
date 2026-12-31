@@ -110,7 +110,7 @@ final class MenuBarController: NSObject, NSWindowDelegate {
     }
 
     private func makePreferencesWindow() -> NSWindow {
-        let window = NSWindow(contentViewController: NSHostingController(rootView: PreferencesView(monitor: monitor, pomodoro: pomodoro)))
+        let window = NSWindow(contentViewController: NSHostingController(rootView: PreferencesView(monitor: monitor, pomodoro: pomodoro, controls: controls)))
         window.title = "Preferencias de ParraOS"
         window.styleMask = [.titled, .closable]
         // Al cerrarla solo se oculta, para poder abrirla otra vez.

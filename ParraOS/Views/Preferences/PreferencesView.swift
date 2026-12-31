@@ -4,6 +4,7 @@ import SwiftUI
 struct PreferencesView: View {
     let monitor: SystemMonitor
     let pomodoro: PomodoroTimer
+    let controls: AppControls
 
     var body: some View {
         TabView {
@@ -13,6 +14,8 @@ struct PreferencesView: View {
                 .tabItem { Label("Monitor", systemImage: "gauge.with.dots.needle.50percent") }
             ClipboardPreferences(clipboard: monitor.clipboard)
                 .tabItem { Label("Portapapeles", systemImage: "doc.on.clipboard") }
+            AppBlockerPreferences(appBlocker: controls.appBlocker)
+                .tabItem { Label("Bloqueo", systemImage: "nosign") }
         }
         .padding()
         .frame(width: 460, height: 340)

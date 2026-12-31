@@ -2,4 +2,5 @@
 struct AppControls {
     let sleepBlocker = SleepBlocker()
     let screenDimmer = ScreenDimmer()
+    let appBlocker = AppBlocker()
 }
