@@ -1,0 +1,70 @@
+* { box-sizing: border-box; margin: 0; padding: 0 }
+body { font: 10.4pt/1.5 "Avenir Next", sans-serif; color: #23201d; -webkit-print-color-adjust: exact }
+.p { width: 793.3333px; height: 1122.6667px; padding: 19mm 19mm 20mm; position: relative; overflow: hidden; break-after: page; background: #fff }
+.p:last-child { break-after: auto }
+.p::before { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 2.2mm; background: linear-gradient(90deg, #f6c62f, #e8752a, #c92a2a) }
+.pie { position: absolute; left: 19mm; right: 19mm; bottom: 9mm; display: flex; justify-content: space-between; font-size: 8pt; color: #8a827a }
+h1 { font-size: 23pt; line-height: 1.15; font-weight: 700; letter-spacing: -.3pt; margin-bottom: 2.5mm }
+h1 .n { color: #d9541e; margin-right: 3mm }
+.intro { font-size: 11.6pt; line-height: 1.45; color: #5a524b; margin-bottom: 6mm }
+h2 { font-size: 13pt; font-weight: 700; margin: 6mm 0 2mm }
+p { margin-bottom: 2.4mm }
+b { font-weight: 600 }
+ul, ol { padding-left: 5.5mm; margin-bottom: 2.4mm }
+li { margin-bottom: 1.3mm }
+li::marker { color: #d9541e; font-weight: 600 }
+a { color: #b8431a; text-decoration: none }
+img { display: block; max-width: 100% }
+.foto { border-radius: 4mm; overflow: hidden }
+.pieimg { font-size: 8.6pt; color: #7b736b; text-align: center; margin-top: 1.5mm }
+.cols { display: flex; gap: 7mm; align-items: flex-start }
+.cols > * { flex: 1; min-width: 0 }
+.centro { align-items: center }
+kbd { font: 600 8.8pt/1 "Lucida Grande", "Avenir Next", sans-serif; display: inline-block; min-width: 5.6mm; text-align: center; padding: 1.1mm 1.5mm 1mm; border: .25mm solid #cfc7be; border-bottom-width: .7mm; border-radius: 1.2mm; background: #fbf9f6; color: #2b2723; vertical-align: .2mm; white-space: nowrap }
+.t { white-space: nowrap }
+.t kbd + kbd { margin-left: .8mm }
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 3mm }
+th { text-align: left; font-size: 8.8pt; font-weight: 600; color: #8a5a3c; border-bottom: .4mm solid #e8752a; padding: 1.4mm 2mm 1.4mm 0 }
+td { padding: 1.7mm 3mm 1.7mm 0; border-bottom: .2mm solid #ebe5de; vertical-align: middle }
+.nota { background: #fdf3e3; border-radius: 2.5mm; padding: 3mm 4mm; margin: 3.5mm 0; font-size: 9.8pt }
+.nota.ojo { background: #fbe9e4 }
+.nota b:first-child { color: #b8431a }
+.pasos { list-style: none; padding: 0; counter-reset: p }
+.pasos > li { counter-increment: p; position: relative; padding-left: 10mm; margin-bottom: 3mm; min-height: 7mm }
+.pasos > li::before { content: counter(p); position: absolute; left: 0; top: 0; width: 6.6mm; height: 6.6mm; border-radius: 50%; background: #23201d; color: #ffd15c; font-weight: 700; font-size: 9.6pt; text-align: center; line-height: 6.6mm }
+.num { display: inline-block; width: 5.6mm; height: 5.6mm; border-radius: 50%; background: #c92a2a; color: #fff; font-weight: 700; font-size: 8.6pt; line-height: 5.6mm; text-align: center; flex: none }
+.marca { position: absolute; transform: translate(-50%, -50%); box-shadow: 0 0 0 .5mm #fff }
+.lista { display: grid; gap: 3mm }
+.lista > div { display: flex; gap: 3mm }
+.lista p { margin: 0 }
+.rejilla { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4mm }
+.ficha { border: .25mm solid #e6dfd7; border-radius: 3mm; padding: 3.6mm 4.2mm; font-size: 9.6pt; line-height: 1.42 }
+.ficha b { display: block; font-size: 11pt }
+.ficha .pg { float: right; color: #b8431a; font-size: 8.8pt; font-weight: 600 }
+.pantallas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4.5mm 5mm; text-align: center; font-size: 9pt }
+.pantallas img { width: 100%; display: block; margin-bottom: 1.4mm }
+.pantallas > div > .t { margin-top: .8mm; display: block }
+.barra { display: flex; align-items: center; justify-content: flex-end; gap: 4mm; height: 9mm; background: linear-gradient(90deg, #fbe3c4, #f1c4bb); border-radius: 2.5mm; padding: 0 4mm; font-size: 9.6pt; font-weight: 500 }
+.barra img { width: 5mm; height: 5mm }
+.menu { width: 52mm; background: #fff; border: .25mm solid #ddd3c9; border-radius: 2.5mm; box-shadow: 0 1.5mm 5mm rgba(60, 30, 10, .18); padding: 1.5mm; font-size: 9.8pt }
+.menu div { padding: 1.2mm 3mm; border-radius: 1.4mm }
+.menu .sel { background: #0a7aff; color: #fff }
+.menu hr { border: 0; border-top: .2mm solid #e2dcd5; margin: 1.2mm 2mm }
+.portada { background: #141110; color: #fff; padding: 0 }
+.portada::before { display: none }
+.indice { columns: 2; column-gap: 12mm; list-style: none; padding: 0 }
+.indice li { break-inside: avoid; margin: 0; border-bottom: .2mm solid #ebe5de }
+.indice a { display: flex; gap: 3mm; padding: 1.75mm 0; color: #23201d }
+.indice .n { color: #d9541e; font-weight: 700; width: 6mm }
+.indice .g { margin-left: auto; color: #8a827a }
+.faq h3 { font-size: 10.8pt; font-weight: 600; margin: 3.6mm 0 .6mm }
+.faq p { margin-bottom: 1mm }
+.verde { color: #1c9c69 } .ambar { color: #c27f06 } .rojo { color: #d63a43 }
+.portada .fondo { position: absolute; inset: 0; background: linear-gradient(35deg, #141110 38%, #4a1717 72%, #a52a22 100%) }
+.portada .titulo { position: absolute; left: 22mm; top: 44mm; right: 22mm }
+.portada .titulo img { width: 34mm; margin-left: -3mm }
+.portada h1 { font-size: 50pt; margin: 9mm 0 1mm }
+.portada .sub { font-size: 21pt; font-weight: 500; color: #ffd15c }
+.portada .lema { font-size: 12.5pt; line-height: 1.5; color: #d8cfc7; margin-top: 6mm; width: 92mm }
+.portada .muestra { position: absolute; right: 16mm; top: 92mm; width: 78mm; border-radius: 7mm; overflow: hidden; box-shadow: 0 6mm 18mm rgba(0, 0, 0, .5) }
+.portada .version { position: absolute; left: 22mm; bottom: 20mm; color: #a89e95; font-size: 10pt }

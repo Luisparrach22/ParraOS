@@ -26,6 +26,15 @@ Necesita un Mac con Apple Silicon (M1 o posterior) y macOS 14 o superior.
 **[Manual de ParraOS en PDF](docs/manual-parraos.pdf)**: todas las funciones explicadas paso a paso y con imágenes,
 la lista de atajos y qué hacer si algo no funciona.
 
+Para cambiarlo se edita `docs/manual/manual.html` (las imágenes están en `docs/manual/img`) y se vuelve a crear el PDF
+desde la carpeta del proyecto:
+
+```bash
+swift docs/manual/crear-pdf.swift
+```
+
+Los números de página y el índice se ponen solos, y avisa si el contenido de una página no cabe o si falla un enlace.
+
 ## Requisitos
 
 - macOS 14 o superior (probada en un MacBook Air M4).
@@ -143,7 +152,7 @@ ParraOS/
 │   └── Resources/       → Info.plist (generado), AppIcon.icon (icono de la app) y Assets.xcassets
 │                          (MenuBarIcon, el icono de la barra de menú)
 ├── ParraOSTests/        → tests de las métricas, los controles, el pomodoro, el portapapeles y los ajustes
-└── docs/                → manual de uso en PDF, captura del instalador que se ve en este README y flujos de n8n
+└── docs/                → manual de uso en PDF y su versión editable, captura del instalador que se ve en este README y flujos de n8n
 ```
 
 ## Cómo se lee cada métrica

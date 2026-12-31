@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ParraOS 1.1.0 · Manual de uso</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<!-- Cada <section class="p"> es una página. Los números, los pies y el índice los pone el script del final. -->
+
+<section class="p portada">
+  <div class="fondo"></div>
+  <div class="titulo">
+    <img src="img/icono.png">
+    <h1>ParraOS</h1>
+    <p class="sub">Manual de uso</p>
+    <p class="lema">Todo lo que puede hacer tu Mac con ParraOS, explicado paso a paso y con imágenes.</p>
+  </div>
+  <div class="muestra">
+    <img src="img/panel.jpg">
+  </div>
+  <p class="version">Versión 1.1.0 · Para macOS 14 o superior</p>
+</section>
+
+<section class="p" id="contenido">
+  <h1>Contenido</h1>
+  <p class="intro">Si es la primera vez que usas ParraOS, lee de la página <span data-pagina="que-es"></span> a la <span data-pagina="empezar"></span>. Después, ve directamente a lo que necesites.</p>
+  <ol class="indice"></ol>
+  <div style="margin-top:9mm" class="cols">
+    <div class="ficha"><b>¿Tienes prisa?</b>Los <a href="#empezar">primeros pasos</a> son una sola página.</div>
+    <div class="ficha"><b>¿Algo falla?</b>Mira <a href="#problemas">«Si algo no funciona»</a>.</div>
+    <div class="ficha"><b>¿Prefieres el teclado?</b>Imprime <a href="#atajos">todos los atajos</a>.</div>
+  </div>
+</section>
+
+<section class="p" id="que-es">
+  <h1>Qué es ParraOS</h1>
+  <p class="intro">Una app para Mac que reúne en un solo sitio lo que normalmente necesita varias: ver cómo va el ordenador, recuperar lo que has copiado, ordenar las ventanas y unas cuantas ayudas más.</p>
+  <div class="rejilla">
+    <div class="ficha"><a class="pg" href="#metricas">pág. <span data-pagina="metricas"></span></a><b>Cómo va el Mac</b>Procesador, memoria, disco, internet y temperatura en tiempo real.</div>
+    <div class="ficha"><a class="pg" href="#procesos">pág. <span data-pagina="procesos"></span></a><b>Procesos</b>Qué app gasta más y cómo ha cambiado en los últimos 5 minutos.</div>
+    <div class="ficha"><a class="pg" href="#portapapeles">pág. <span data-pagina="portapapeles"></span></a><b>Portapapeles</b>Recupera textos, imágenes y archivos que copiaste antes.</div>
+    <div class="ficha"><a class="pg" href="#ventanas">pág. <span data-pagina="ventanas"></span></a><b>Ventanas</b>Colócalas en mitades, esquinas o zonas tuyas, con el teclado o el ratón.</div>
+    <div class="ficha"><a class="pg" href="#selector">pág. <span data-pagina="selector"></span></a><b>Selector de ventanas</b>Cambia de ventana o busca una pestaña por su nombre.</div>
+    <div class="ficha"><a class="pg" href="#notch">pág. <span data-pagina="notch"></span></a><b>Notch</b>Controla la música y mira las métricas al pasar el cursor.</div>
+    <div class="ficha"><a class="pg" href="#pomodoro">pág. <span data-pagina="pomodoro"></span></a><b>Pomodoro</b>Temporizador para concentrarte y descansar.</div>
+    <div class="ficha"><a class="pg" href="#controles">pág. <span data-pagina="controles"></span></a><b>Controles rápidos</b>Que el Mac no se duerma, limpiar el teclado y bajar el brillo de los monitores.</div>
+    <div class="ficha"><a class="pg" href="#limpieza">pág. <span data-pagina="limpieza"></span></a><b>Limpieza de disco</b>Libera espacio de archivos que las apps ya no necesitan.</div>
+    <div class="ficha"><a class="pg" href="#mover">pág. <span data-pagina="mover"></span></a><b>Mover archivos y bloquear apps</b>Dos ayudas para el día a día.</div>
+  </div>
+  <h2>Dónde está ParraOS</h2>
+  <p>ParraOS no tiene icono en el Dock ni una ventana principal. Vive en tres sitios:</p>
+  <div class="cols centro">
+    <div style="flex:1.15">
+      <svg viewBox="0 0 320 170" style="width:100%">
+        <rect x="1" y="1" width="318" height="168" rx="12" fill="#2a2522"/>
+        <rect x="8" y="8" width="304" height="154" rx="6" fill="#f7e3cf"/>
+        <rect x="8" y="8" width="304" height="13" rx="5" fill="#fff" opacity=".7"/>
+        <path d="M128 8h64v9a5 5 0 0 1-5 5h-54a5 5 0 0 1-5-5z" fill="#2a2522"/>
+        <image href="img/barra.png" x="243" y="9.5" width="10" height="10"/>
+        <rect x="262" y="12" width="13" height="6" rx="1.5" fill="none" stroke="#2a2522"/><text x="282" y="18" font-size="7" fill="#2a2522" font-weight="600">10:30</text>
+        <circle cx="248" cy="14.5" r="10" fill="none" stroke="#c92a2a" stroke-width="2"/>
+        <g font-size="10" font-weight="700" text-anchor="middle">
+          <circle cx="248" cy="36" r="8" fill="#c92a2a"/><text x="248" y="39.6" fill="#fff">1</text>
+          <circle cx="160" cy="36" r="8" fill="#c92a2a"/><text x="160" y="39.6" fill="#fff">2</text>
+          <circle cx="160" cy="128" r="8" fill="#c92a2a"/><text x="160" y="131.6" fill="#fff">3</text>
+        </g>
+        <g fill="#fff" stroke="#cdbfb2">
+          <rect x="100" y="92" width="26" height="22" rx="4"/>
+          <rect x="130" y="92" width="26" height="22" rx="4"/>
+          <rect x="160" y="92" width="60" height="22" rx="4"/>
+        </g>
+        <g font-size="10" font-weight="600" text-anchor="middle" fill="#2a2522"><text x="113" y="106.5">ctrl</text><text x="143" y="106.5">opc</text><text x="190" y="106.5">P</text></g>
+      </svg>
+    </div>
+    <div class="lista">
+      <div><span class="num">1</span>
+        <p><b>Barra de menú.</b> El icono de arriba a la derecha abre el panel.</p>
+      </div>
+      <div><span class="num">2</span>
+        <p><b>Notch.</b> Al pasar el cursor por encima se despliega.</p>
+      </div>
+      <div><span class="num">3</span>
+        <p><b>Teclado.</b> Los atajos funcionan desde cualquier app.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="p" id="teclas">
+  <h1>Antes de empezar: las teclas</h1>
+  <p class="intro">Muchas funciones se usan con un atajo de teclado. En este manual cada tecla se dibuja como un botón y se pulsan todas a la vez.</p>
+  <table>
+    <tr><th style="width:26mm">En el manual</th><th style="width:40mm">Tecla</th><th>Dónde está</th></tr>
+    <tr><td><kbd>⌃</kbd></td><td><b>Control</b></td><td>Abajo a la izquierda. En algunos teclados pone «ctrl».</td></tr>
+    <tr><td><kbd>⌥</kbd></td><td><b>Opción</b></td><td>Al lado de Control. En algunos teclados pone «alt».</td></tr>
+    <tr><td><kbd>⌘</kbd></td><td><b>Comando</b></td><td>A los dos lados de la barra espaciadora. También pone «cmd».</td></tr>
+    <tr><td><kbd>⇧</kbd></td><td><b>Mayúsculas</b></td><td>La que se mantiene pulsada para escribir en mayúscula.</td></tr>
+    <tr><td><kbd>⇥</kbd></td><td><b>Tabulador</b></td><td>A la izquierda, encima de Bloqueo de mayúsculas.</td></tr>
+    <tr><td><kbd>↩</kbd></td><td><b>Intro</b></td><td>A la derecha, para confirmar.</td></tr>
+    <tr><td><kbd>⌫</kbd></td><td><b>Borrar</b></td><td>Arriba a la derecha.</td></tr>
+    <tr><td><kbd>⎋</kbd></td><td><b>Escape</b></td><td>Arriba a la izquierda. Pone «esc» y sirve para cancelar.</td></tr>
+  </table>
+  <h2>Ejemplo</h2>
+  <div class="nota">Cuando leas <kbd>⌃⌥P</kbd> mantén pulsadas <b style="color:inherit">Control</b> y <b style="color:inherit">Opción</b>, pulsa la <b style="color:inherit">P</b> y suelta las tres. Con ese atajo se abre el panel de ParraOS desde cualquier app.</div>
+  <h2>No hace falta aprenderlos todos</h2>
+  <p>Casi todo se puede hacer también con el ratón. En la página <a href="#atajos">«Todos los atajos»</a> tienes la lista completa en una hoja, por si quieres imprimirla. Y si alguno no te gusta, lo puedes cambiar en Preferencias.</p>
+  <h2>Las imágenes</h2>
+  <p>Las capturas son de la app de verdad, con datos inventados. Los colores y los iconos pueden cambiar un poco según tu versión de macOS y si usas el modo claro o el oscuro.</p>
+</section>
+
+<section class="p" id="instalar">
+  <h1>Instalar ParraOS</h1>
+  <p class="intro">Se tarda un par de minutos. Solo hay que hacerlo una vez.</p>
+  <div class="nota"><b>Qué necesitas.</b> Un Mac con chip de Apple (M1 o posterior) y macOS 14 o una versión más nueva. Para saberlo, abre el menú de la manzana, arriba a la izquierda → Acerca de este Mac.</div>
+  <div class="cols">
+    <div>
+      <ol class="pasos">
+        <li>Descarga <b>ParraOS.dmg</b> desde <a href="https://github.com/Luisparrach22/ParraOS/releases/latest">la página de descargas</a>.</li>
+        <li>Abre el archivo descargado y arrastra el icono de <b>ParraOS</b> a la carpeta <b>Aplicaciones</b>.</li>
+        <li>Abre ParraOS desde Aplicaciones. La primera vez macOS la bloqueará con un aviso: ciérralo.</li>
+        <li>Ve a <b>Ajustes del Sistema → Privacidad y seguridad</b>, baja hasta el final y pulsa <b>Abrir igualmente</b>.</li>
+        <li>Confirma. Verás el icono de ParraOS arriba a la derecha, en la barra de menú.</li>
+      </ol>
+    </div>
+    <div>
+      <img src="img/instalador-parraos.png">
+      <p class="pieimg">Ventana del instalador</p>
+    </div>
+  </div>
+  <div class="nota"><b>¿Por qué la bloquea macOS?</b> Apple solo deja abrir directamente las apps firmadas con un certificado de pago, y ParraOS no lo tiene. Por eso hay que dar el permiso a mano. Descárgala siempre desde su página oficial de GitHub.</div>
+  <h2>Que se abra sola al encender el Mac</h2>
+  <div class="cols centro">
+    <div>
+      <p>Pulsa con el <b>botón derecho</b> en el icono de ParraOS, elige <b>Preferencias…</b> y en la pestaña <b>General</b> activa <b>Abrir al iniciar sesión</b>.</p>
+      <p>Si debajo sale un aviso de que macOS lo tiene bloqueado, actívalo en Ajustes del Sistema → General → Ítems de inicio y extensiones.</p>
+    </div>
+    <div>
+      <div style="">
+        <div style="margin:-3mm -6mm -7mm">
+          <img src="img/pref-general.png">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="p" id="permisos">
+  <h1>Los permisos</h1>
+  <p class="intro">macOS protege algunas acciones y te pregunta antes de dejar que una app las haga. ParraOS solo pide un permiso cuando usas la función que lo necesita.</p>
+  <table>
+    <tr><th style="width:38mm">Permiso</th><th>Para qué se usa</th><th style="width:47mm">Si no lo das</th></tr>
+    <tr><td><b>Accesibilidad</b></td><td>Colocar ventanas, el selector de ventanas, pegar desde el portapapeles, bloquear el teclado y cambiar de escritorio.</td><td>Esas funciones no actúan. Lo que elijas del portapapeles queda copiado y lo pegas con <kbd>⌘V</kbd>.</td></tr>
+    <tr><td><b>Automatización: Música</b></td><td>Enseñar en el notch la canción que suena y sus botones.</td><td>El notch no puede controlar la música ni enseñar la carátula.</td></tr>
+    <tr><td><b>Automatización: Finder</b></td><td>Saber qué archivos has seleccionado para moverlos.</td><td>No se pueden mover archivos con el atajo.</td></tr>
+    <tr><td><b>Pegar desde otras apps</b></td><td>Guardar en el historial lo que copias. Solo lo piden algunas versiones de macOS.</td><td>El historial del portapapeles se queda vacío.</td></tr>
+  </table>
+  <h2>Cómo dar el permiso de Accesibilidad</h2>
+  <ol class="pasos">
+    <li>Usa una función que lo necesite, por ejemplo <kbd>⌃⌥←</kbd>. macOS enseñará un aviso.</li>
+    <li>Pulsa <b>Abrir Ajustes del Sistema</b>. Si no sale, ve a <b>Ajustes del Sistema → Privacidad y seguridad → Accesibilidad</b>.</li>
+    <li>Activa el interruptor de <b>ParraOS</b>. macOS te pedirá tu contraseña o tu huella.</li>
+    <li>Vuelve a usar la función.</li>
+  </ol>
+  <p>El resto están en la misma pantalla de <b>Privacidad y seguridad</b>. Los de Música y Finder, dentro de <b>Automatización</b>.</p>
+  <div class="nota ojo"><b>Después de actualizar ParraOS</b> puede que el permiso aparezca activado y aun así no funcione. Selecciona ParraOS en la lista de Accesibilidad, quítala con el botón <b style="color:inherit">−</b> y vuelve a añadirla con <b style="color:inherit">+</b>.</div>
+  <h2>Tu privacidad</h2>
+  <p>ParraOS no tiene cuentas ni publicidad y no envía tus datos a internet. Lo que copias, las ventanas que abres y las métricas se quedan en tu Mac.</p>
+</section>
+
+<section class="p" id="empezar">
+  <h1>Primeros pasos</h1>
+  <p class="intro">Con estas cuatro acciones ya puedes usar lo principal.</p>
+  <h2 style="margin-top:0">1. Abre el panel</h2>
+  <div class="barra"><span style="display:flex;align-items:center;gap:2mm;background:rgba(255,255,255,.6);border-radius:1.5mm;padding:1mm 2mm">
+    <img src="img/barra.png">
+    CPU 23 %&nbsp; 46 °C</span>
+    <svg width="20" height="10" viewBox="0 0 20 10">
+      <rect x=".5" y=".5" width="16" height="9" rx="2.5" fill="none" stroke="#23201d"/>
+      <rect x="2" y="2" width="11" height="6" rx="1.2" fill="#23201d"/>
+      <rect x="17.6" y="3.2" width="1.6" height="3.6" rx=".8" fill="#23201d"/>
+    </svg>
+    <span>jue 31 dic &nbsp;10:30</span>
+  </div>
+  <p style="margin-top:3mm">Haz clic en el icono de ParraOS, en la barra de menú, o pulsa <kbd>⌃⌥P</kbd>. Para cerrarlo, haz clic en cualquier otro sitio. Las cifras que hay junto al icono son opcionales (<a href="#metricas">página <span data-pagina="metricas"></span></a>).</p>
+  <h2>2. Abre las Preferencias</h2>
+  <div class="cols centro">
+    <p>Haz clic con el <b>botón derecho</b> en el icono (o con dos dedos en el trackpad) y elige <b>Preferencias…</b> En ese mismo menú está <b>Salir de ParraOS</b>, para cerrar la app del todo.</p>
+    <div>
+      <div class="menu" style="margin:0 auto">
+        <div class="sel">Preferencias…</div>
+        <hr>
+        <div>Salir de ParraOS</div>
+      </div>
+    </div>
+  </div>
+  <h2>3. Pasa el cursor por el notch</h2>
+  <div class="cols centro">
+    <p>El notch es la pestaña negra de la cámara. Al acercar el cursor se despliega con la música, el pomodoro y las métricas, y al apartarlo se recoge. Si usas un monitor externo, funciona en el centro del borde de arriba.</p>
+    <div style="">
+      <img class="foto" src="img/notch-musica.jpg">
+    </div>
+  </div>
+  <h2>4. Recupera algo que copiaste</h2>
+  <div class="cols centro">
+    <p>Copia un par de textos con <kbd>⌘C</kbd>. Después pulsa <kbd>⇧⌘V</kbd>, elige uno con las flechas <kbd>↑</kbd> <kbd>↓</kbd> y pulsa <kbd>↩</kbd>: se pega donde estabas escribiendo.</p>
+    <div style="">
+      <img class="foto" src="img/portapapeles.jpg">
+    </div>
+  </div>
+</section>
+
+<section class="p" id="panel">
+  <h1>El panel</h1>
+  <p class="intro">Es el centro de ParraOS. Se abre al pulsar el icono de la barra de menú o con <kbd>⌃⌥P</kbd>.</p>
+  <div class="cols" style="gap:9mm">
+    <div style="flex:0 0 82mm;position:relative">
+      <img class="foto" src="img/panel.jpg">
+      <span class="num marca" style="left:4.8%;top:8%">1</span><span class="num marca" style="left:4.8%;top:19%">2</span><span class="num marca" style="left:4.8%;top:37%">3</span><span class="num marca" style="left:4.8%;top:55.5%">4</span><span class="num marca" style="left:4.8%;top:66%">5</span><span class="num marca" style="left:4.8%;top:82%">6</span>
+    </div>
+    <div class="lista" style="gap:4.4mm">
+      <div><span class="num">1</span>
+        <p><b>Medidores.</b> Cuánto trabajan el procesador (CPU), los gráficos (GPU) y la memoria (RAM). Pulsa en CPU o en RAM para ver qué apps gastan más.</p>
+      </div>
+      <div><span class="num">2</span>
+        <p><b>Núcleos.</b> Una barra por cada núcleo del procesador. Es normal que unos trabajen más que otros.</p>
+      </div>
+      <div><span class="num">3</span>
+        <p><b>Detalles.</b> Memoria usada, espacio libre en el disco, velocidad de bajada y de subida de internet y temperatura del chip y de la batería.</p>
+      </div>
+      <div><span class="num">4</span>
+        <p><b>Controles rápidos.</b> Mantener el Mac despierto y bloquear el teclado para limpiarlo. Con un monitor externo aparece también su brillo.</p>
+      </div>
+      <div><span class="num">5</span>
+        <p><b>Pomodoro.</b> Empezar, pausar y elegir los minutos.</p>
+      </div>
+      <div><span class="num">6</span>
+        <p><b>Portapapeles.</b> Lo último que has copiado. Pulsa un elemento para volver a copiarlo. El que tiene la marca ✓ es el actual. Hay más si te desplazas hacia abajo, y <b>Borrar</b> vacía la lista.</p>
+      </div>
+      <div class="nota" style="display:block;margin:2mm 0 0"><b>Cambia su aspecto.</b> En Preferencias → Apariencia eliges modo claro, oscuro o el del sistema, y lo transparente que es el fondo.</div>
+    </div>
+  </div>
+</section>
+
+<section class="p" id="metricas">
+  <h1>Entender las métricas</h1>
+  <p class="intro">Los colores te dicen de un vistazo si algo va cargado. No hace falta saber de informática para usarlos.</p>
+  <div class="rejilla" style="grid-template-columns:repeat(3,1fr)">
+    <div class="ficha"><b class="verde">● Verde</b>Menos del 50 %. El Mac va sobrado.</div>
+    <div class="ficha"><b class="ambar">● Ámbar</b>Entre el 50 y el 80 %. Está trabajando, sin problema.</div>
+    <div class="ficha"><b class="rojo">● Rojo</b>80 % o más. Si dura mucho, el Mac puede ir lento.</div>
+  </div>
+  <table style="margin-top:5mm">
+    <tr><th style="width:33mm">Métrica</th><th>Qué significa</th></tr>
+    <tr><td><b>CPU</b></td><td>Lo que trabaja el procesador. Sube al abrir apps, exportar vídeos o cargar webs pesadas.</td></tr>
+    <tr><td><b>GPU</b></td><td>Lo que trabajan los gráficos: juegos, vídeo y animaciones.</td></tr>
+    <tr><td><b>RAM / Memoria</b></td><td>El espacio que usan las apps abiertas. En un Mac es normal que esté en ámbar: macOS la aprovecha para ir más rápido.</td></tr>
+    <tr><td><b>Disco</b></td><td>El espacio libre para guardar archivos. Conviene tener al menos un 10 % libre.</td></tr>
+    <tr><td><b>Bajada y subida</b></td><td>La velocidad a la que recibes y envías datos en este momento. No es la máxima de tu conexión.</td></tr>
+    <tr><td><b>Chip y batería</b></td><td>Su temperatura en grados. El chip se calienta más cuando trabaja.</td></tr>
+  </table>
+  <p>Si ves <b>N/D</b> es que tu Mac no da ese dato.</p>
+  <h2>Verlas siempre en la barra de menú</h2>
+  <div class="cols centro">
+    <div>
+      <p>En <b>Preferencias → Monitor</b> activa las que quieras tener siempre a la vista junto al icono: CPU, GPU, memoria, temperatura o disco libre.</p>
+      <p>En <b>Actualizar cada</b> eliges si se leen cada 1, 2, 5 o 10 segundos. Si no las usas, puedes apagarlas todas con <b>Mostrar las métricas del sistema</b>.</p>
+    </div>
+    <div style="flex:1.25">
+      <div style="">
+        <div style="margin:-3mm -6mm -7mm">
+          <img src="img/pref-monitor.png">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="p" id="procesos">
+  <h1>Procesos: qué app gasta más</h1>
+  <p class="intro">Si el Mac va lento o se calienta, aquí ves quién tiene la culpa. Se abre al pulsar el medidor de CPU o de RAM del panel, o con <kbd>⌃⌥A</kbd>.</p>
+  <div style="width:128mm;margin:0 auto">
+    <div style="margin:-3mm -6mm -7mm">
+      <img src="img/procesos.png">
+    </div>
+  </div>
+  <div class="cols" style="margin-top:3mm">
+    <div>
+      <h2 style="margin-top:0">Qué puedes hacer</h2>
+      <ul>
+        <li><b>Ordenar:</b> pulsa en el título de una columna. Por ejemplo, en Memoria.</li>
+        <li><b>Buscar:</b> escribe el nombre de la app.</li>
+        <li><b>Desplegar:</b> la flecha › enseña las partes de una app, como las pestañas de Safari.</li>
+        <li><b>Ver su historial:</b> pulsa en una fila. Las gráficas pasan a ser las de esa app.</li>
+        <li><b>Volver:</b> con el botón <b>Ver todo el Mac</b>.</li>
+      </ul>
+    </div>
+    <div>
+      <div style="">
+        <div style="margin:-3mm -6mm -7mm">
+          <img src="img/procesos-2.png">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nota"><b>La fila «Sistema»</b> junta las piezas de macOS. Es normal que gaste algo. Desde esta ventana no se cierra nada: si una app gasta demasiado, ciérrala como siempre, con <kbd>⌘Q</kbd>.</div>
+  <p>Los porcentajes de CPU son sobre todo el Mac. El historial es de los últimos 5 minutos y solo se guarda mientras la ventana se ve, así que cerrada no gasta nada.</p>
+</section>
+
+<section class="p" id="controles">
+  <h1>Controles rápidos</h1>
+  <p class="intro">Están en el panel, justo debajo de las métricas.</p>
+  <div class="cols centro">
+    <div class="lista" style="flex:1.2">
+      <div>
+        <p><b>Mantener despierto.</b> El Mac y la pantalla no se apagan solos mientras esté activado. Va bien para descargas largas, presentaciones o para leer sin tocar el ratón. Se desactiva al cerrar ParraOS.</p>
+      </div>
+      <div>
+        <p><b>Con la tapa cerrada.</b> El Mac sigue funcionando aunque cierres la tapa, por ejemplo para que no se corte la música. Cada vez que abres ParraOS empieza desactivado, por seguridad.</p>
+      </div>
+    </div>
+    <div style="">
+      <img class="foto" src="img/controles.jpg">
+    </div>
+  </div>
+  <div class="nota ojo"><b>Cuidado con la tapa cerrada.</b> El Mac gasta batería y se calienta más. No lo metas en una funda ni en una mochila con esta opción activada, y desactívala cuando acabes.</div>
+  <h2>Limpiar el teclado</h2>
+  <div class="cols centro">
+    <div style="flex:1.2">
+      <ol class="pasos">
+        <li>Pulsa <b>Bloquear</b> en el panel. Las teclas dejan de responder.</li>
+        <li>Limpia el teclado con tranquilidad: no se escribirá nada.</li>
+        <li>Pulsa <b>Desbloquear</b> con el ratón. Si se te olvida, se desbloquea solo a los 2 minutos.</li>
+      </ol>
+      <p>El botón de encendido no se puede bloquear: evita pulsarlo. Necesita el permiso de Accesibilidad.</p>
+    </div>
+    <div style="">
+      <img class="foto" src="img/teclado.jpg">
+    </div>
+  </div>
+  <h2>Brillo de los monitores externos</h2>
+  <p>Si conectas un monitor, aparece un control deslizante llamado <b>Monitores</b> que baja la luz de todos los externos. Funciona con cualquiera, porque lo hace el Mac y no el monitor. Nunca llega a dejar la pantalla negra. La pantalla del MacBook no cambia.</p>
+  <p>Si lo usas a menudo, ponle atajos en <b>Preferencias → Atajos</b>: «Bajar el brillo de los monitores» y «Subir el brillo de los monitores».</p>
+</section>
+
+<section class="p" id="notch">
+  <h1>El notch</h1>
+  <p class="intro">La pestaña negra de la cámara pasa a ser útil, al estilo de la isla del iPhone.</p>
+  <div class="cols">
+    <div>
+      <div style="">
+        <img class="foto" src="img/notch-musica.jpg">
+        <p class="pieimg">Con música: carátula y barras de sonido</p>
+      </div>
+    </div>
+    <div>
+      <div style="">
+        <img class="foto" src="img/notch-pomodoro.jpg">
+        <p class="pieimg">Con el pomodoro en marcha: el tiempo que queda</p>
+      </div>
+    </div>
+  </div>
+  <h2>Al pasar el cursor</h2>
+  <div class="cols centro">
+    <div style="flex:1.35">
+      <div style="">
+        <img class="foto" src="img/notch-abierto.jpg">
+      </div>
+    </div>
+    <div>
+      <ul>
+        <li><b>Música:</b> canción anterior, pausa o reproducir, y siguiente.</li>
+        <li><b>Pomodoro:</b> empezar, pausar y reiniciar.</li>
+        <li><b>Métricas:</b> las mismas que en el panel.</li>
+      </ul>
+      <p>Al apartar el cursor se recoge solo. Si no suena nada ni hay un pomodoro en marcha, el notch se ve como siempre.</p>
+    </div>
+  </div>
+  <div class="nota"><b>Solo con la app Música de Apple.</b> macOS no deja saber qué suena en otras, como Spotify o el navegador. La primera vez que suene algo, macOS preguntará si ParraOS puede controlar Música: acepta.</div>
+  <h2>Con un monitor externo o sin notch</h2>
+  <p>Lleva el cursor al centro del borde de arriba de la pantalla y el panel negro se despliega igual. Al apartarlo desaparece.</p>
+</section>
+
+<section class="p" id="pomodoro">
+  <h1>Pomodoro</h1>
+  <p class="intro">Una forma sencilla de concentrarse: trabajas un rato sin distracciones, descansas 5 minutos y repites.</p>
+  <div class="cols">
+    <div>
+      <div style="">
+        <img class="foto" src="img/pomodoro-1.jpg">
+        <p class="pieimg">Preparado: elige los minutos</p>
+      </div>
+    </div>
+    <div>
+      <div style="">
+        <img class="foto" src="img/pomodoro-2.jpg">
+        <p class="pieimg">Concentración: la barra avanza</p>
+      </div>
+    </div>
+    <div>
+      <div style="">
+        <img class="foto" src="img/pomodoro-3.jpg">
+        <p class="pieimg">Descanso: empieza solo</p>
+      </div>
+    </div>
+  </div>
+  <h2>Cómo se usa</h2>
+  <ol class="pasos">
+    <li>En el panel o en el notch, elige los minutos con <b>−</b> y <b>+</b>. Van de 5 en 5, entre 5 y 120. ParraOS recuerda los últimos.</li>
+    <li>Pulsa <b>▶</b> para empezar. El tiempo que queda se ve en el notch aunque cierres el panel.</li>
+    <li>Al terminar suena un aviso y empieza solo el descanso de 5 minutos.</li>
+    <li>Cuando acaba el descanso suena otra vez y el pomodoro queda listo para el siguiente. Tú decides cuándo empezar.</li>
+  </ol>
+  <table>
+    <tr><th style="width:30mm">Botón</th><th>Qué hace</th></tr>
+    <tr><td><b>▶ / ❚❚</b></td><td>Empezar, pausar y seguir donde estaba.</td></tr>
+    <tr><td><b>↺</b></td><td>Parar y volver al principio. Solo sale con el pomodoro en marcha o en pausa.</td></tr>
+    <tr><td><b>− / +</b></td><td>Cambiar los minutos. Solo salen antes de empezar.</td></tr>
+  </table>
+  <p>Los minutos de concentración también se cambian en <b>Preferencias → General</b>. El descanso siempre dura 5.</p>
+  <div class="nota"><b>Un consejo.</b> Haz tres o cuatro pomodoros seguidos y después tómate un descanso más largo.</div>
+  <h2>Para quien use n8n (opcional)</h2>
+  <p>Si tienes n8n abierto en el mismo Mac, cada concentración terminada se puede apuntar en una hoja de Google Sheets. Los flujos preparados y las instrucciones están en la página del proyecto en GitHub. Si no sabes qué es, no necesitas hacer nada: el pomodoro funciona igual.</p>
+</section>
+
+<section class="p" id="portapapeles">
+  <h1>Portapapeles: todo lo que copiaste</h1>
+  <p class="intro">Normalmente, al copiar algo se pierde lo anterior. ParraOS guarda los últimos 100 textos, imágenes y archivos para que puedas recuperarlos.</p>
+  <h2 style="margin-top:0">Con el teclado: <kbd>⇧⌘V</kbd></h2>
+  <div style="width:122mm;margin:0 auto">
+    <img class="foto" src="img/portapapeles.jpg">
+    <p class="pieimg">Lista de lo copiado y, a la derecha, la vista previa</p>
+  </div>
+  <div class="cols" style="margin-top:4mm">
+    <div>
+      <ol class="pasos">
+        <li>Pon el cursor donde quieras pegar y pulsa <kbd>⇧⌘V</kbd>.</li>
+        <li>Elige con <kbd>↑</kbd> <kbd>↓</kbd>. A la derecha de cada fila sale la app de donde lo copiaste.</li>
+        <li>Pulsa <kbd>↩</kbd> y se pega. También vale hacer clic en la fila.</li>
+      </ol>
+    </div>
+    <div>
+      <table style="margin-top:0">
+        <tr><th style="width:20mm">Tecla</th><th>Qué hace</th></tr>
+        <tr><td><kbd>↩</kbd></td><td>Pegar</td></tr>
+        <tr><td><kbd>P</kbd></td><td>Pegar sin formato</td></tr>
+        <tr><td><kbd>Espacio</kbd></td><td>Ver u ocultar la vista previa</td></tr>
+        <tr><td><kbd>⌫</kbd></td><td>Borrar ese elemento</td></tr>
+        <tr><td><kbd>⌘F</kbd></td><td>Buscar</td></tr>
+        <tr><td><kbd>⎋</kbd></td><td>Salir de la búsqueda o cerrar</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="nota"><b>¿Qué es pegar sin formato?</b> Pegar solo las letras, sin la fuente, el tamaño ni el color que tenían en la web o el documento. Para pegar así lo último que copiaste, sin abrir la ventana, pulsa <kbd>⌃V</kbd>.</div>
+</section>
+
+<section class="p" id="portapapeles2">
+  <h1>Portapapeles: buscar y privacidad</h1>
+  <p class="intro">Encuentra cualquier cosa que copiaste aunque no recuerdes las palabras exactas.</p>
+  <div class="cols centro">
+    <div>
+      <p>Pulsa <kbd>⌘F</kbd> y escribe. Busca en el contenido, en el nombre de la app y en el título de la ventana de donde lo copiaste. Da igual si usas mayúsculas o tildes.</p>
+      <p>En el ejemplo, al escribir «notas» sale todo lo que se copió desde la app Notas.</p>
+    </div>
+    <div style="flex:1.3">
+      <div style="">
+        <img class="foto" src="img/portapapeles-buscar.jpg">
+      </div>
+    </div>
+  </div>
+  <h2>Con el ratón</h2>
+  <p>En el panel, pulsa cualquier elemento de la lista. Se vuelve a copiar y lo pegas donde quieras con <kbd>⌘V</kbd>.</p>
+  <h2>Ajustes y privacidad</h2>
+  <div class="cols centro">
+    <div style="flex:1.25">
+      <div style="">
+        <div style="margin:-3mm -6mm -7mm">
+          <img src="img/pref-portapapeles.png">
+        </div>
+      </div>
+    </div>
+    <div>
+      <p>En <b>Preferencias → Portapapeles</b>:</p>
+      <ul>
+        <li><b>Elementos guardados:</b> entre 20 y 500.</li>
+        <li><b>Conservar al cerrar la app:</b> para no perder el historial al apagar el Mac.</li>
+        <li><b>Tecla para pegar como texto plano:</b> por si prefieres otra en vez de la P.</li>
+        <li><b>Apps excluidas:</b> lo que copies en ellas no se guarda nunca.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="nota"><b>Las contraseñas.</b> ParraOS no guarda lo que los gestores de contraseñas marcan como privado. Si el tuyo no lo hace, añádelo a las apps excluidas.</div>
+  <div class="nota ojo"><b>Si activas «Conservar al cerrar la app»</b>, el historial se guarda en tu Mac sin cifrar: quien use tu usuario podría leerlo. Al desactivarlo se borra.</div>
+</section>
+
+<section class="p" id="ventanas">
+  <h1>Ventanas: colocarlas con el teclado</h1>
+  <p class="intro">Haz clic en la ventana que quieras mover y pulsa el atajo. Se coloca al momento.</p>
+  <div class="pantallas">
+    <div>
+      <img src="img/ventana-izquierda.svg">
+      <b>Mitad izquierda</b><kbd>⌃⌥←</kbd>
+    </div>
+    <div>
+      <img src="img/ventana-derecha.svg">
+      <b>Mitad derecha</b><kbd>⌃⌥→</kbd>
+    </div>
+    <div>
+      <img src="img/ventana-completa.svg">
+      <b>Pantalla completa</b><kbd>⌃⌥↑</kbd>
+    </div>
+    <div>
+      <img src="img/ventana-centrar.svg">
+      <b>Centrar</b><kbd>⌃⌥C</kbd>
+    </div>
+    <div>
+      <img src="img/ventana-arriba-izquierda.svg">
+      <b>Arriba izquierda</b><kbd>⌃⌥U</kbd>
+    </div>
+    <div>
+      <img src="img/ventana-arriba-derecha.svg">
+      <b>Arriba derecha</b><kbd>⌃⌥I</kbd>
+    </div>
+    <div>
+      <img src="img/ventana-abajo-izquierda.svg">
+      <b>Abajo izquierda</b><kbd>⌃⌥J</kbd>
+    </div>
+    <div>
+      <img src="img/ventana-abajo-derecha.svg">
+      <b>Abajo derecha</b><kbd>⌃⌥K</kbd>
+    </div>
+  </div>
+  <h2>Dos atajos más</h2>
+  <table>
+    <tr><td style="width:36mm"><kbd>⌃⌥F</kbd></td><td><b>Ajustar a 16:9.</b> La ventana toma la proporción de un vídeo, útil para grabar la pantalla.</td></tr>
+    <tr><td><kbd>⌃Espacio</kbd></td><td><b>Al sitio de otra ventana colocada.</b> Lleva la ventana activa al hueco que ocupa otra. Si hay varias, cada pulsación pasa a la siguiente.</td></tr>
+  </table>
+  <h2>Elegir la ventana del otro lado</h2>
+  <div class="cols centro">
+    <div>
+      <div style="">
+        <img class="foto" src="img/propuesta.jpg">
+      </div>
+    </div>
+    <div>
+      <p>Al poner una ventana a la izquierda o a la derecha, ParraOS te pregunta cuál va en el hueco que queda. Elige con las flechas y <kbd>↩</kbd>, o con un clic. Con <kbd>⎋</kbd> no se coloca ninguna.</p>
+      <p>Se puede desactivar en <b>Preferencias → Ventanas</b>.</p>
+    </div>
+  </div>
+  <div class="nota"><b>¿No se mueve nada?</b> Falta el permiso de Accesibilidad: mira la <a href="#permisos">página <span data-pagina="permisos"></span></a>. Algunas ventanas tienen un tamaño mínimo y no caben en un cuarto de pantalla.</div>
+</section>
+
+<section class="p" id="raton">
+  <h1>Ventanas: colocarlas con el ratón</h1>
+  <p class="intro">Arrastra la ventana por su barra de título. Antes de soltarla verás marcado el sitio que va a ocupar.</p>
+  <div class="pantallas" style="grid-template-columns:repeat(3,1fr)">
+    <div>
+      <img src="img/ventana-arrastrar-lado.svg">
+      <b>A un lado</b><br>Ocupa esa mitad
+    </div>
+    <div>
+      <img src="img/ventana-arrastrar-esquina.svg">
+      <b>A una esquina</b><br>Ocupa ese cuarto
+    </div>
+    <div>
+      <img src="img/ventana-arrastrar-arriba.svg">
+      <b>Arriba o abajo</b><br>Ocupa esa mitad
+    </div>
+  </div>
+  <h2>Con teclas mientras arrastras</h2>
+  <table>
+    <tr><th style="width:24mm">Mantén</th><th>Qué pasa</th></tr>
+    <tr><td><kbd>⇧</kbd></td><td>La ventana se mueve libre, sin colocarse aunque llegues al borde.</td></tr>
+    <tr><td><kbd>⌘</kbd></td><td>La ventana se encaja en el hueco libre que hay bajo el cursor.</td></tr>
+  </table>
+  <div class="pantallas" style="grid-template-columns:repeat(2,1fr);width:128mm;margin:4mm auto 0">
+    <div>
+      <img src="img/ventana-arrastrar-hueco.svg">
+      <b>Encajar en el hueco</b><br><span>Arrastra con <kbd>⌘</kbd></span>
+    </div>
+    <div>
+      <img src="img/ventana-arrastrar-dos.svg">
+      <b>Dos a la vez</b><br><span>Cambia el ancho con <kbd>⌘</kbd></span>
+    </div>
+  </div>
+  <p style="margin-top:4mm"><b>Dos ventanas a la vez:</b> si tienes dos pegadas, mantén <kbd>⌘</kbd> mientras cambias el ancho de una y la otra se ajusta para que no quede hueco.</p>
+  <div class="nota ojo"><b>macOS también coloca ventanas al arrastrarlas.</b> Para que no se mezclen las dos, desactiva la de macOS en Ajustes del Sistema → Escritorio y Dock, en el apartado de ventanas.</div>
+  <p>Si prefieres que solo se coloquen cuando tú quieras, activa <b>Solo con ⇧ pulsada</b> en Preferencias → Ventanas. Ahí también puedes desactivar esta función.</p>
+</section>
+
+<section class="p" id="zonas">
+  <h1>Ventanas: zonas y distribuciones</h1>
+  <p class="intro">Para cuando las mitades y las esquinas se quedan cortas.</p>
+  <h2 style="margin-top:0">Zonas propias</h2>
+  <p>Una zona es un trozo de la pantalla que decides tú, por ejemplo los dos tercios de la izquierda.</p>
+  <div class="cols centro">
+    <div>
+      <ol class="pasos">
+        <li>En <b>Preferencias → Ventanas</b> pulsa <b>Añadir zona…</b></li>
+        <li>Elige una plantilla o escribe las medidas: <b>25%</b>, <b>0.4</b> o <b>1/3</b> de la pantalla.</li>
+        <li>Pulsa <b>Guardar</b> y después en <b>Sin atajo</b> para grabar las teclas que quieras.</li>
+      </ol>
+    </div>
+    <div>
+      <div style="">
+        <div style="margin:-4mm -8mm -8mm">
+          <img src="img/zona.png">
+        </div>
+      </div>
+    </div>
+  </div>
+  <p>La zona también sale al arrastrar una ventana al borde que toca. Si pones el mismo atajo a varias zonas, cada pulsación pasa a la siguiente. En <b>Pantallas</b> eliges si sirve para todas o solo para las ultrapanorámicas, las verticales o las normales.</p>
+  <h2>Distribuciones</h2>
+  <p>Una distribución recuerda el sitio de <b>todas</b> las ventanas que tienes a la vista, para volver a ponerlas igual de una vez.</p>
+  <div class="cols centro">
+    <div style="flex:1.1">
+      <div style="">
+        <div style="margin:-3mm -6mm -7mm">
+          <img src="img/pref-ventanas.png">
+        </div>
+      </div>
+    </div>
+    <div>
+      <ol class="pasos">
+        <li>Coloca las ventanas a tu gusto.</li>
+        <li>Pulsa <kbd>⌃⌥G</kbd>. Un sonido confirma que se ha guardado.</li>
+        <li>En <b>Preferencias → Ventanas</b> ponle un nombre y un atajo.</li>
+        <li>Para recuperarla, usa ese atajo o el botón <b>Colocar</b>.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="nota"><b>Ten las apps abiertas.</b> Al recuperar una distribución se colocan las ventanas de las apps que estén abiertas. ParraOS no abre las que falten.</div>
+</section>
+
+<section class="p" id="selector">
+  <h1>Selector de ventanas</h1>
+  <p class="intro">Como el cambio de apps de macOS, pero con todas las ventanas una a una, también las minimizadas.</p>
+  <h2 style="margin-top:0">Cambiar de ventana: <kbd>⌥⇥</kbd></h2>
+  <div class="cols centro">
+    <div style="flex:1.2">
+      <div style="">
+        <img class="foto" src="img/selector.jpg">
+      </div>
+    </div>
+    <div>
+      <ol class="pasos">
+        <li>Mantén <kbd>⌥</kbd> y pulsa <kbd>⇥</kbd>.</li>
+        <li>Sin soltar <kbd>⌥</kbd>, pulsa <kbd>⇥</kbd> hasta llegar a la que quieras.</li>
+        <li>Suelta <kbd>⌥</kbd> y pasas a ella.</li>
+      </ol>
+      <p>Con un toque rápido vuelves a la ventana anterior.</p>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:26mm">Tecla</th><th>Qué hace con la lista abierta</th></tr>
+    <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Moverse por la lista. También puedes hacer clic en una ventana.</td></tr>
+    <tr><td><kbd>→</kbd> <kbd>←</kbd></td><td>Enseñar u ocultar las pestañas de esa ventana.</td></tr>
+    <tr><td><kbd>Q</kbd></td><td>Cerrar la app entera. Si hay cambios sin guardar, la app te pregunta.</td></tr>
+    <tr><td><kbd>⎋</kbd></td><td>Salir sin cambiar.</td></tr>
+  </table>
+  <h2>Buscar una ventana o una pestaña: <kbd>⌥S</kbd></h2>
+  <div class="cols centro">
+    <div>
+      <p>Escribe una parte del título y pulsa <kbd>↩</kbd>. Busca también entre las pestañas de Safari y de otras apps.</p>
+      <p>Si alguna app tarda o no enseña bien sus pestañas, añádela en <b>Preferencias → Ventanas → Apps sin pestañas en el selector</b>.</p>
+    </div>
+    <div style="flex:1.2">
+      <div style="">
+        <img class="foto" src="img/selector-buscar.jpg">
+      </div>
+    </div>
+  </div>
+  <h2>Cambiar de escritorio sin animación</h2>
+  <p>Con <kbd>⌃⇧←</kbd> y <kbd>⌃⇧→</kbd> pasas al escritorio anterior o al siguiente al instante. Está hecho para macOS 27: en versiones anteriores puede que no funcione.</p>
+</section>
+
+<section class="p" id="limpieza">
+  <h1>Limpieza de disco</h1>
+  <p class="intro">Muchas apps guardan archivos temporales que ocupan espacio. ParraOS los busca y tú decides qué quitar.</p>
+  <div class="cols centro">
+    <div style="flex:1.2">
+      <div style="">
+        <div style="margin:-3mm -6mm -7mm">
+          <img src="img/pref-limpieza.png">
+        </div>
+      </div>
+    </div>
+    <div>
+      <ol class="pasos">
+        <li>Cierra las apps que tengas abiertas.</li>
+        <li>En <b>Preferencias → Limpieza</b> pulsa <b>Analizar</b>.</li>
+        <li>Marca lo que quieras limpiar. A la derecha ves lo que ocupa.</li>
+        <li>Pulsa <b>Mover a la Papelera…</b> y confirma.</li>
+        <li>Vacía la Papelera para liberar el espacio.</li>
+      </ol>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:40mm">Apartado</th><th>Qué es</th></tr>
+    <tr><td><b>Cachés de las apps</b></td><td>Copias que las apps guardan para ir más rápido. Las vuelven a crear cuando las necesitan, así que al principio pueden tardar un poco más en abrirse.</td></tr>
+    <tr><td><b>Registros de las apps</b></td><td>Notas técnicas de lo que ha hecho cada app. Solo sirven para buscar fallos.</td></tr>
+  </table>
+  <div class="nota"><b>No se borra nada de golpe.</b> Todo va a la Papelera. Si echas algo en falta, puedes recuperarlo antes de vaciarla.</div>
+  <h2>Añadir tus propias carpetas</h2>
+  <div class="cols centro">
+    <div>
+      <p>En <b>Añadir una ruta</b> escribe un nombre y la ruta de la carpeta. De una carpeta se limpia todo lo que tiene dentro.</p>
+      <p>Con un asterisco eliges solo algunos archivos: <b>~/Downloads/*.tmp</b> son los que acaban en «.tmp» dentro de Descargas. El símbolo ~ es tu carpeta personal.</p>
+      <p>ParraOS no admite carpetas del sistema ni otras demasiado generales, como Documentos entera.</p>
+    </div>
+    <div style="flex:1.2">
+      <div style="">
+        <div style="margin:-3mm -6mm -7mm">
+          <img src="img/pref-limpieza-2.png">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="p" id="mover">
+  <h1>Mover archivos y bloquear apps</h1>
+  <p class="intro">Dos ayudas pequeñas que ahorran tiempo.</p>
+  <h2 style="margin-top:0">Mover archivos del Finder: <kbd>⌃⌥M</kbd></h2>
+  <div class="cols centro">
+    <div style="flex:1.2">
+      <ol class="pasos">
+        <li>En el Finder, selecciona los archivos o las carpetas.</li>
+        <li>Pulsa <kbd>⌃⌥M</kbd>.</li>
+        <li>Elige la carpeta de destino y pulsa <b>Mover aquí</b>. Ahí mismo puedes crear una nueva.</li>
+      </ol>
+      <p>Mientras se mueven puedes seguir trabajando. Arriba a la derecha ves cómo va.</p>
+    </div>
+    <div style="">
+      <img class="foto" src="img/mover.jpg">
+    </div>
+  </div>
+  <p>Si en el destino ya hay un archivo con el mismo nombre, ParraOS pregunta:</p>
+  <table>
+    <tr><td style="width:42mm"><b>Conservar los dos</b></td><td>El nuevo se guarda con un número, por ejemplo «foto 2.jpg».</td></tr>
+    <tr><td><b>Reemplazar</b></td><td>El que había va a la Papelera y se queda el nuevo.</td></tr>
+    <tr><td><b>Omitir</b></td><td>Ese archivo no se mueve.</td></tr>
+  </table>
+  <p>La primera vez, macOS preguntará si ParraOS puede controlar el Finder: acepta.</p>
+  <h2>Bloquear apps</h2>
+  <div class="cols centro">
+    <div style="flex:1.2">
+      <div style="">
+        <div style="margin:-3mm -6mm -7mm">
+          <img src="img/pref-bloqueo.png">
+        </div>
+      </div>
+    </div>
+    <div>
+      <p>Sirve para evitar distracciones o apps que se abren solas. Las de la lista se cierran en cuanto intentan abrirse.</p>
+      <ol class="pasos">
+        <li>Abre <b>Preferencias → Bloqueo</b>.</li>
+        <li>Pulsa <b>Añadir app…</b> y elígela.</li>
+        <li>Para desbloquearla, pulsa <b>−</b> a su derecha.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="nota"><b>Ten en cuenta.</b> Si la app ya estaba abierta cuando la añades, no se cierra: se bloquea a partir de la próxima vez. El bloqueo solo funciona con ParraOS abierta.</div>
+</section>
+
+<section class="p" id="preferencias">
+  <h1>Preferencias, pestaña a pestaña</h1>
+  <p class="intro">Se abren con el botón derecho en el icono de la barra de menú → Preferencias… Los cambios se guardan solos.</p>
+  <table>
+    <tr><th style="width:32mm">Pestaña</th><th>Qué puedes cambiar</th><th style="width:16mm">Página</th></tr>
+    <tr><td><b>General</b></td><td>Abrir ParraOS al iniciar sesión y minutos del pomodoro.</td><td><a href="#instalar"><span data-pagina="instalar"></span></a></td></tr>
+    <tr><td><b>Apariencia</b></td><td>Modo claro, oscuro o el del sistema, y transparencia del panel (desde macOS 26).</td><td><a href="#panel"><span data-pagina="panel"></span></a></td></tr>
+    <tr><td><b>Monitor</b></td><td>Activar las métricas, cada cuánto se leen y cuáles se ven en la barra de menú.</td><td><a href="#metricas"><span data-pagina="metricas"></span></a></td></tr>
+    <tr><td><b>Portapapeles</b></td><td>Cuánto se guarda, si se conserva al cerrar y apps excluidas.</td><td><a href="#portapapeles2"><span data-pagina="portapapeles2"></span></a></td></tr>
+    <tr><td><b>Atajos</b></td><td>Cambiar o quitar cualquier atajo de teclado.</td><td><a href="#atajos"><span data-pagina="atajos"></span></a></td></tr>
+    <tr><td><b>Ventanas</b></td><td>Colocar al arrastrar, distribuciones, zonas propias y selector.</td><td><a href="#zonas"><span data-pagina="zonas"></span></a></td></tr>
+    <tr><td><b>Bloqueo</b></td><td>Apps que no se deben abrir.</td><td><a href="#mover"><span data-pagina="mover"></span></a></td></tr>
+    <tr><td><b>Limpieza</b></td><td>Analizar y limpiar el disco.</td><td><a href="#limpieza"><span data-pagina="limpieza"></span></a></td></tr>
+  </table>
+  <h2>Apariencia</h2>
+  <div class="cols centro">
+    <div>
+      <div style="width:76mm;margin:0 auto">
+        <div style="margin:-3mm -6mm -7mm">
+          <img src="img/pref-apariencia.png">
+        </div>
+      </div>
+    </div>
+    <div style="flex:0 0 46mm">
+      <div style="height:44mm;overflow:hidden;border-radius:4mm">
+        <img src="img/panel-oscuro.jpg">
+      </div>
+      <p class="pieimg">El panel en modo oscuro</p>
+    </div>
+  </div>
+  <h2>Cambiar un atajo</h2>
+  <div class="cols centro">
+    <div>
+      <ol class="pasos">
+        <li>En <b>Preferencias → Atajos</b> pulsa en el atajo que quieras cambiar.</li>
+        <li>Cuando ponga <b>Pulsa las teclas…</b>, pulsa las nuevas a la vez.</li>
+        <li>Para quitarlo, pulsa <kbd>⌫</kbd> en ese momento. Para cancelar, <kbd>⎋</kbd>.</li>
+      </ol>
+      <p>Si aparece <b class="rojo">Ya lo usa otra app</b>, elige otras teclas.</p>
+    </div>
+    <div style="flex:.85">
+      <div style="">
+        <div style="margin:-3mm -6mm -7mm">
+          <img src="img/pref-atajos.png">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="p" id="atajos">
+  <h1>Todos los atajos</h1>
+  <p class="intro">Los que vienen puestos. Se pueden cambiar en Preferencias → Atajos. Esta página está pensada para imprimirla.</p>
+  <div class="cols" style="gap:10mm;font-size:9.7pt">
+    <div>
+      <h2 style="margin-top:0">Desde cualquier app</h2>
+      <table>
+        <tr><td>Abrir el panel</td><td style='text-align:right;padding-right:0'><kbd>⌃⌥P</kbd></td></tr>
+        <tr><td>Abrir los procesos</td><td style='text-align:right;padding-right:0'><kbd>⌃⌥A</kbd></td></tr>
+        <tr><td>Abrir el portapapeles</td><td style='text-align:right;padding-right:0'><kbd>⇧⌘V</kbd></td></tr>
+        <tr><td>Pegar lo último sin formato</td><td style='text-align:right;padding-right:0'><kbd>⌃V</kbd></td></tr>
+        <tr><td>Cambiar de ventana</td><td style='text-align:right;padding-right:0'><kbd>⌥⇥</kbd></td></tr>
+        <tr><td>Buscar ventanas y pestañas</td><td style='text-align:right;padding-right:0'><kbd>⌥S</kbd></td></tr>
+        <tr><td>Escritorio anterior</td><td style='text-align:right;padding-right:0'><kbd>⌃⇧←</kbd></td></tr>
+        <tr><td>Escritorio siguiente</td><td style='text-align:right;padding-right:0'><kbd>⌃⇧→</kbd></td></tr>
+        <tr><td>Mover archivos del Finder</td><td style='text-align:right;padding-right:0'><kbd>⌃⌥M</kbd></td></tr>
+        <tr><td>Bajar el brillo de los monitores</td><td style='text-align:right;padding-right:0'><span style=color:#8a827a>Sin atajo</span></td></tr>
+        <tr><td>Subir el brillo de los monitores</td><td style='text-align:right;padding-right:0'><span style=color:#8a827a>Sin atajo</span></td></tr>
+      </table>
+      <h2>En el portapapeles</h2>
+      <table>
+        <tr><td>Moverse</td><td style='text-align:right;padding-right:0'><kbd>↑↓</kbd></td></tr>
+        <tr><td>Pegar</td><td style='text-align:right;padding-right:0'><kbd>↩</kbd></td></tr>
+        <tr><td>Pegar sin formato</td><td style='text-align:right;padding-right:0'><kbd>P</kbd></td></tr>
+        <tr><td>Vista previa</td><td style='text-align:right;padding-right:0'><kbd>Espacio</kbd></td></tr>
+        <tr><td>Borrar el elemento</td><td style='text-align:right;padding-right:0'><kbd>⌫</kbd></td></tr>
+        <tr><td>Buscar</td><td style='text-align:right;padding-right:0'><kbd>⌘F</kbd></td></tr>
+        <tr><td>Cerrar</td><td style='text-align:right;padding-right:0'><kbd>⎋</kbd></td></tr>
+      </table>
+    </div>
+    <div>
+      <h2 style="margin-top:0">Colocar la ventana activa</h2>
+      <table>
+        <tr><td>Mitad izquierda</td><td style='text-align:right;padding-right:0'><kbd>⌃⌥←</kbd></td></tr>
+        <tr><td>Mitad derecha</td><td style='text-align:right;padding-right:0'><kbd>⌃⌥→</kbd></td></tr>
+        <tr><td>Pantalla completa</td><td style='text-align:right;padding-right:0'><kbd>⌃⌥↑</kbd></td></tr>
+        <tr><td>Esquina superior izquierda</td><td style='text-align:right;padding-right:0'><kbd>⌃⌥U</kbd></td></tr>
+        <tr><td>Esquina superior derecha</td><td style='text-align:right;padding-right:0'><kbd>⌃⌥I</kbd></td></tr>
+        <tr><td>Esquina inferior izquierda</td><td style='text-align:right;padding-right:0'><kbd>⌃⌥J</kbd></td></tr>
+        <tr><td>Esquina inferior derecha</td><td style='text-align:right;padding-right:0'><kbd>⌃⌥K</kbd></td></tr>
+        <tr><td>Centrar</td><td style='text-align:right;padding-right:0'><kbd>⌃⌥C</kbd></td></tr>
+        <tr><td>Ajustar a 16:9</td><td style='text-align:right;padding-right:0'><kbd>⌃⌥F</kbd></td></tr>
+        <tr><td>Al sitio de otra colocada</td><td style='text-align:right;padding-right:0'><kbd>⌃Espacio</kbd></td></tr>
+        <tr><td>Guardar la distribución</td><td style='text-align:right;padding-right:0'><kbd>⌃⌥G</kbd></td></tr>
+      </table>
+      <h2>En el selector de ventanas</h2>
+      <table>
+        <tr><td>Avanzar (sin soltar ⌥)</td><td style='text-align:right;padding-right:0'><kbd>⇥</kbd></td></tr>
+        <tr><td>Retroceder (sin soltar ⌥)</td><td style='text-align:right;padding-right:0'><kbd>⇧⇥</kbd></td></tr>
+        <tr><td>Ver u ocultar pestañas</td><td style='text-align:right;padding-right:0'><kbd>→ ←</kbd></td></tr>
+        <tr><td>Cerrar la app</td><td style='text-align:right;padding-right:0'><kbd>Q</kbd></td></tr>
+        <tr><td>Cancelar</td><td style='text-align:right;padding-right:0'><kbd>⎋</kbd></td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="nota"><b>⌃ Espacio</b> también cambia el idioma del teclado en macOS si tienes varios. Si te pasa, elige otro atajo para «Al sitio de otra ventana colocada».</div>
+</section>
+
+<section class="p" id="problemas">
+  <h1>Si algo no funciona</h1>
+  <p class="intro">Las dudas más habituales y cómo resolverlas.</p>
+  <div class="faq">
+    <h3 style="margin-top:0">macOS no me deja abrir ParraOS</h3>
+    <p>Es normal la primera vez. Ve a Ajustes del Sistema → Privacidad y seguridad y pulsa <b>Abrir igualmente</b> (<a href="#instalar">página <span data-pagina="instalar"></span></a>).</p>
+    <h3>No veo el icono en la barra de menú</h3>
+    <p>Comprueba que la app está abierta: ábrela desde Aplicaciones. Si tienes muchos iconos, macOS esconde los que no caben junto al notch: cierra alguna app que tenga el suyo ahí.</p>
+    <h3>Las ventanas no se mueven, no se pega o el selector no sale</h3>
+    <p>Falta el permiso de Accesibilidad. Si ya está activado, quita ParraOS de la lista con − y vuelve a añadirla (<a href="#permisos">página <span data-pagina="permisos"></span></a>).</p>
+    <h3>Un atajo no hace nada</h3>
+    <p>Mira si en Preferencias → Atajos pone «Ya lo usa otra app» y elige otras teclas.</p>
+    <h3>Al arrastrar una ventana se coloca en un sitio raro</h3>
+    <p>Seguramente macOS y ParraOS lo intentan a la vez. Desactiva la opción de macOS en Ajustes del Sistema → Escritorio y Dock.</p>
+    <h3>En el notch no sale la música</h3>
+    <p>Solo funciona con la app Música de Apple. Revisa también Ajustes del Sistema → Privacidad y seguridad → Automatización → ParraOS → Música.</p>
+    <h3>El portapapeles está vacío</h3>
+    <p>Si el panel dice que falta el permiso, permite a ParraOS pegar desde otras apps en Privacidad y seguridad. Si se vacía al cerrar la app, activa <b>Conservar al cerrar la app</b>.</p>
+    <h3>No encuentro el control de los monitores</h3>
+    <p>Solo aparece cuando hay un monitor externo conectado.</p>
+    <h3>He bloqueado el teclado y no puedo escribir</h3>
+    <p>Pulsa <b>Desbloquear</b> con el ratón o espera: a los 2 minutos vuelve solo.</p>
+    <h3>Una app se cierra nada más abrirla</h3>
+    <p>Mira si está en Preferencias → Bloqueo y quítala de la lista.</p>
+    <h3>El Mac no se duerme</h3>
+    <p>Abre el panel y desactiva <b>Mantener despierto</b> y <b>Con la tapa cerrada</b>.</p>
+    <h3>Algo dejó de ir después de actualizar macOS</h3>
+    <p>El cambio de escritorio, la temperatura, la GPU y la tapa cerrada dependen de partes de macOS que Apple puede cambiar. Busca una versión nueva de ParraOS.</p>
+  </div>
+</section>
+
+<section class="p" id="actualizar">
+  <h1>Actualizar y desinstalar</h1>
+  <p class="intro">Tus ajustes se conservan al actualizar.</p>
+  <h2 style="margin-top:0">Actualizar a una versión nueva</h2>
+  <ol class="pasos">
+    <li>Cierra ParraOS: botón derecho en su icono → <b>Salir de ParraOS</b>.</li>
+    <li>Descarga el nuevo <b>ParraOS.dmg</b> de <a href="https://github.com/Luisparrach22/ParraOS/releases/latest">la página de descargas</a>.</li>
+    <li>Arrastra ParraOS a Aplicaciones y elige <b>Reemplazar</b>.</li>
+    <li>Ábrela. macOS puede pedirte otra vez <b>Abrir igualmente</b> y el permiso de Accesibilidad.</li>
+  </ol>
+  <p>ParraOS no se actualiza sola ni te avisa: entra de vez en cuando en la página de descargas.</p>
+  <h2>Desinstalar</h2>
+  <ol class="pasos">
+    <li>En Preferencias → General, desactiva <b>Abrir al iniciar sesión</b>.</li>
+    <li>Cierra ParraOS desde el menú de su icono.</li>
+    <li>Arrastra ParraOS de la carpeta Aplicaciones a la Papelera.</li>
+    <li>Si quieres quitar también su permiso, bórrala de la lista en Ajustes del Sistema → Privacidad y seguridad → Accesibilidad.</li>
+  </ol>
+  <p>Para borrar también los ajustes y el historial del portapapeles, en el Finder elige <b>Ir → Ir a la carpeta…</b> y borra esto si existe:</p>
+  <table>
+    <tr><td style="font-family:Menlo;font-size:8.8pt">~/Library/Preferences/com.parra.ParraOS.plist</td><td>Tus ajustes</td></tr>
+    <tr><td style="font-family:Menlo;font-size:8.8pt">~/Library/Application Support/ParraOS</td><td>El historial guardado del portapapeles</td></tr>
+  </table>
+  <h2>Ayuda y código</h2>
+  <p>El código de ParraOS es público. En <a href="https://github.com/Luisparrach22/ParraOS">github.com/Luisparrach22/ParraOS</a> están el código, este manual, todas las versiones y el sitio para avisar de un fallo, en el apartado <b>Issues</b>.</p>
+  <div class="nota"><b>Ficha técnica.</b> ParraOS 1.1.0 · Mac con Apple Silicon (M1 o posterior) · macOS 14 o superior · en español · se abre desde la barra de menú, sin icono en el Dock.</div>
+</section>
+
+<script>
+const version = 'ParraOS 1.1.0';
+const paginas = [...document.querySelectorAll('.p')];
+const indice = document.querySelector('.indice');
+
+paginas.forEach((pagina, i) => {
+  // La portada no lleva pie y el índice no lleva número de apartado.
+  if (i === 0) return;
+  pagina.insertAdjacentHTML('beforeend', `<div class="pie"><span>${version} · Manual de uso</span><span>${i + 1}</span></div>`);
+  if (i === 1) return;
+
+  const titulo = pagina.querySelector('h1');
+  indice.insertAdjacentHTML('beforeend',
+    `<li><a href="#${pagina.id}"><span class="n">${i - 1}</span><span>${titulo.innerText}</span><span class="g">${i + 1}</span></a></li>`);
+  titulo.insertAdjacentHTML('afterbegin', `<span class="n">${i - 1}</span>`);
+});
+
+// <span data-pagina="panel"> se cambia por el número de página de ese apartado.
+document.querySelectorAll('[data-pagina]').forEach(hueco => {
+  hueco.textContent = paginas.findIndex(pagina => pagina.id === hueco.dataset.pagina) + 1;
+});
+
+// <kbd>⌃⌥P</kbd> se dibuja como tres teclas sueltas.
+document.querySelectorAll('kbd').forEach(atajo => {
+  const teclas = atajo.textContent.match(/[⌃⌥⇧⌘]|[^⌃⌥⇧⌘]+/g);
+  atajo.outerHTML = `<span class="t">${teclas.map(tecla => `<kbd>${tecla}</kbd>`).join('')}</span>`;
+});
+</script>
+</body>
+</html>
