@@ -26,7 +26,7 @@ struct MonitorPreferences: View {
             } header: {
                 Text("En la barra de menú")
             } footer: {
-                Text("Estas métricas se leen siempre, así que gastan algo más de batería.")
+                Text("Se actualizan cada 5 segundos como mínimo, para gastar menos batería.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

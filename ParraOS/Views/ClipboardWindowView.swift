@@ -37,20 +37,28 @@ struct ClipboardWindowView: View {
         .frame(width: Self.size.width, height: Self.size.height)
         .foregroundStyle(Color.primary, Color.primary.opacity(0.75), Color.primary.opacity(0.5))
         .panelBackground()
-        .onChange(of: selection.isSearching) { isSearchFocused = selection.isSearching }
-        // Al pulsar con el ratón en el buscador también se empieza a buscar.
-        .onChange(of: isSearchFocused) { selection.isSearching = isSearchFocused }
     }
 
     private var search: some View {
         HStack {
             Image(systemName: "magnifyingglass")
                 .foregroundStyle(.secondary)
-            TextField("Buscar por contenido, app o ventana", text: $selection.query)
-                .textFieldStyle(.plain)
-                .focused($isSearchFocused)
+            // El campo solo existe mientras se busca: si no, macOS le daría el teclado al abrir la ventana
+            // y las teclas de la lista se escribirían en él.
+            if selection.isSearching {
+                TextField("Buscar por contenido, app o ventana", text: $selection.query)
+                    .textFieldStyle(.plain)
+                    .focused($isSearchFocused)
+                    .onAppear { isSearchFocused = true }
+            } else {
+                Text("Buscar por contenido, app o ventana")
+                    .foregroundStyle(.tertiary)
+                Spacer()
+            }
         }
         .padding(8)
+        .contentShape(Rectangle())
+        .onTapGesture { selection.isSearching = true }
         .background(Color.primary.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
     }
 

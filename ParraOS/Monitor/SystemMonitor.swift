@@ -27,7 +27,10 @@ final class SystemMonitor {
     }
     /// Métricas elegidas para la barra de menú. Se leen siempre, aunque el panel esté cerrado.
     var menuBarMetrics = (UserDefaults.standard.stringArray(forKey: menuBarMetricsKey) ?? []).compactMap(MenuBarMetric.init) {
-        didSet { UserDefaults.standard.set(menuBarMetrics.map(\.rawValue), forKey: Self.menuBarMetricsKey) }
+        didSet {
+            UserDefaults.standard.set(menuBarMetrics.map(\.rawValue), forKey: Self.menuBarMetricsKey)
+            readStatsNow()
+        }
     }
 
     private let cpuReader = CPUReader()
@@ -44,6 +47,9 @@ final class SystemMonitor {
 
     init() {
         update()
+        if !menuBarMetrics.isEmpty {
+            readStatsNow()
+        }
 
         // Se añade en modo .common para que siga actualizando aunque haya un menú abierto.
         let timer = Timer(timeInterval: 1, repeats: true) { [weak self] _ in
@@ -57,12 +63,8 @@ final class SystemMonitor {
     /// Lo llaman las vistas con métricas al aparecer.
     func viewOpened() {
         openViews += 1
-        // Se leen al momento para no enseñar datos viejos hasta la siguiente lectura.
-        if openViews == 1, metricsEnabled {
-            readStats()
-            // La siguiente llega al segundo aunque la frecuencia sea menor: la CPU, la red y el disco
-            // necesitan dos lecturas para dar un valor real.
-            secondsSinceLastRead = refreshSeconds - 1
+        if openViews == 1 {
+            readStatsNow()
         }
     }
 
@@ -82,9 +84,23 @@ final class SystemMonitor {
 
         guard metricsEnabled, openViews > 0 || !menuBarMetrics.isEmpty else { return }
         secondsSinceLastRead += 1
-        if secondsSinceLastRead >= refreshSeconds {
+        if secondsSinceLastRead >= secondsBetweenReads {
             readStats()
         }
+    }
+
+    /// Con todo cerrado, la barra de menú se actualiza como mucho cada 5 segundos: leer es barato, pero
+    /// macOS gasta un 1,7 % de CPU si su texto cambia cada segundo.
+    private var secondsBetweenReads: Int {
+        openViews > 0 ? refreshSeconds : max(refreshSeconds, 5)
+    }
+
+    /// Lee al momento, para no enseñar datos viejos, y otra vez al segundo siguiente: la CPU, la red y el disco
+    /// necesitan dos lecturas para dar un valor real.
+    private func readStatsNow() {
+        guard metricsEnabled else { return }
+        readStats()
+        secondsSinceLastRead = secondsBetweenReads - 1
     }
 
     /// Con alguna vista abierta lee todo; si no, solo lo que se ve en la barra de menú.
