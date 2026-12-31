@@ -13,6 +13,7 @@ struct KeyboardCleaningView: View {
             Text("Ya puedes limpiarlo. Evita el botón de encendido, que sigue funcionando.")
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
             Text("Se desbloquea solo en \(cleaner.secondsLeft) s")
                 .monospacedDigit()
                 .foregroundStyle(.secondary)

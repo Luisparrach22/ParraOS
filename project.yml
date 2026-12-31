@@ -31,6 +31,8 @@ targets:
       path: ParraOS/Resources/Info.plist
       properties:
         CFBundleDisplayName: ParraOS
+        # Idioma de los mensajes que pone macOS, como los errores al mover archivos
+        CFBundleDevelopmentRegion: es
         # Versión que ve el usuario y número de compilación
         CFBundleShortVersionString: "1.0.1"
         CFBundleVersion: "2"

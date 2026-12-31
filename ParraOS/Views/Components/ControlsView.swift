@@ -28,10 +28,10 @@ struct ControlsView: View {
                 Image(systemName: "laptopcomputer")
                     .foregroundStyle(.secondary)
                     .frame(width: 16)
-                Text("Despierto con la tapa cerrada")
+                Text("Con la tapa cerrada")
                     .foregroundStyle(.secondary)
                 Spacer()
-                Toggle("Despierto con la tapa cerrada", isOn: Binding(
+                Toggle("Con la tapa cerrada", isOn: Binding(
                     get: { controls.lidSleepBlocker.isActive },
                     set: { controls.lidSleepBlocker.change(to: $0) }
                 ))
@@ -39,6 +39,7 @@ struct ControlsView: View {
                 .toggleStyle(.switch)
                 .controlSize(.mini)
             }
+            .help("Mantiene despierto el Mac aunque se cierre la tapa")
             if controls.lidSleepBlocker.isActive {
                 Text("Cerrado gasta batería y se calienta más: no lo guardes en una funda.")
                     .font(.caption)
