@@ -36,6 +36,7 @@ final class WindowDragger {
     @ObservationIgnored private var window: WindowInfo?
     /// Ventanas pegadas a la que se está cambiando de tamaño.
     @ObservationIgnored private var neighbors: [Neighbor]?
+    @ObservationIgnored private var lastResizeDate = Date.distantPast
     /// Sitio donde se colocará al soltar.
     @ObservationIgnored private var target: CGRect?
 
@@ -151,6 +152,10 @@ final class WindowDragger {
     }
 
     private func resizeNeighbors(of window: WindowInfo, to frame: CGRect) {
+        // Como mucho 30 veces por segundo: el ratón avisa más a menudo y cada cambio obliga a la otra app a redibujarse.
+        guard Date().timeIntervalSince(lastResizeDate) >= 1.0 / 30 else { return }
+        lastResizeDate = Date()
+
         // Se buscan una sola vez, con las posiciones que tenían al empezar.
         let neighbors = neighbors ?? windows.filter { $0.id != window.id }.compactMap { other in
             let isOnTheRight = WindowSpace.areSideBySide(window.frame, other.frame)

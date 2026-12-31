@@ -64,11 +64,11 @@ Muchos casos o APIs difíciles del sistema.
 
 | Issue | Función | Qué hace | Antes |
 |---|---|---|---|
-| [#25](https://github.com/Luisparrach22/ParraOS/issues/25) | Colocar ventanas arrastrándolas a los bordes | Al llevar una ventana a un lado o a una esquina, ocupa esa mitad o ese cuarto. Con Mayús pulsada no se ajusta. | [#20](https://github.com/Luisparrach22/ParraOS/issues/20) |
-| [#26](https://github.com/Luisparrach22/ParraOS/issues/26) | Zonas de ventana personalizadas | Define zonas propias con decimales, porcentajes o fracciones (0.4, 25%, 1/3), limitadas a ciertos tamaños de pantalla. Si varias comparten atajo, cada pulsación pasa a la siguiente. | [#20](https://github.com/Luisparrach22/ParraOS/issues/20), [#25](https://github.com/Luisparrach22/ParraOS/issues/25) |
-| [#27](https://github.com/Luisparrach22/ParraOS/issues/27) | Sugerir ventanas para el hueco libre | Tras ajustar una ventana a un lado, enseña las demás abiertas para colocar una en el hueco (Auto-Layout). | [#20](https://github.com/Luisparrach22/ParraOS/issues/20) |
-| [#28](https://github.com/Luisparrach22/ParraOS/issues/28) | Encajar una ventana en el espacio libre | Al arrastrar con ⌘, la ventana ocupa el espacio que queda libre bajo el cursor. Con Ctrl+Espacio, la ventana activa se ajusta a una de las ya colocadas. | [#25](https://github.com/Luisparrach22/ParraOS/issues/25) |
-| [#29](https://github.com/Luisparrach22/ParraOS/issues/29) | Cambiar el tamaño de dos ventanas a la vez | Con dos ventanas juntas, al cambiar el tamaño de una con ⌘ pulsada se ajusta también la otra. | [#20](https://github.com/Luisparrach22/ParraOS/issues/20) |
+| ✅ [#25](https://github.com/Luisparrach22/ParraOS/issues/25) | Colocar ventanas arrastrándolas a los bordes | Al llevar una ventana a un lado o a una esquina, ocupa esa mitad o ese cuarto. Con Mayús pulsada no se ajusta. | [#20](https://github.com/Luisparrach22/ParraOS/issues/20) |
+| ✅ [#26](https://github.com/Luisparrach22/ParraOS/issues/26) | Zonas de ventana personalizadas | Define zonas propias con decimales, porcentajes o fracciones (0.4, 25%, 1/3), limitadas a ciertos tamaños de pantalla. Si varias comparten atajo, cada pulsación pasa a la siguiente. | [#20](https://github.com/Luisparrach22/ParraOS/issues/20), [#25](https://github.com/Luisparrach22/ParraOS/issues/25) |
+| ✅ [#27](https://github.com/Luisparrach22/ParraOS/issues/27) | Sugerir ventanas para el hueco libre | Tras ajustar una ventana a un lado, enseña las demás abiertas para colocar una en el hueco (Auto-Layout). | [#20](https://github.com/Luisparrach22/ParraOS/issues/20) |
+| ✅ [#28](https://github.com/Luisparrach22/ParraOS/issues/28) | Encajar una ventana en el espacio libre | Al arrastrar con ⌘, la ventana ocupa el espacio que queda libre bajo el cursor. Con Ctrl+Espacio, la ventana activa se ajusta a una de las ya colocadas. | [#25](https://github.com/Luisparrach22/ParraOS/issues/25) |
+| ✅ [#29](https://github.com/Luisparrach22/ParraOS/issues/29) | Cambiar el tamaño de dos ventanas a la vez | Con dos ventanas juntas, al cambiar el tamaño de una con ⌘ pulsada se ajusta también la otra. | [#20](https://github.com/Luisparrach22/ParraOS/issues/20) |
 | [#30](https://github.com/Luisparrach22/ParraOS/issues/30) | Colocar varias ventanas de una vez | Desde la versión 26.9.1, One Menu coloca varias ventanas a la vez. La web no da más detalles, así que hay que concretar el funcionamiento. | [#26](https://github.com/Luisparrach22/ParraOS/issues/26) |
 | [#31](https://github.com/Luisparrach22/ParraOS/issues/31) | Selector de ventanas con Alt+Tab | Alt+Tab recorre todas las ventanas abiertas, no solo las apps. Al soltar se pasa a la elegida, y Q cierra su app. | [#12](https://github.com/Luisparrach22/ParraOS/issues/12) |
 | [#32](https://github.com/Luisparrach22/ParraOS/issues/32) | Buscar ventanas y pestañas | Alt+S abre el selector con un buscador que también encuentra pestañas del navegador y de otras apps. Las flechas despliegan las pestañas de una ventana. | [#31](https://github.com/Luisparrach22/ParraOS/issues/31) |
@@ -77,9 +77,10 @@ Muchos casos o APIs difíciles del sistema.
 
 ## Por dónde seguir
 
-1. **Arrastrar ventanas a los bordes** ([#25](https://github.com/Luisparrach22/ParraOS/issues/25)), que usa las posiciones ya hechas para el teclado.
-2. **Selector con Alt+Tab** ([#31](https://github.com/Luisparrach22/ParraOS/issues/31)) y **ventana con procesos** ([#33](https://github.com/Luisparrach22/ParraOS/issues/33)), que no dependen del gestor de ventanas.
-3. El resto del gestor de ventanas ([#26](https://github.com/Luisparrach22/ParraOS/issues/26) a [#30](https://github.com/Luisparrach22/ParraOS/issues/30)).
+1. **Selector con Alt+Tab** ([#31](https://github.com/Luisparrach22/ParraOS/issues/31)) y después su **buscador de ventanas y pestañas** ([#32](https://github.com/Luisparrach22/ParraOS/issues/32)).
+2. **Ventana con procesos** ([#33](https://github.com/Luisparrach22/ParraOS/issues/33)).
+3. **Colocar varias ventanas de una vez** ([#30](https://github.com/Luisparrach22/ParraOS/issues/30)), cuando se decida cómo tiene que funcionar.
+4. **Cambiar de escritorio más rápido** ([#34](https://github.com/Luisparrach22/ParraOS/issues/34)), que puede no ser viable.
 
 La opción de la tapa cerrada ([#24](https://github.com/Luisparrach22/ParraOS/issues/24)) está hecha, a falta de probarla cerrando la tapa.
 
