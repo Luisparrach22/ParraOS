@@ -32,6 +32,11 @@ struct ParraOSApp: App {
             .dimMore: { screenDimmer.changeBrightness(by: -0.1) },
             .dimLess: { screenDimmer.changeBrightness(by: 0.1) }
         ]
+        for action in ShortcutAction.allCases {
+            if let position = action.windowPosition {
+                controls.shortcuts.handlers[action] = { WindowMover.move(to: position) }
+            }
+        }
     }
 
     var body: some Scene {
