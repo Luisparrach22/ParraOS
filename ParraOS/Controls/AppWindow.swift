@@ -33,9 +33,10 @@ struct AppWindow {
         attribute(kAXTitleAttribute) as? String ?? ""
     }
 
-    /// Las que no lo son, como los paneles de herramientas, no se eligen por separado.
-    var isStandard: Bool {
-        attribute(kAXSubroleAttribute) as? String == kAXStandardWindowSubrole
+    /// Ventana normal o diálogo, como las de ajustes de algunas apps. Los paneles de herramientas no se eligen por separado.
+    var isSelectable: Bool {
+        let subrole = attribute(kAXSubroleAttribute) as? String
+        return subrole == kAXStandardWindowSubrole || subrole == kAXDialogSubrole
     }
 
     var isMinimized: Bool {

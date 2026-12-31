@@ -146,8 +146,11 @@ final class WindowSwitcher {
 
     func choose(_ row: SwitcherRow) {
         if let appWindow = row.window.window {
-            row.tab?.select()
             appWindow.focus()
+            if let tab = row.tab {
+                // Se espera a que la ventana llegue al frente, porque al hacerlo vuelve a poner la pestaña que tenía.
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { tab.select() }
+            }
         } else {
             AppWindow.activate(row.window.pid)
         }
@@ -194,7 +197,7 @@ final class WindowSwitcher {
     private nonisolated static func read(_ app: NSRunningApplication, visible: [WindowInfo], all: [WindowInfo]) -> [(window: SwitcherWindow, order: Int)] {
         let pid = app.processIdentifier
         let name = app.localizedName ?? ""
-        let windows = AppWindow.all(of: pid).filter(\.isStandard)
+        let windows = AppWindow.all(of: pid).filter(\.isSelectable)
 
         if windows.isEmpty {
             // Accesibilidad solo da las ventanas de este escritorio: si tiene en otro, sale la app.
