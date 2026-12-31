@@ -48,6 +48,19 @@ enum WindowSpace {
         return frames.sorted { ($0.minX, -$0.maxY) < ($1.minX, -$1.maxY) }
     }
 
+    /// Lo que queda al otro lado de una ventana que ocupa todo el alto y está pegada a la izquierda o a la derecha.
+    static func rest(of window: CGRect, in area: CGRect) -> CGRect? {
+        let isFullHeight = abs(window.minY - area.minY) <= margin && abs(window.maxY - area.maxY) <= margin
+        let isAtLeft = abs(window.minX - area.minX) <= margin
+        let isAtRight = abs(window.maxX - area.maxX) <= margin
+        guard isFullHeight, isAtLeft != isAtRight else { return nil }
+
+        let minX = isAtLeft ? window.maxX : area.minX
+        let maxX = isAtLeft ? area.maxX : window.minX
+        guard maxX - minX >= 150 else { return nil }
+        return CGRect(x: minX, y: area.minY, width: maxX - minX, height: area.height)
+    }
+
     /// Dice si las dos ventanas están pegadas una al lado de la otra.
     static func areSideBySide(_ left: CGRect, _ right: CGRect) -> Bool {
         let commonHeight = min(left.maxY, right.maxY) - max(left.minY, right.minY)

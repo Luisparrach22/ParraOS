@@ -6,6 +6,7 @@ import Observation
 @Observable
 final class WindowManager {
     static let zonesKey = "windowZones"
+    static let suggestionsDisabledKey = "windowSuggestionsDisabled"
 
     /// Zonas definidas por el usuario.
     var zones: [WindowZone] {
@@ -14,6 +15,14 @@ final class WindowManager {
             shortcuts.zoneShortcuts = zones.compactMap(\.shortcut)
         }
     }
+
+    /// Al colocar una ventana a un lado, propone las demás para el otro.
+    var suggestsWindows = !UserDefaults.standard.bool(forKey: suggestionsDisabledKey) {
+        didSet { UserDefaults.standard.set(!suggestsWindows, forKey: Self.suggestionsDisabledKey) }
+    }
+    /// Enseña las ventanas que pueden ir en el hueco. Recibe el hueco y el marco de la ventana colocada.
+    /// Lo rellena ParraOSApp al arrancar.
+    @ObservationIgnored var suggest: ((CGRect, CGRect) -> Void)?
 
     @ObservationIgnored private let shortcuts: GlobalShortcuts
     /// Última zona puesta con un atajo, para pasar a la siguiente si se repite.
@@ -31,7 +40,19 @@ final class WindowManager {
     /// Coloca la ventana que se está usando.
     func moveActive(to position: WindowPosition) {
         guard let (window, frame, screen) = activeWindow() else { return }
-        window.move(to: position.frame(for: frame, in: screen.visibleFrame))
+        place(window, at: position.frame(for: frame, in: screen.visibleFrame), area: screen.visibleFrame)
+    }
+
+    /// Mueve la ventana y, si queda un hueco al lado, propone otra para él. Devuelve cómo ha quedado,
+    /// porque la ventana puede tener un tamaño mínimo.
+    @discardableResult
+    func place(_ window: AppWindow, at frame: CGRect, area: CGRect) -> CGRect {
+        window.move(to: frame)
+        let newFrame = window.frame ?? frame
+        if suggestsWindows, let space = WindowSpace.rest(of: newFrame, in: area) {
+            suggest?(space, newFrame)
+        }
+        return newFrame
     }
 
     /// Coloca la ventana en la zona de ese atajo. Si lo comparten varias, cada pulsación pasa a la siguiente.
@@ -45,9 +66,8 @@ final class WindowManager {
         if let lastCycle, lastCycle.shortcut == shortcut, lastCycle.frame.isClose(to: frame) {
             index = (lastCycle.index + 1) % frames.count
         }
-        window.move(to: frames[index])
-        // Se lee cómo ha quedado, porque puede tener un tamaño mínimo.
-        lastCycle = (shortcut, index, window.frame ?? frames[index])
+        let newFrame = place(window, at: frames[index], area: screen.visibleFrame)
+        lastCycle = (shortcut, index, newFrame)
     }
 
     /// Sitios que comparten el atajo en esa pantalla: el de la acción de ventanas que lo tenga y los de las zonas.

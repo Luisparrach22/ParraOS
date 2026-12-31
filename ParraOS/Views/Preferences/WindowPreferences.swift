@@ -3,7 +3,7 @@ import SwiftUI
 /// Pestaña Ventanas: cómo se colocan al arrastrarlas y las zonas propias.
 struct WindowPreferences: View {
     @Bindable var dragger: WindowDragger
-    let manager: WindowManager
+    @Bindable var manager: WindowManager
     let shortcuts: GlobalShortcuts
 
     @State private var editedZone: WindowZone?
@@ -25,6 +25,13 @@ struct WindowPreferences: View {
                 }
                 .font(.caption)
                 .foregroundStyle(.secondary)
+            }
+
+            Section {
+                Toggle(isOn: $manager.suggestsWindows) {
+                    Text("Proponer otra ventana para el hueco")
+                    Text("Al colocar una a la izquierda o a la derecha, sale la lista de las demás.")
+                }
             }
 
             Section {

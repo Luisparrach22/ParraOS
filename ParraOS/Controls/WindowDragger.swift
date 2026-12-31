@@ -102,10 +102,12 @@ final class WindowDragger {
         if let window, let neighbors, !neighbors.isEmpty, let frame = window.currentFrame() {
             finishResizing(window, frame: frame, neighbors: neighbors)
         }
-        if let window, let target, let frame = window.currentFrame() {
+        if let window, let target, let frame = window.currentFrame(), let area = Self.screen(at: NSEvent.mouseLocation)?.visibleFrame {
             // Se espera a que la app termine su propio arrastre: si no, la volvería a dejar donde estaba.
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
-                AppWindow(WindowInfo(id: window.id, pid: window.pid, frame: frame))?.move(to: target)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { [windowManager] in
+                if let window = AppWindow(WindowInfo(id: window.id, pid: window.pid, frame: frame)) {
+                    windowManager.place(window, at: target, area: area)
+                }
             }
         }
         show(nil)

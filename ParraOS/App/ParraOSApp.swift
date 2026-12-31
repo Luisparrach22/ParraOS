@@ -10,6 +10,7 @@ struct ParraOSApp: App {
     private let notchController: NotchController
     private let menuBarController: MenuBarController
     private let clipboardWindowController: ClipboardWindowController
+    private let windowSuggestionController = WindowSuggestionController()
 
     init() {
         AppAppearance.applySaved()
@@ -17,6 +18,11 @@ struct ParraOSApp: App {
         menuBarController = MenuBarController(monitor: monitor, pomodoro: pomodoro, controls: controls)
         clipboardWindowController = ClipboardWindowController(clipboard: monitor.clipboard)
         connectShortcuts()
+
+        let windowSuggestionController = windowSuggestionController
+        controls.windowManager.suggest = { space, placed in
+            Task { await windowSuggestionController.suggest(for: space, besides: placed) }
+        }
     }
 
     /// Une cada atajo de teclado con lo que hace.

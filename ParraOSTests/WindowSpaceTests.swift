@@ -40,6 +40,15 @@ final class WindowSpaceTests: XCTestCase {
         XCTAssertEqual(WindowSpace.placed(in: area, windows: [loose, right, area, topLeft, right]), [topLeft, right])
     }
 
+    func testRestOfTheScreen() {
+        XCTAssertEqual(WindowSpace.rest(of: left, in: area), CGRect(x: 560, y: 0, width: 440, height: 800))
+        XCTAssertEqual(WindowSpace.rest(of: CGRect(x: 500, y: 0, width: 500, height: 800), in: area), CGRect(x: 0, y: 0, width: 500, height: 800))
+        // Un cuarto, la pantalla entera o el centro no dejan un lado libre.
+        XCTAssertNil(WindowSpace.rest(of: CGRect(x: 0, y: 400, width: 500, height: 400), in: area))
+        XCTAssertNil(WindowSpace.rest(of: area, in: area))
+        XCTAssertNil(WindowSpace.rest(of: CGRect(x: 200, y: 0, width: 300, height: 800), in: area))
+    }
+
     func testSideBySide() {
         XCTAssertTrue(WindowSpace.areSideBySide(left, CGRect(x: 562, y: 0, width: 438, height: 800)))
         XCTAssertFalse(WindowSpace.areSideBySide(CGRect(x: 562, y: 0, width: 438, height: 800), left))

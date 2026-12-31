@@ -52,6 +52,11 @@ struct AppWindow {
         change(size: frame.size)
     }
 
+    /// La pone delante de las demás ventanas de su app.
+    func focus() {
+        AXUIElementPerformAction(element, kAXRaiseAction as CFString)
+    }
+
     private func change(origin: CGPoint) {
         var origin = origin
         guard let value = AXValueCreate(.cgPoint, &origin) else { return }
