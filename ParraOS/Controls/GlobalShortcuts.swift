@@ -1,5 +1,5 @@
+import AppKit
 import Carbon.HIToolbox
-import Foundation
 import Observation
 
 /// Registra en macOS los atajos de la app, para que funcionen desde cualquier otra.
@@ -16,6 +16,21 @@ final class GlobalShortcuts {
 
     /// Qué hacer con cada acción. Lo rellena ParraOSApp al arrancar.
     @ObservationIgnored var handlers: [ShortcutAction: () -> Void] = [:]
+    /// Atajos de las zonas de ventana. Varias zonas pueden compartir uno, también con una acción de ventanas.
+    @ObservationIgnored var zoneShortcuts: [Shortcut] = [] {
+        didSet {
+            guard zoneShortcuts != oldValue else { return }
+            unregisterAll()
+            registerAll()
+        }
+    }
+    @ObservationIgnored var zoneHandler: ((Shortcut) -> Void)?
+    private(set) var failedZoneShortcuts: [Shortcut] = []
+
+    /// Botón de Preferencias que está esperando a que se pulse su atajo nuevo.
+    private(set) var recordingID: String?
+    @ObservationIgnored private var keyMonitor: Any?
+
     @ObservationIgnored private var hotKeys: [EventHotKeyRef] = []
     @ObservationIgnored private var eventHandler: EventHandlerRef?
 
@@ -41,12 +56,35 @@ final class GlobalShortcuts {
         registerAll()
     }
 
-    /// Deja libres los atajos mientras se graba uno nuevo: si no, macOS no dejaría que llegaran a la ventana.
-    func pause() {
+    // MARK: - Grabación de un atajo nuevo
+
+    /// Espera a que se pulse un atajo. Con ⌫ devuelve nil, para quitarlo, y con ⎋ se cancela.
+    func startRecording(_ id: String, change: @escaping (Shortcut?) -> Void) {
+        stopRecording()
+        recordingID = id
+        // Se dejan libres los atajos: si no, macOS no dejaría que llegaran a la ventana.
         unregisterAll()
+
+        keyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
+            if let shortcut = Shortcut(event: event) {
+                change(shortcut)
+                self?.stopRecording()
+            } else if Int(event.keyCode) == kVK_Delete {
+                change(nil)
+                self?.stopRecording()
+            } else if Int(event.keyCode) == kVK_Escape {
+                self?.stopRecording()
+            }
+            // Con nil la tecla no llega a la ventana.
+            return nil
+        }
     }
 
-    func resume() {
+    func stopRecording() {
+        guard let keyMonitor else { return }
+        NSEvent.removeMonitor(keyMonitor)
+        self.keyMonitor = nil
+        recordingID = nil
         unregisterAll()
         registerAll()
     }
@@ -56,17 +94,40 @@ final class GlobalShortcuts {
     private func registerAll() {
         failedActions = []
         for (index, action) in ShortcutAction.allCases.enumerated() {
-            guard let shortcut = shortcuts[action] else { continue }
-
-            var hotKey: EventHotKeyRef?
             // El id es la posición de la acción, para reconocerla cuando llegue el aviso.
-            let id = EventHotKeyID(signature: 0x5052_4F53, id: UInt32(index)) // "PROS"
-            let result = RegisterEventHotKey(UInt32(shortcut.keyCode), UInt32(shortcut.modifiers), id, GetApplicationEventTarget(), 0, &hotKey)
-            if result == noErr, let hotKey {
-                hotKeys.append(hotKey)
-            } else {
+            if let shortcut = shortcuts[action], !register(shortcut, id: index) {
                 failedActions.insert(action)
             }
+        }
+
+        failedZoneShortcuts = []
+        for (index, shortcut) in zoneShortcuts.enumerated() {
+            // macOS no deja registrar dos veces el mismo: si lo tiene una acción u otra zona ya está hecho.
+            guard !shortcuts.values.contains(shortcut), zoneShortcuts.firstIndex(of: shortcut) == index else { continue }
+            if !register(shortcut, id: ShortcutAction.allCases.count + index) {
+                failedZoneShortcuts.append(shortcut)
+            }
+        }
+    }
+
+    private func register(_ shortcut: Shortcut, id: Int) -> Bool {
+        var hotKey: EventHotKeyRef?
+        let hotKeyID = EventHotKeyID(signature: 0x5052_4F53, id: UInt32(id)) // "PROS"
+        let result = RegisterEventHotKey(UInt32(shortcut.keyCode), UInt32(shortcut.modifiers), hotKeyID, GetApplicationEventTarget(), 0, &hotKey)
+        guard result == noErr, let hotKey else { return false }
+        hotKeys.append(hotKey)
+        return true
+    }
+
+    /// Se ha pulsado el atajo registrado con ese id: primero van los de las acciones y después los de las zonas.
+    private func pressed(_ id: Int) {
+        let actions = ShortcutAction.allCases
+        let shortcut = id < actions.count ? shortcuts[actions[id]] : zoneShortcuts[id - actions.count]
+
+        if let shortcut, zoneShortcuts.contains(shortcut) {
+            zoneHandler?(shortcut)
+        } else {
+            handlers[actions[id]]?()
         }
     }
 
@@ -87,8 +148,7 @@ final class GlobalShortcuts {
             var id = EventHotKeyID()
             GetEventParameter(event, EventParamName(kEventParamDirectObject), EventParamType(typeEventHotKeyID), nil, MemoryLayout<EventHotKeyID>.size, nil, &id)
 
-            let action = ShortcutAction.allCases[Int(id.id)]
-            Unmanaged<GlobalShortcuts>.fromOpaque(pointer).takeUnretainedValue().handlers[action]?()
+            Unmanaged<GlobalShortcuts>.fromOpaque(pointer).takeUnretainedValue().pressed(Int(id.id))
             return noErr
         }, 1, &eventType, pointer, &eventHandler)
     }

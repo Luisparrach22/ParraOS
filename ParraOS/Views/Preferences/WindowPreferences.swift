@@ -1,8 +1,12 @@
 import SwiftUI
 
-/// Pestaña Ventanas: cómo se colocan al arrastrarlas.
+/// Pestaña Ventanas: cómo se colocan al arrastrarlas y las zonas propias.
 struct WindowPreferences: View {
     @Bindable var dragger: WindowDragger
+    let manager: WindowManager
+    let shortcuts: GlobalShortcuts
+
+    @State private var editedZone: WindowZone?
 
     var body: some View {
         Form {
@@ -22,8 +26,68 @@ struct WindowPreferences: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
             }
+
+            Section {
+                ForEach(manager.zones) { row($0) }
+                Button("Añadir zona…") {
+                    editedZone = WindowZone(name: "", x: 0, y: 0, width: 0.5, height: 1)
+                }
+            } header: {
+                Text("Zonas propias")
+            } footer: {
+                Text("También salen al arrastrar al borde que tocan. Si varias comparten atajo, cada pulsación pasa a la siguiente.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
         }
         .formStyle(.grouped)
+        .sheet(item: $editedZone) { zone in
+            let index = manager.zones.firstIndex { $0.id == zone.id }
+            ZoneEditor(zone: zone, isNew: index == nil) { newZone in
+                if let index {
+                    manager.zones[index] = newZone
+                } else {
+                    manager.zones.append(newZone)
+                }
+            }
+        }
+    }
+
+    private func row(_ zone: WindowZone) -> some View {
+        HStack {
+            VStack(alignment: .leading) {
+                Text(zone.name)
+                Text("\(WindowZone.text(from: zone.width)) × \(WindowZone.text(from: zone.height)) · \(zone.screens.name)")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                if let shortcut = zone.shortcut, shortcuts.failedZoneShortcuts.contains(shortcut), shortcuts.recordingID == nil {
+                    Text("Ya lo usa otra app")
+                        .font(.caption)
+                        .foregroundStyle(Color.appRed)
+                }
+            }
+            Spacer()
+            ShortcutButton(id: zone.id.uuidString, shortcut: zone.shortcut, shortcuts: shortcuts) { shortcut in
+                if let index = manager.zones.firstIndex(where: { $0.id == zone.id }) {
+                    manager.zones[index].shortcut = shortcut
+                }
+            }
+            Button {
+                editedZone = zone
+            } label: {
+                Image(systemName: "pencil")
+            }
+            .buttonStyle(.plain)
+            .help("Editar la zona")
+            Button {
+                manager.zones.removeAll { $0.id == zone.id }
+            } label: {
+                Image(systemName: "minus.circle.fill")
+            }
+            .buttonStyle(.plain)
+            .foregroundStyle(.secondary)
+            .help("Borrar la zona")
+        }
     }
 
     /// Ajuste de macOS "Arrastra las ventanas a los bordes de la pantalla". Si nunca se ha tocado, está activado.

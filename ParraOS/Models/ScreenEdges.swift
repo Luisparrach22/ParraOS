@@ -30,6 +30,10 @@ struct ScreenEdges: OptionSet {
         if point.y >= screen.maxY - vertical { insert(.top) }
     }
 
+    var isCorner: Bool {
+        [[.left, .top], [.right, .top], [.left, .bottom], [.right, .bottom]].contains(self)
+    }
+
     /// La mitad o el cuarto de la pantalla que corresponde a estos bordes.
     var position: WindowPosition? {
         switch self {

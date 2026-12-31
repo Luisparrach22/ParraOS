@@ -22,6 +22,7 @@ final class WindowDragger {
         didSet { UserDefaults.standard.set(needsShift, forKey: Self.needsShiftKey) }
     }
 
+    @ObservationIgnored private let windowManager: WindowManager
     @ObservationIgnored private var monitor: Any?
     @ObservationIgnored private lazy var preview = makePreview()
 
@@ -38,7 +39,8 @@ final class WindowDragger {
     /// Sitio donde se colocará al soltar.
     @ObservationIgnored private var target: CGRect?
 
-    init() {
+    init(windowManager: WindowManager) {
+        self.windowManager = windowManager
         updateMonitor()
     }
 
@@ -69,7 +71,7 @@ final class WindowDragger {
         // Se mira si la ventana ha cambiado solo cuando hace falta: la mayoría de arrastres son para
         // seleccionar texto o mover archivos.
         let usesCommand = modifiers.contains(.command)
-        let edgeTarget = modifiers.contains(.shift) == needsShift ? Self.target(at: point) : nil
+        let edgeTarget = modifiers.contains(.shift) == needsShift ? edgeFrame(at: point) : nil
         guard usesCommand || edgeTarget != nil, let (window, frame) = changedWindow() else {
             show(nil)
             return
@@ -115,13 +117,17 @@ final class WindowDragger {
     }
 
     /// Sitio que corresponde al borde donde está el cursor, o nil si no está en ninguno.
-    private static func target(at point: CGPoint) -> CGRect? {
-        guard let screen = NSScreen.screens.first(where: { NSMouseInRect(point, $0.frame, false) }) else { return nil }
-        return ScreenEdges(at: point, in: screen.frame).position?.frame(for: .zero, in: screen.visibleFrame)
+    private func edgeFrame(at point: CGPoint) -> CGRect? {
+        guard let screen = Self.screen(at: point) else { return nil }
+        return windowManager.dragFrame(at: point, screen: screen.frame, area: screen.visibleFrame)
+    }
+
+    private static func screen(at point: CGPoint) -> NSScreen? {
+        NSScreen.screens.first { NSMouseInRect(point, $0.frame, false) }
     }
 
     private func freeSpace(at point: CGPoint) -> CGRect? {
-        guard let area = NSScreen.screens.first(where: { NSMouseInRect(point, $0.frame, false) })?.visibleFrame else { return nil }
+        guard let area = Self.screen(at: point)?.visibleFrame else { return nil }
         let frames = windows.filter { $0.id != window?.id }.map(\.frame).filter { $0.intersects(area) }
         return WindowSpace.free(at: point, in: area, windows: frames)
     }
