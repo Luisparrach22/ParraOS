@@ -25,6 +25,29 @@ struct ControlsView: View {
             }
 
             HStack(spacing: 8) {
+                Image(systemName: "laptopcomputer")
+                    .foregroundStyle(.secondary)
+                    .frame(width: 16)
+                Text("Despierto con la tapa cerrada")
+                    .foregroundStyle(.secondary)
+                Spacer()
+                Toggle("Despierto con la tapa cerrada", isOn: Binding(
+                    get: { controls.lidSleepBlocker.isActive },
+                    set: { controls.lidSleepBlocker.change(to: $0) }
+                ))
+                .labelsHidden()
+                .toggleStyle(.switch)
+                .controlSize(.mini)
+            }
+            if controls.lidSleepBlocker.isActive {
+                Text("Cerrado gasta batería y se calienta más: no lo guardes en una funda.")
+                    .font(.caption)
+                    .foregroundStyle(Color.appAmber)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+
+            HStack(spacing: 8) {
                 Image(systemName: "keyboard")
                     .foregroundStyle(.secondary)
                     .frame(width: 16)

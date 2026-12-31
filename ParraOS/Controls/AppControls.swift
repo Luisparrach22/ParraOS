@@ -2,6 +2,7 @@
 @MainActor
 struct AppControls {
     let sleepBlocker = SleepBlocker()
+    let lidSleepBlocker = LidSleepBlocker()
     let screenDimmer = ScreenDimmer()
     let appBlocker = AppBlocker()
     let keyboardCleaner = KeyboardCleaner()
