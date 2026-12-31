@@ -29,6 +29,14 @@ struct Shortcut: Codable, Equatable {
         self.init(keyCode: keyCode, modifiers: modifiers, key: key)
     }
 
+    /// Dice si se siguen pulsando las teclas ⌃⌥⇧⌘ del atajo.
+    func isHeld(_ flags: NSEvent.ModifierFlags) -> Bool {
+        (modifiers & controlKey == 0 || flags.contains(.control))
+            && (modifiers & optionKey == 0 || flags.contains(.option))
+            && (modifiers & shiftKey == 0 || flags.contains(.shift))
+            && (modifiers & cmdKey == 0 || flags.contains(.command))
+    }
+
     /// Por ejemplo "⌃⌥P", en el orden que usa macOS.
     var text: String {
         var text = ""

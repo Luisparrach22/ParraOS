@@ -10,7 +10,16 @@ struct WindowInfo {
 
     /// Ventanas normales que se ven ahora, de delante a atrás.
     static func visible() -> [WindowInfo] {
-        let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[CFString: Any]] ?? []
+        read(.optionOnScreenOnly)
+    }
+
+    /// Todas las ventanas normales, también las que están en otros escritorios.
+    static func all() -> [WindowInfo] {
+        read(.optionAll)
+    }
+
+    private static func read(_ option: CGWindowListOption) -> [WindowInfo] {
+        let list = CGWindowListCopyWindowInfo([option, .excludeDesktopElements], kCGNullWindowID) as? [[CFString: Any]] ?? []
         return list.compactMap(WindowInfo.init)
     }
 

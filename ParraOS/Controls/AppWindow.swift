@@ -18,26 +18,33 @@ struct AppWindow {
 
     /// Busca en su app la ventana que está en ese sitio. Accesibilidad no usa el identificador del servidor de ventanas.
     init?(_ info: WindowInfo) {
-        var windows: CFTypeRef?
-        AXUIElementCopyAttributeValue(Self.appElement(info.pid), kAXWindowsAttribute as CFString, &windows)
-        let window = (windows as? [AXUIElement])?.map(AppWindow.init(element:)).first { $0.frame?.isClose(to: info.frame) == true }
-        guard let window else { return nil }
+        guard let window = Self.all(of: info.pid).first(where: { $0.frame?.isClose(to: info.frame) == true }) else { return nil }
         self = window
     }
 
+    /// Ventanas de la app en este escritorio, también las minimizadas y las ocultas.
+    static func all(of pid: pid_t) -> [AppWindow] {
+        var windows: CFTypeRef?
+        AXUIElementCopyAttributeValue(appElement(pid), kAXWindowsAttribute as CFString, &windows)
+        return (windows as? [AXUIElement] ?? []).map(AppWindow.init(element:))
+    }
+
     var title: String {
-        var title: CFTypeRef?
-        AXUIElementCopyAttributeValue(element, kAXTitleAttribute as CFString, &title)
-        return title as? String ?? ""
+        attribute(kAXTitleAttribute) as? String ?? ""
+    }
+
+    /// Las que no lo son, como los paneles de herramientas, no se eligen por separado.
+    var isStandard: Bool {
+        attribute(kAXSubroleAttribute) as? String == kAXStandardWindowSubrole
+    }
+
+    var isMinimized: Bool {
+        attribute(kAXMinimizedAttribute) as? Bool ?? false
     }
 
     /// En coordenadas de AppKit, con la Y hacia arriba.
     var frame: CGRect? {
-        var position: CFTypeRef?
-        var size: CFTypeRef?
-        AXUIElementCopyAttributeValue(element, kAXPositionAttribute as CFString, &position)
-        AXUIElementCopyAttributeValue(element, kAXSizeAttribute as CFString, &size)
-        guard let position, let size else { return nil }
+        guard let position = attribute(kAXPositionAttribute), let size = attribute(kAXSizeAttribute) else { return nil }
 
         var frame = CGRect.zero
         AXValueGetValue(position as! AXValue, .cgPoint, &frame.origin)
@@ -52,9 +59,25 @@ struct AppWindow {
         change(size: frame.size)
     }
 
-    /// La pone delante de las demás ventanas de su app.
+    /// La trae al frente, aunque esté minimizada o su app esté oculta.
     func focus() {
+        var pid: pid_t = 0
+        AXUIElementGetPid(element, &pid)
+        AXUIElementSetAttributeValue(element, kAXMinimizedAttribute as CFString, kCFBooleanFalse)
         AXUIElementPerformAction(element, kAXRaiseAction as CFString)
+        Self.activate(pid)
+    }
+
+    /// Activa la app. NSRunningApplication.activate no siempre funciona desde una app en segundo plano; con Accesibilidad sí.
+    static func activate(_ pid: pid_t) {
+        NSRunningApplication(processIdentifier: pid)?.unhide()
+        AXUIElementSetAttributeValue(appElement(pid), kAXFrontmostAttribute as CFString, kCFBooleanTrue)
+    }
+
+    private func attribute(_ name: String) -> CFTypeRef? {
+        var value: CFTypeRef?
+        AXUIElementCopyAttributeValue(element, name as CFString, &value)
+        return value
     }
 
     private func change(origin: CGPoint) {
@@ -70,8 +93,8 @@ struct AppWindow {
     }
 
     private static func appElement(_ pid: pid_t) -> AXUIElement {
-        // Si la app está colgada no se la espera más de un segundo.
-        AXUIElementSetMessagingTimeout(AXUIElementCreateSystemWide(), 1)
+        // Si la app está colgada no se la espera más de medio segundo.
+        AXUIElementSetMessagingTimeout(AXUIElementCreateSystemWide(), 0.5)
         return AXUIElementCreateApplication(pid)
     }
 }
