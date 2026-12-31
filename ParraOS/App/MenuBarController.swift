@@ -9,7 +9,7 @@ final class MenuBarController: NSObject, NSWindowDelegate {
     private let pomodoro: PomodoroTimer
     private let controls: AppControls
 
-    private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+    private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
     private let panel = MenuBarPanel(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: true)
     private var closeDate = Date.distantPast
     // Se crea la primera vez que se abre y después se reutiliza.
@@ -23,6 +23,9 @@ final class MenuBarController: NSObject, NSWindowDelegate {
 
         statusItem.button?.image = NSImage(named: "MenuBarIcon")
         statusItem.button?.toolTip = "ParraOS"
+        statusItem.button?.imagePosition = .imageLeading
+        // Todas las cifras del mismo ancho, para que el icono no se mueva cuando cambian.
+        statusItem.button?.font = .monospacedDigitSystemFont(ofSize: 12, weight: .regular)
         statusItem.button?.target = self
         statusItem.button?.action = #selector(iconClicked)
         // Por defecto el botón solo avisa del clic izquierdo.
@@ -34,6 +37,25 @@ final class MenuBarController: NSObject, NSWindowDelegate {
         panel.level = .statusBar
         panel.collectionBehavior = [.canJoinAllSpaces, .stationary, .fullScreenAuxiliary]
         panel.delegate = self
+
+        updateTitle()
+    }
+
+    /// Escribe junto al icono las métricas elegidas. Solo se repite cuando cambia alguna.
+    private func updateTitle() {
+        let title = withObservationTracking {
+            guard monitor.metricsEnabled, !monitor.menuBarMetrics.isEmpty else { return "" }
+            let stats = monitor.stats
+            return " " + monitor.menuBarMetrics.map { $0.text(stats) }.joined(separator: "  ")
+        } onChange: { [weak self] in
+            // Avisa justo antes del cambio: se espera a que el valor nuevo ya esté puesto.
+            Task { @MainActor in self?.updateTitle() }
+        }
+
+        // Cambiar el texto obliga a redibujar la barra de menú, aunque sea el mismo.
+        if statusItem.button?.title != title {
+            statusItem.button?.title = title
+        }
     }
 
     @objc private func iconClicked() {

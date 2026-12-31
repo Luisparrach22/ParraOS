@@ -25,6 +25,12 @@ enum Formatters {
         return String(format: "%.0f GB libres de %.0f GB", Double(free) / 1e9, Double(total) / 1e9)
     }
 
+    /// Solo el espacio libre, para la barra de menú, por ejemplo "156 GB".
+    static func freeDisk(_ free: Int64) -> String {
+        guard free > 0 else { return "—" }
+        return String(format: "%.0f GB", Double(free) / 1e9)
+    }
+
     /// Velocidad de red: en kB/s por debajo de 1 MB/s y en MB/s por encima, por ejemplo "350 kB/s".
     static func speed(_ bytesPerSecond: Double) -> String {
         if bytesPerSecond < 1_000_000 {

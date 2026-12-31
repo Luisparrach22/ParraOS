@@ -5,11 +5,12 @@ import Observation
 /// Es el único sitio de la app que se repite cada segundo; las vistas solo observan sus datos.
 /// Por eso también revisa el portapapeles, en vez de tener otro temporizador para él.
 /// Las métricas solo se leen mientras alguna vista las muestra (panel de la barra o notch desplegado),
-/// para ahorrar batería. La música se lee siempre porque el notch recogido la necesita.
+/// para ahorrar batería. Con todo cerrado solo se leen las elegidas para la barra de menú. La música se lee siempre porque el notch recogido la necesita.
 @Observable
 final class SystemMonitor {
     static let metricsEnabledKey = "metricsEnabled"
     static let refreshSecondsKey = "refreshSeconds"
+    static let menuBarMetricsKey = "menuBarMetrics"
 
     private(set) var stats = SystemStats()
     /// Canción que suena en Música, o nil si no suena nada.
@@ -23,6 +24,10 @@ final class SystemMonitor {
     /// Segundos entre dos lecturas de las métricas.
     var refreshSeconds = UserDefaults.standard.object(forKey: refreshSecondsKey) as? Int ?? 1 {
         didSet { UserDefaults.standard.set(refreshSeconds, forKey: Self.refreshSecondsKey) }
+    }
+    /// Métricas elegidas para la barra de menú. Se leen siempre, aunque el panel esté cerrado.
+    var menuBarMetrics = (UserDefaults.standard.stringArray(forKey: menuBarMetricsKey) ?? []).compactMap(MenuBarMetric.init) {
+        didSet { UserDefaults.standard.set(menuBarMetrics.map(\.rawValue), forKey: Self.menuBarMetricsKey) }
     }
 
     private let cpuReader = CPUReader()
@@ -75,36 +80,46 @@ final class SystemMonitor {
 
         clipboard.update()
 
-        guard openViews > 0, metricsEnabled else { return }
+        guard metricsEnabled, openViews > 0 || !menuBarMetrics.isEmpty else { return }
         secondsSinceLastRead += 1
         if secondsSinceLastRead >= refreshSeconds {
             readStats()
         }
     }
 
+    /// Con alguna vista abierta lee todo; si no, solo lo que se ve en la barra de menú.
     private func readStats() {
         secondsSinceLastRead = 0
+        let readsAll = openViews > 0
 
-        var newStats = SystemStats()
-        let cpu = cpuReader.readUsage()
-        newStats.cpuUsage = cpu.total
-        newStats.coreUsages = cpu.cores
-        newStats.memoryUsed = memoryReader.readUsedMemory()
-        newStats.memoryTotal = memoryReader.totalMemory
-        newStats.gpuUsage = gpuReader.readUsage()
-
-        let diskSpace = diskReader.readSpace()
-        newStats.diskFree = diskSpace.free
-        newStats.diskTotal = diskSpace.total
-
-        let networkSpeed = networkReader.readSpeed()
-        newStats.networkDownloadSpeed = networkSpeed.download
-        newStats.networkUploadSpeed = networkSpeed.upload
-
-        let temperatures = temperatureReader.readTemperatures()
-        newStats.chipTemperature = temperatures.chip
-        newStats.batteryTemperature = temperatures.battery
-
+        var newStats = stats
+        if readsAll || menuBarMetrics.contains(.cpu) {
+            let cpu = cpuReader.readUsage()
+            newStats.cpuUsage = cpu.total
+            newStats.coreUsages = cpu.cores
+        }
+        if readsAll || menuBarMetrics.contains(.memory) {
+            newStats.memoryUsed = memoryReader.readUsedMemory()
+            newStats.memoryTotal = memoryReader.totalMemory
+        }
+        if readsAll || menuBarMetrics.contains(.gpu) {
+            newStats.gpuUsage = gpuReader.readUsage()
+        }
+        if readsAll || menuBarMetrics.contains(.disk) {
+            let diskSpace = diskReader.readSpace()
+            newStats.diskFree = diskSpace.free
+            newStats.diskTotal = diskSpace.total
+        }
+        if readsAll || menuBarMetrics.contains(.temperature) {
+            let temperatures = temperatureReader.readTemperatures()
+            newStats.chipTemperature = temperatures.chip
+            newStats.batteryTemperature = temperatures.battery
+        }
+        if readsAll {
+            let networkSpeed = networkReader.readSpeed()
+            newStats.networkDownloadSpeed = networkSpeed.download
+            newStats.networkUploadSpeed = networkSpeed.upload
+        }
         stats = newStats
     }
 }
