@@ -84,11 +84,14 @@ Hay que volver a ejecutarlo cada vez que se añadan o se borren archivos, o se c
    - Con dos ventanas pegadas, al cambiar el ancho de una con `⌘` se ajusta también la otra.
    - Al colocar una a la izquierda o a la derecha sale la lista de las demás, para elegir la del otro lado.
    - En Preferencias → Ventanas se definen zonas propias (`0.4`, `25%` o `1/3`) con su atajo y sus pantallas.
-9. **Mover archivos**: con archivos seleccionados en el Finder, `⌃⌥M` pide una carpeta y los mueve en segundo plano.
+9. **Selector de ventanas**: `⌥⇥` abre la lista de todas las ventanas; con `⇥` se avanza y al soltar `⌥` se pasa a la
+   elegida. `Q` cierra su app y `→` enseña sus pestañas. Con `⌥S` se busca por título, también entre las pestañas de
+   Safari y otras apps, y se elige con `↩`.
+10. **Mover archivos**: con archivos seleccionados en el Finder, `⌃⌥M` pide una carpeta y los mueve en segundo plano.
    Si ya existe uno con el mismo nombre, pregunta. La primera vez macOS pide permiso para controlar el Finder.
-10. **Limpieza de disco**: en Preferencias → Limpieza se analizan las cachés, los registros y las rutas que se añadan,
+11. **Limpieza de disco**: en Preferencias → Limpieza se analizan las cachés, los registros y las rutas que se añadan,
     y lo elegido se mueve a la Papelera. No admite carpetas del sistema ni otras demasiado generales, como Documentos.
-11. **Preferencias**: abrir la app al iniciar sesión, duración del pomodoro, modo claro u oscuro, transparencia del
+12. **Preferencias**: abrir la app al iniciar sesión, duración del pomodoro, modo claro u oscuro, transparencia del
    panel, frecuencia de las métricas (o apagarlas), métricas que se ven en
    la barra de menú, portapapeles (tamaño, apps excluidas y si se conserva al cerrar la app), atajos de teclado y
    apps que no se deben abrir.
@@ -106,7 +109,8 @@ ParraOS/
 ├── project.yml          → configuración del proyecto para XcodeGen
 ├── ParraOS/
 │   ├── App/             → punto de entrada (ParraOSApp), MenuBarController (icono de la barra, panel y menú),
-│   │                      ClipboardWindowController, WindowSuggestionController (ventana para el hueco) y FloatingPanel (la ventana sin bordes que usan los paneles)
+│   │                      ClipboardWindowController, WindowSuggestionController (ventana para el hueco),
+│   │                      WindowSwitcherController (selector) y FloatingPanel (la ventana sin bordes que usan los paneles)
 │   ├── Models/          → SystemStats (métricas), NowPlaying (canción que suena), ClipboardItem, ventanas y zonas, atajos y ajustes
 │   ├── Monitor/         → SystemMonitor (temporizador de 1 s) y un lector por recurso, música y portapapeles incluidos
 │   ├── Notch/           → NotchController: notch recogido/desplegado con DynamicNotchKit
@@ -115,9 +119,10 @@ ParraOS/
 │   │                      KeyboardCleaner (bloqueo del teclado), DiskCleaner y CleanPath (limpieza de disco y sus
 │   │                      rutas), FinderMover (mover archivos) y GlobalShortcuts (atajos). Paster pega en la app
 │   │                      activa. WindowManager coloca ventanas, WindowDragger las del ratón, WindowSpace calcula
-│   │                      los huecos y AppWindow mueve la ventana de otra app
+│   │                      los huecos, AppWindow mueve la ventana de otra app y WindowSwitcher y WindowTab leen las
+│   │                      ventanas y pestañas del selector
 │   ├── Views/           → MenuBarView, ClipboardWindowView, KeyboardCleaningView, FileMoveView,
-│   │                      WindowSuggestionView, NotchView (desplegado) y NotchCompactViews (recogido)
+│   │                      WindowSuggestionView, WindowSwitcherView, NotchView (desplegado) y NotchCompactViews (recogido)
 │   │   ├── Preferences/ → PreferencesView y una vista por pestaña
 │   │   └── Components/  → vistas reutilizables (MetricView, GaugeView, CoresView, ControlsView, MusicView, ArtworkView,
 │   │                      PomodoroView, ClipboardView, ClipboardImage)
@@ -161,6 +166,7 @@ Las métricas de la barra de menú se actualizan cada 5 segundos como mínimo: l
 macOS gasta un 1,7 % en redibujar el texto si cambia cada segundo. Con CPU y temperatura a la vista: **~0,7 % de CPU**.
 Colocar ventanas con el ratón no gasta nada en reposo: macOS solo avisa mientras se arrastra algo. Las posiciones se
 leen del servidor de ventanas (~0,3 ms) y no de cada app, y solo con el cursor en un borde o con `⌘` pulsada.
+El selector lee las ventanas al abrirlo, y las pestañas solo al buscar o al desplegarlas: cerrado no gasta nada.
 Las imágenes copiadas ocupan como mucho 100 MB de memoria; al pasarse, se quitan las más antiguas.
 
 ## Limitaciones conocidas
@@ -195,6 +201,9 @@ Las imágenes copiadas ocupan como mucho 100 MB de memoria; al pasarse, se quita
   Preferencias → Atajos.
 - **Ventanas:** macOS también coloca ventanas al arrastrarlas a los bordes. Para que no se mezclen, conviene desactivarlo
   en Ajustes del Sistema → Escritorio y Dock. Cambiar dos a la vez solo funciona con ventanas una al lado de la otra.
+- **Selector de ventanas:** de otros escritorios solo sale el nombre de la app, porque macOS no da sus ventanas. Las
+  pestañas se leen con Accesibilidad: no funciona con apps que las dibujan como una página web, como VS Code. Si en
+  alguna tarda, se puede excluir en Preferencias → Ventanas.
 - **Tapa cerrada:** usa una llamada de macOS (`kPMSetClamshellSleepState`) que Apple casi no documenta. Se quita al
   desactivarla, al cerrar la app o al reiniciar. Con la tapa cerrada el Mac se calienta más y gasta batería.
 - **Limpieza del teclado:** el botón de encendido no se puede bloquear.

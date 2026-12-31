@@ -70,17 +70,16 @@ Muchos casos o APIs difíciles del sistema.
 | ✅ [#28](https://github.com/Luisparrach22/ParraOS/issues/28) | Encajar una ventana en el espacio libre | Al arrastrar con ⌘, la ventana ocupa el espacio que queda libre bajo el cursor. Con Ctrl+Espacio, la ventana activa se ajusta a una de las ya colocadas. | [#25](https://github.com/Luisparrach22/ParraOS/issues/25) |
 | ✅ [#29](https://github.com/Luisparrach22/ParraOS/issues/29) | Cambiar el tamaño de dos ventanas a la vez | Con dos ventanas juntas, al cambiar el tamaño de una con ⌘ pulsada se ajusta también la otra. | [#20](https://github.com/Luisparrach22/ParraOS/issues/20) |
 | [#30](https://github.com/Luisparrach22/ParraOS/issues/30) | Colocar varias ventanas de una vez | Desde la versión 26.9.1, One Menu coloca varias ventanas a la vez. La web no da más detalles, así que hay que concretar el funcionamiento. | [#26](https://github.com/Luisparrach22/ParraOS/issues/26) |
-| [#31](https://github.com/Luisparrach22/ParraOS/issues/31) | Selector de ventanas con Alt+Tab | Alt+Tab recorre todas las ventanas abiertas, no solo las apps. Al soltar se pasa a la elegida, y Q cierra su app. | [#12](https://github.com/Luisparrach22/ParraOS/issues/12) |
-| [#32](https://github.com/Luisparrach22/ParraOS/issues/32) | Buscar ventanas y pestañas | Alt+S abre el selector con un buscador que también encuentra pestañas del navegador y de otras apps. Las flechas despliegan las pestañas de una ventana. | [#31](https://github.com/Luisparrach22/ParraOS/issues/31) |
+| ✅ [#31](https://github.com/Luisparrach22/ParraOS/issues/31) | Selector de ventanas con Alt+Tab | Alt+Tab recorre todas las ventanas abiertas, no solo las apps. Al soltar se pasa a la elegida, y Q cierra su app. | [#12](https://github.com/Luisparrach22/ParraOS/issues/12) |
+| ✅ [#32](https://github.com/Luisparrach22/ParraOS/issues/32) | Buscar ventanas y pestañas | Alt+S abre el selector con un buscador que también encuentra pestañas del navegador y de otras apps. Las flechas despliegan las pestañas de una ventana. | [#31](https://github.com/Luisparrach22/ParraOS/issues/31) |
 | [#33](https://github.com/Luisparrach22/ParraOS/issues/33) | Ventana de monitorización con procesos | Al pulsar el medidor de CPU o de RAM se abre una ventana con el consumo de cada proceso y su historial. Los procesos hijos se suman a su app. | [#12](https://github.com/Luisparrach22/ParraOS/issues/12) |
 | [#34](https://github.com/Luisparrach22/ParraOS/issues/34) | Cambiar de escritorio más rápido | Acelera la animación al cambiar de Space, con velocidad configurable. One Menu lo ofrece desde macOS 26.6. | [#1](https://github.com/Luisparrach22/ParraOS/issues/1) |
 
 ## Por dónde seguir
 
-1. **Selector con Alt+Tab** ([#31](https://github.com/Luisparrach22/ParraOS/issues/31)) y después su **buscador de ventanas y pestañas** ([#32](https://github.com/Luisparrach22/ParraOS/issues/32)).
-2. **Ventana con procesos** ([#33](https://github.com/Luisparrach22/ParraOS/issues/33)).
-3. **Colocar varias ventanas de una vez** ([#30](https://github.com/Luisparrach22/ParraOS/issues/30)), cuando se decida cómo tiene que funcionar.
-4. **Cambiar de escritorio más rápido** ([#34](https://github.com/Luisparrach22/ParraOS/issues/34)), que puede no ser viable.
+1. **Ventana con procesos** ([#33](https://github.com/Luisparrach22/ParraOS/issues/33)).
+2. **Colocar varias ventanas de una vez** ([#30](https://github.com/Luisparrach22/ParraOS/issues/30)), cuando se decida cómo tiene que funcionar.
+3. **Cambiar de escritorio más rápido** ([#34](https://github.com/Luisparrach22/ParraOS/issues/34)), que puede no ser viable.
 
 La opción de la tapa cerrada ([#24](https://github.com/Luisparrach22/ParraOS/issues/24)) está hecha, a falta de probarla cerrando la tapa.
 
