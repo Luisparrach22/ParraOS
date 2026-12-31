@@ -12,6 +12,12 @@ struct ClipboardPreferences: View {
                 }
             }
 
+            Picker("Tecla para pegar como texto plano", selection: $clipboard.plainTextKey) {
+                ForEach("ABCDEFGHIJKLMNOPQRSTUVWXYZ".map(String.init), id: \.self) { key in
+                    Text(key).tag(key)
+                }
+            }
+
             Section {
                 AppListView(apps: $clipboard.excludedApps)
             } header: {

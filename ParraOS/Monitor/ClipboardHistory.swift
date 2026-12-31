@@ -6,6 +6,7 @@ import Observation
 final class ClipboardHistory {
     static let limitKey = "clipboardLimit"
     static let excludedAppsKey = "clipboardExcludedApps"
+    static let plainTextKeyKey = "clipboardPlainTextKey"
     /// Memoria máxima para todas las imágenes juntas: 100 MB.
     static let maximumImageBytes = 100_000_000
 
@@ -21,6 +22,10 @@ final class ClipboardHistory {
     /// Identificadores de las apps de las que no se guarda nada.
     var excludedApps = UserDefaults.standard.stringArray(forKey: excludedAppsKey) ?? [] {
         didSet { UserDefaults.standard.set(excludedApps, forKey: Self.excludedAppsKey) }
+    }
+    /// Tecla que pega como texto plano en la ventana del portapapeles.
+    var plainTextKey = UserDefaults.standard.string(forKey: plainTextKeyKey) ?? "P" {
+        didSet { UserDefaults.standard.set(plainTextKey, forKey: Self.plainTextKeyKey) }
     }
     /// macOS pide permiso para leer lo que copian otras apps y no está concedido.
     private(set) var needsPermission = false

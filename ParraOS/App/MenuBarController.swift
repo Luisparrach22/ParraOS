@@ -10,7 +10,7 @@ final class MenuBarController: NSObject, NSWindowDelegate {
     private let controls: AppControls
 
     private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-    private let panel = MenuBarPanel(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: true)
+    private let panel = FloatingPanel()
     private var closeDate = Date.distantPast
     // Se crea la primera vez que se abre y después se reutiliza.
     private lazy var preferencesWindow = makePreferencesWindow()
@@ -31,11 +31,6 @@ final class MenuBarController: NSObject, NSWindowDelegate {
         // Por defecto el botón solo avisa del clic izquierdo.
         statusItem.button?.sendAction(on: [.leftMouseDown, .rightMouseDown])
 
-        panel.backgroundColor = .clear
-        panel.isOpaque = false
-        panel.hasShadow = false
-        panel.level = .statusBar
-        panel.collectionBehavior = [.canJoinAllSpaces, .stationary, .fullScreenAuxiliary]
         panel.delegate = self
 
         updateTitle()
@@ -149,9 +144,4 @@ final class MenuBarController: NSObject, NSWindowDelegate {
         window.center()
         return window
     }
-}
-
-/// Una ventana sin bordes no recibe el foco por defecto, y sin él no se sabría cuándo se pulsa fuera.
-private final class MenuBarPanel: NSPanel {
-    override var canBecomeKey: Bool { true }
 }
