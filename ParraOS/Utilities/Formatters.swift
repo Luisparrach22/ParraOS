@@ -31,6 +31,11 @@ enum Formatters {
         return String(format: "%.0f GB", Double(free) / 1e9)
     }
 
+    /// Tamaño de archivos, igual que el Finder, por ejemplo "1,2 GB".
+    static func fileSize(_ bytes: Int64) -> String {
+        bytes.formatted(.byteCount(style: .file))
+    }
+
     /// Velocidad de red: en kB/s por debajo de 1 MB/s y en MB/s por encima, por ejemplo "350 kB/s".
     static func speed(_ bytesPerSecond: Double) -> String {
         if bytesPerSecond < 1_000_000 {

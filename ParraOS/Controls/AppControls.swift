@@ -5,5 +5,6 @@ struct AppControls {
     let screenDimmer = ScreenDimmer()
     let appBlocker = AppBlocker()
     let keyboardCleaner = KeyboardCleaner()
+    let diskCleaner = DiskCleaner()
     let shortcuts = GlobalShortcuts()
 }
