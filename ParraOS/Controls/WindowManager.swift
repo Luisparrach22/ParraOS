@@ -6,13 +6,22 @@ import Observation
 @Observable
 final class WindowManager {
     static let zonesKey = "windowZones"
+    static let layoutsKey = "windowLayouts"
     static let suggestionsDisabledKey = "windowSuggestionsDisabled"
 
     /// Zonas definidas por el usuario.
     var zones: [WindowZone] {
         didSet {
             UserDefaults.standard.set(try? JSONEncoder().encode(zones), forKey: Self.zonesKey)
-            shortcuts.zoneShortcuts = zones.compactMap(\.shortcut)
+            updateShortcuts()
+        }
+    }
+
+    /// Distribuciones guardadas por el usuario.
+    var layouts: [WindowLayout] {
+        didSet {
+            UserDefaults.standard.set(try? JSONEncoder().encode(layouts), forKey: Self.layoutsKey)
+            updateShortcuts()
         }
     }
 
@@ -33,8 +42,22 @@ final class WindowManager {
         let data = UserDefaults.standard.data(forKey: Self.zonesKey) ?? Data()
         zones = (try? JSONDecoder().decode([WindowZone].self, from: data)) ?? []
 
-        shortcuts.zoneShortcuts = zones.compactMap(\.shortcut)
-        shortcuts.zoneHandler = { [weak self] in self?.moveActive(toZonesOf: $0) }
+        let layoutsData = UserDefaults.standard.data(forKey: Self.layoutsKey) ?? Data()
+        layouts = (try? JSONDecoder().decode([WindowLayout].self, from: layoutsData)) ?? []
+
+        updateShortcuts()
+        shortcuts.zoneHandler = { [weak self] shortcut in
+            guard let self else { return }
+            if let layout = layouts.first(where: { $0.shortcut == shortcut }) {
+                apply(layout)
+            } else {
+                moveActive(toZonesOf: shortcut)
+            }
+        }
+    }
+
+    private func updateShortcuts() {
+        shortcuts.zoneShortcuts = zones.compactMap(\.shortcut) + layouts.compactMap(\.shortcut)
     }
 
     /// Coloca la ventana que se está usando.
@@ -106,14 +129,60 @@ final class WindowManager {
         return zone?.frame(in: area) ?? position.frame(for: .zero, in: area)
     }
 
+    // MARK: - Distribuciones
+
+    /// Guarda dónde está ahora cada ventana que se ve. Va con un atajo y no en Preferencias porque, con el
+    /// Organizador visual, abrir Preferencias aparta las demás ventanas. El sonido confirma que se ha guardado.
+    func saveLayout() async {
+        guard Accessibility.request() else { return }
+        let screens = Self.screens()
+        // En segundo plano, porque hay que preguntar a cada app.
+        let windows = await Task.detached(priority: .userInitiated) { Self.readWindows(screens: screens) }.value
+        guard !windows.isEmpty else {
+            NSSound.beep()
+            return
+        }
+        layouts.append(WindowLayout(name: "Distribución \(layouts.count + 1)", windows: windows))
+        NSSound(named: "Pop")?.play()
+    }
+
+    /// Coloca las ventanas de las apps que estén abiertas. Las demás apps no se abren.
+    func apply(_ layout: WindowLayout) {
+        guard Accessibility.request() else { return }
+        let screens = Self.screens()
+        Task.detached(priority: .userInitiated) {
+            for (app, places) in layout.windowsByApp {
+                guard let pid = NSRunningApplication.runningApplications(withBundleIdentifier: app).first?.processIdentifier else { continue }
+                // Si la app tiene varias se reparten en orden, de delante a atrás. Las que sobran se quedan donde están.
+                for (window, place) in zip(AppWindow.all(of: pid).filter(\.isSelectable), places) {
+                    window.move(to: place.frame(in: screens))
+                }
+            }
+        }
+    }
+
+    private static func screens() -> [LayoutScreen] {
+        NSScreen.screens.map { LayoutScreen(name: $0.localizedName, frame: $0.frame, area: $0.visibleFrame) }
+    }
+
+    private nonisolated static func readWindows(screens: [LayoutScreen]) -> [LayoutWindow] {
+        // Fuera quedan las ventanas de ParraOS, que solo se abren un momento.
+        WindowInfo.visible().filter { $0.pid != getpid() }.compactMap { info in
+            guard let app = NSRunningApplication(processIdentifier: info.pid), let id = app.bundleIdentifier,
+                  let screen = screens.max(by: { overlap($0.frame, info.frame) < overlap($1.frame, info.frame) }),
+                  AppWindow(info)?.isSelectable == true else { return nil }
+            return LayoutWindow(app: id, appName: app.localizedName ?? id, frame: info.frame, screen: screen)
+        }
+    }
+
     /// La ventana que se está usando, su marco y la pantalla donde está la mayor parte de ella.
     private func activeWindow() -> (AppWindow, CGRect, NSScreen)? {
         guard Accessibility.request(), let window = AppWindow.active(), let frame = window.frame else { return nil }
-        let screen = NSScreen.screens.max { overlap($0.frame, frame) < overlap($1.frame, frame) }
+        let screen = NSScreen.screens.max { Self.overlap($0.frame, frame) < Self.overlap($1.frame, frame) }
         return screen.map { (window, frame, $0) }
     }
 
-    private func overlap(_ screen: CGRect, _ window: CGRect) -> CGFloat {
+    private nonisolated static func overlap(_ screen: CGRect, _ window: CGRect) -> CGFloat {
         let common = screen.intersection(window)
         return common.width * common.height
     }

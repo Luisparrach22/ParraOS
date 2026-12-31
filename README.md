@@ -84,6 +84,8 @@ Hay que volver a ejecutarlo cada vez que se añadan o se borren archivos, o se c
    - Con dos ventanas pegadas, al cambiar el ancho de una con `⌘` se ajusta también la otra.
    - Al colocar una a la izquierda o a la derecha sale la lista de las demás, para elegir la del otro lado.
    - En Preferencias → Ventanas se definen zonas propias (`0.4`, `25%` o `1/3`) con su atajo y sus pantallas.
+   - `⌃⌥G` guarda el sitio de todas las ventanas que se ven. En Preferencias → Ventanas se le pone nombre y un atajo para
+     recuperarlo.
 9. **Selector de ventanas**: `⌥⇥` abre la lista de todas las ventanas; con `⇥` se avanza y al soltar `⌥` se pasa a la
    elegida. `Q` cierra su app y `→` enseña sus pestañas. Con `⌥S` se busca por título, también entre las pestañas de
    Safari y otras apps, y se elige con `↩`.
@@ -209,6 +211,8 @@ Las imágenes copiadas ocupan como mucho 100 MB de memoria; al pasarse, se quita
   Preferencias → Atajos.
 - **Ventanas:** macOS también coloca ventanas al arrastrarlas a los bordes. Para que no se mezclen, conviene desactivarlo
   en Ajustes del Sistema → Escritorio y Dock. Cambiar dos a la vez solo funciona con ventanas una al lado de la otra.
+- **Distribuciones:** al recuperarlas no se abren las apps cerradas. Si una app tiene varias ventanas se colocan en orden,
+  de delante a atrás, así que pueden intercambiarse. Con el Organizador visual solo se guardan las del grupo que se ve.
 - **Selector de ventanas:** de otros escritorios solo sale el nombre de la app, porque macOS no da sus ventanas. Las
   pestañas se leen con Accesibilidad: no funciona con apps que las dibujan como una página web, como VS Code. Si en
   alguna tarda, se puede excluir en Preferencias → Ventanas.
