@@ -54,7 +54,7 @@ Hay que volver a ejecutarlo cada vez que se añadan o se borren archivos, o se c
 3. Aparecerá el icono de ParraOS en la barra de menú, junto a la batería. Al pulsarlo se abre el panel
    con las métricas. Los medidores de CPU, GPU y RAM se ven en verde, en ámbar desde el 50 % y en rojo
    desde el 80 %. Con clic derecho en el icono sale el menú para abrir las
-   Preferencias (por ahora, la duración del pomodoro) y para cerrar la app.
+   Preferencias (abrir la app al iniciar sesión y la duración del pomodoro) y para cerrar la app.
 4. **Notch**, como la Dynamic Island del iPhone:
    - Recogido: si suena música en la app Música, se ven la carátula a la izquierda y unas barras de
      sonido a la derecha. Sin música, el notch se ve normal.
@@ -141,6 +141,8 @@ notch recogido necesita, y el portapapeles. Con todo cerrado, el consumo baja de
 - **Notch en monitores externos:** como no tienen notch, no se ve nada hasta pasar el cursor por el
   centro de la parte de arriba de la pantalla; entonces se despliega igual que en el MacBook y al
   quitar el cursor se esconde. Esa zona (300 pt de ancho) tapa los clics de la barra de menú que caigan debajo.
+- **Abrir al iniciar sesión:** hay que activarlo con la app en Aplicaciones. Si se activa ejecutándola desde Xcode,
+  macOS apunta la copia de compilación.
 - **Pomodoro y n8n:** si n8n está cerrado al terminar la concentración, ese pomodoro no se apunta.
 - **Portapapeles:** solo guarda texto, no imágenes ni archivos, y se borra al cerrar la app. Descarta lo que los
   gestores de contraseñas marcan como secreto. Si se copian dos textos en menos de un segundo, solo guarda el último.
