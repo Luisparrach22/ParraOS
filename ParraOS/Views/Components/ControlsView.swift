@@ -5,6 +5,8 @@ struct ControlsView: View {
     let controls: AppControls
 
     var body: some View {
+        @Bindable var screenDimmer = controls.screenDimmer
+
         VStack(spacing: 8) {
             HStack(spacing: 8) {
                 Image(systemName: controls.sleepBlocker.isActive ? "cup.and.saucer.fill" : "cup.and.saucer")
@@ -20,6 +22,19 @@ struct ControlsView: View {
                 .labelsHidden()
                 .toggleStyle(.switch)
                 .controlSize(.mini)
+            }
+
+            if !screenDimmer.externalScreens.isEmpty {
+                HStack(spacing: 8) {
+                    Image(systemName: "sun.max")
+                        .foregroundStyle(.secondary)
+                        .frame(width: 16)
+                    Text("Monitores")
+                        .foregroundStyle(.secondary)
+                    Slider(value: $screenDimmer.brightness, in: ScreenDimmer.minimumBrightness...1)
+                        .controlSize(.mini)
+                }
+                .help("Brillo de los monitores externos")
             }
         }
     }
