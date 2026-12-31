@@ -2,7 +2,7 @@ import Carbon.HIToolbox
 
 /// Acciones que se pueden lanzar con un atajo desde cualquier app.
 enum ShortcutAction: String, CaseIterable {
-    case openPanel, openClipboard, pastePlainText, dimMore, dimLess
+    case openPanel, openClipboard, pastePlainText, dimMore, dimLess, moveFiles
     case windowLeft, windowRight, windowFull, windowTopLeft, windowTopRight, windowBottomLeft, windowBottomRight
     case windowCenter, windowWidescreen
 
@@ -13,6 +13,7 @@ enum ShortcutAction: String, CaseIterable {
         case .pastePlainText: "Pegar lo último como texto plano"
         case .dimMore: "Bajar el brillo de los monitores"
         case .dimLess: "Subir el brillo de los monitores"
+        case .moveFiles: "Mover los archivos del Finder"
         case .windowLeft: "Mitad izquierda"
         case .windowRight: "Mitad derecha"
         case .windowFull: "Pantalla completa"
@@ -32,6 +33,7 @@ enum ShortcutAction: String, CaseIterable {
         case .openClipboard: Shortcut(keyCode: kVK_ANSI_V, modifiers: shiftKey | cmdKey, key: "V")
         case .pastePlainText: Shortcut(keyCode: kVK_ANSI_V, modifiers: controlKey, key: "V")
         case .dimMore, .dimLess: nil
+        case .moveFiles: Shortcut(keyCode: kVK_ANSI_M, modifiers: controlKey | optionKey, key: "M")
         case .windowLeft: Shortcut(keyCode: kVK_LeftArrow, modifiers: controlKey | optionKey, key: "←")
         case .windowRight: Shortcut(keyCode: kVK_RightArrow, modifiers: controlKey | optionKey, key: "→")
         case .windowFull: Shortcut(keyCode: kVK_UpArrow, modifiers: controlKey | optionKey, key: "↑")
@@ -56,7 +58,7 @@ enum ShortcutAction: String, CaseIterable {
         case .windowBottomRight: .bottomRight
         case .windowCenter: .center
         case .windowWidescreen: .widescreen
-        case .openPanel, .openClipboard, .pastePlainText, .dimMore, .dimLess: nil
+        case .openPanel, .openClipboard, .pastePlainText, .dimMore, .dimLess, .moveFiles: nil
         }
     }
 }

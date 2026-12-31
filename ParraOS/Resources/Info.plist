@@ -23,6 +23,6 @@
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSAppleEventsUsageDescription</key>
-	<string>ParraOS muestra en el notch la canción que suena en Música y permite controlarla.</string>
+	<string>ParraOS controla la canción que suena en Música y mueve los archivos seleccionados en el Finder.</string>
 </dict>
 </plist>

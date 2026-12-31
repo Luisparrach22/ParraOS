@@ -6,5 +6,6 @@ struct AppControls {
     let appBlocker = AppBlocker()
     let keyboardCleaner = KeyboardCleaner()
     let diskCleaner = DiskCleaner()
+    let finderMover = FinderMover()
     let shortcuts = GlobalShortcuts()
 }

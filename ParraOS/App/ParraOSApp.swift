@@ -24,13 +24,15 @@ struct ParraOSApp: App {
         let menuBarController = menuBarController
         let clipboardWindowController = clipboardWindowController
         let screenDimmer = controls.screenDimmer
+        let finderMover = controls.finderMover
 
         controls.shortcuts.handlers = [
             .openPanel: { menuBarController.togglePanel() },
             .openClipboard: { clipboardWindowController.toggle() },
             .pastePlainText: { clipboardWindowController.pasteLastAsPlainText() },
             .dimMore: { screenDimmer.changeBrightness(by: -0.1) },
-            .dimLess: { screenDimmer.changeBrightness(by: 0.1) }
+            .dimLess: { screenDimmer.changeBrightness(by: 0.1) },
+            .moveFiles: { finderMover.start() }
         ]
         for action in ShortcutAction.allCases {
             if let position = action.windowPosition {
